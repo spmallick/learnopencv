@@ -1,0 +1,52 @@
+cmake_minimum_required(VERSION 3.16)
+project(DepthPro2RefocusFast LANGUAGES CXX)
+
+# Both executable targets use the same C++17 renderer and inference code.
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+find_package(OpenCV REQUIRED COMPONENTS core imgproc imgcodecs highgui dnn)
+if(OpenCV_VERSION VERSION_LESS 5 OR OpenCV_VERSION VERSION_GREATER_EQUAL 6)
+  message(FATAL_ERROR "This demo requires native OpenCV DNN 5.x; found ${OpenCV_VERSION}")
+endif()
+
+add_library(refocus_fast STATIC cpp/refocus.cpp)
+target_include_directories(refocus_fast PUBLIC cpp)
+target_include_directories(refocus_fast SYSTEM PUBLIC ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(refocus_fast PUBLIC ${OpenCV_LIBS})
+
+add_executable(depth_refocus_fast cpp/main.cpp)
+target_link_libraries(depth_refocus_fast PRIVATE refocus_fast)
+target_compile_definitions(depth_refocus_fast PRIVATE REFOCUS_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
+
+# AppKit supplies the Mac file chooser without adding a second GUI toolkit.
+if(APPLE)
+  enable_language(OBJCXX)
+  set_target_properties(depth_refocus_fast PROPERTIES OBJCXX_STANDARD 17 OBJCXX_STANDARD_REQUIRED ON)
+  target_sources(depth_refocus_fast PRIVATE cpp/dialog.mm)
+  find_library(cocoa_framework Cocoa)
+  find_library(uti_framework UniformTypeIdentifiers)
+  if(NOT cocoa_framework OR NOT uti_framework)
+    message(FATAL_ERROR "The Mac file chooser requires Cocoa and UniformTypeIdentifiers")
+  endif()
+  target_link_libraries(depth_refocus_fast PRIVATE ${cocoa_framework} ${uti_framework})
+endif()
+
+include(CTest)
+set(tutorial_targets refocus_fast depth_refocus_fast)
+if(BUILD_TESTING)
+  add_executable(refocus_fast_test cpp/test.cpp)
+  target_link_libraries(refocus_fast_test PRIVATE refocus_fast)
+  add_test(NAME renderer_regression COMMAND refocus_fast_test)
+  set_tests_properties(renderer_regression PROPERTIES PASS_REGULAR_EXPRESSION "VALIDATION PASSED")
+  list(APPEND tutorial_targets refocus_fast_test)
+endif()
+
+# Treat warnings in the tutorial's own sources as errors during validation.
+foreach(target IN LISTS tutorial_targets)
+  if(MSVC)
+    target_compile_options(${target} PRIVATE /W4 /WX)
+  else()
+    target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic -Werror)
+  endif()
+endforeach()

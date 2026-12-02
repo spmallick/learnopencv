@@ -1,0 +1,35 @@
+[
+  {
+    "id": "football",
+    "AI_generated": true,
+    "credit": "AI-generated with OpenAI image generation",
+    "description": "Synthetic demo photograph; people are fictional. No depth ground truth is supplied.",
+    "source_sha256": "88b4235e565d2e331710bbb06fca595d52836497bca632a3a98eef096484a1f6",
+    "depth_source_sha256": "2541dd5858f20d45b442d41566f69c6efa7df875bdb1dbb96125af208e7d9f76",
+    "image_sha256": "e483b0325e7c149915cd3f65a955b50d384237407bbed13316a362b0ee725251",
+    "depth_sha256": "080818a8f3c42c060ef489fc57a7402f0a2c71ebc8e7dc202c3c2f9004db460f",
+    "depth": "Estimated offline with Depth Pro 2 Large through native OpenCV DNN; normalized inverse depth, not calibrated meters."
+  },
+  {
+    "id": "lipstick",
+    "AI_generated": true,
+    "credit": "AI-generated with OpenAI image generation",
+    "description": "Synthetic demo photograph; people are fictional. No depth ground truth is supplied.",
+    "source_sha256": "21ef8fc366d3c3213c5d85276204e7520e8c3a92945500a85b460734111f9b9c",
+    "depth_source_sha256": "8a3ed90ab118df67a357131e802cdd62602f7471c62f0f381baeae1bfc748d2c",
+    "image_sha256": "78918fb41fbe477d78c31206748b5db8d7a263f270c978594e3adc1a9818c13b",
+    "depth_sha256": "a8a027a3f8ad1a4cad998c252d4f014baab4b1c4a5b6b115c49086901f5f7d61",
+    "depth": "Estimated offline with Depth Pro 2 Large through native OpenCV DNN; normalized inverse depth, not calibrated meters."
+  },
+  {
+    "id": "lollipop",
+    "AI_generated": true,
+    "credit": "AI-generated with OpenAI image generation",
+    "description": "Synthetic demo photograph; people are fictional. No depth ground truth is supplied.",
+    "source_sha256": "2cbbfb122b9bd4414a8c8c1d34ee086723c71e10fb601bbc3f9ce9ab56274130",
+    "depth_source_sha256": "f9c9a3dcdf9bbfe10add7c0e10f5cfc63c5ed03c689d301546784f9b75b12bcf",
+    "image_sha256": "1f74531160ed959a881962c28777387df8730612cf1651989707e071b6873d94",
+    "depth_sha256": "b0aace2210341e31a7d6cfc4d8324f7bf63b0a6dddaf008d0989d530512c1164",
+    "depth": "Estimated offline with Depth Pro 2 Large through native OpenCV DNN; normalized inverse depth, not calibrated meters."
+  }
+]

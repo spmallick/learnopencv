@@ -1,0 +1,17 @@
+AI-generated source image for the Depth Pro 2 refocusing blog post.
+Generation method: built-in image_gen tool.
+People depicted are fictional.
+No measured depth or boundary ground truth is supplied.
+
+Final generation prompt:
+
+Use case: photorealistic-natural
+Asset type: landscape source photograph for a LearnOpenCV depth-based click-to-refocus demonstration.
+Primary request: An attractive adult female beauty influencer showing a red lipstick product to the camera. She holds the uncapped red lipstick very close to the camera so viewers can switch focus between the lipstick and her face.
+Subject: One fictional adult woman in her late twenties or thirties, beautiful natural facial features, carefully applied subtle makeup, red lips matching the product, healthy realistic skin texture, neatly styled hair, and a warm confident slight smile looking into the lens. Stylish but simple everyday clothing.
+Product: One elegant unbranded lipstick with a rich true-red lipstick bullet extended from a simple black tube with a small gold-toned collar. The tube is uncapped, with no separate cap or additional cosmetics. A clean recognizable slanted lipstick tip and realistic creamy satin texture. The product is held upright between her fingers with a plausible natural hand grip on the lower tube.
+Critical composition and geometry: Horizontal landscape 3:2 close portrait, about 1536x1024 or higher. Her complete face occupies the right half and the lipstick sits in the left foreground beside her face, with a clear visible gap between the full lipstick silhouette and her face or hair. The lipstick is held at an extended arm's length toward the camera, substantially closer to the lens than her face, so its red tip appears large and prominent, approximately one third of image height including the tube. Her arm recedes naturally toward her body. Her eyes, smile, and both cheeks remain fully visible; the product and fingers do not cover any part of her face. Keep the complete lipstick and her full head comfortably inside the frame. Clearly separate the two subjects in image space AND in physical depth, without excessive wide-angle distortion.
+Setting: A clean softly lit beauty content creator's indoor setup, simple neutral warm background at a farther distance, soft window light and gentle flattering fill. Minimal distractions.
+Focus requirement: This is the all-in-focus source BEFORE computational refocusing. Both the red lipstick in the foreground and the woman's face farther back must be crisply detailed simultaneously using a subtle natural focus-stacked photographic look. Sharp lipstick edges and texture; sharp eyes, eyelashes, lips and natural skin detail. No baked-in portrait mode, shallow depth-of-field blur, soft-focus beauty filter, bokeh, motion blur, or halos. The application will add blur later.
+Realism: Professional editorial beauty photography with natural flattering light, believable skin pores, anatomically correct fingers, realistic arm and shoulder geometry, gentle highlight rolloff, coherent perspective, and restrained colors apart from the vivid lipstick. Avoid waxy skin, over-retouching, HDR, crunchy sharpening, CGI or illustration appearance.
+Constraints: One adult woman, one hand holding one lipstick, no extra fingers or products, no logos, brand names, captions, watermarks, picture frames, collage, or split panels. A single coherent full-bleed photo.

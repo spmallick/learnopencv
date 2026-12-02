@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Click a photograph to change its focus. An interactive depth-aware refocusing demo from OpenCV.">
+  <meta name="color-scheme" content="dark">
+  <title>Depth Refocus · OpenCV</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <script>
+    if (new URLSearchParams(location.search).get('embed') === '1') {
+      document.documentElement.classList.add('embed-mode');
+      document.body.classList.add('embed-mode');
+    }
+  </script>
+  <main>
+    <header>
+      <a class="brand" href="https://opencv.org/" target="_blank" rel="noopener">OpenCV <span>Depth Refocus</span></a>
+      <span class="browser-label">Interactive demo</span>
+    </header>
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">Click to refocus.</h1>
+      <p>Choose a subject in the photograph. Watch the focus move to its depth.</p>
+    </section>
+    <nav id="scenes" class="scenes" aria-label="Sample photographs"></nav>
+    <section class="workspace" aria-label="Refocusing editor">
+      <div class="viewer-column">
+        <div id="stage" class="stage" aria-busy="true">
+          <img id="source" alt="Sample photograph" draggable="false">
+          <canvas id="result" aria-label="Refocused photograph. Click to choose a focus point." tabindex="0"></canvas>
+          <canvas id="depth-view" aria-label="Depth map, with lighter areas closer to the camera." hidden></canvas>
+          <span id="marker" class="marker" hidden aria-hidden="true"></span>
+          <div id="loading" class="loading"><span class="spinner"></span><span id="loading-text">Loading photograph…</span></div>
+        </div>
+        <div class="viewer-footer">
+          <div class="views" role="group" aria-label="Image view">
+            <button type="button" data-view="refocused" aria-pressed="true">Refocused</button>
+            <button type="button" data-view="original" aria-pressed="false">Original</button>
+            <button type="button" data-view="depth" aria-pressed="false">Depth</button>
+          </div>
+          <span id="timing" class="timing"></span>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite">Preparing the demo…</p>
+      </div>
+      <aside class="controls">
+        <div>
+          <h2>Try a focus point</h2>
+          <div id="focus-points" class="focus-points"></div>
+          <p class="hint">Or click anywhere in the image.</p>
+        </div>
+        <div class="control">
+          <label for="strength">Blur strength <output id="strength-value" for="strength">7</output></label>
+          <input id="strength" type="range" min="0" max="48" step="1" value="7">
+          <div class="range-hints"><span>Subtle</span><span>Strong</span></div>
+        </div>
+        <div class="control">
+          <label for="focus-width">Focus range <output id="width-value" for="focus-width">1.5%</output></label>
+          <input id="focus-width" type="range" min="0" max="12" step="0.5" value="1.5">
+          <div class="range-hints"><span>Narrow</span><span>Wide</span></div>
+        </div>
+        <button id="download" class="primary" type="button" disabled>Save image</button>
+        <p class="hint">The original photo stays intact. Each click creates a new simulated focus.</p>
+      </aside>
+    </section>
+    <p id="credit" class="credit"></p>
+    <details class="own-image">
+      <summary>Try your own photo and depth map</summary>
+      <p>Choose a photograph and a matching grayscale depth map. White means near; black means far. Both files stay on your device.</p>
+      <form id="upload-form">
+        <label>Photograph <input id="photo-file" type="file" accept="image/png,image/jpeg,image/webp" required></label>
+        <label>Grayscale depth map <input id="depth-file" type="file" accept="image/png,image/jpeg,image/webp" required></label>
+        <label class="checkbox"><input id="invert-depth" type="checkbox"> My map uses white for far</label>
+        <button class="secondary" type="submit">Load image pair</button>
+      </form>
+      <p class="hint">Use maps with the same aspect ratio as the photo. A colorful depth visualization will not work. Large images are resized to fit the demo.</p>
+    </details>
+    <footer>This demo uses a precomputed depth map. It can simulate blur around a sharp subject, but cannot recover detail that was already out of focus.</footer>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
