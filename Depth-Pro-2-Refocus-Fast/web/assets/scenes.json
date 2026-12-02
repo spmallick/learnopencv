@@ -1,0 +1,73 @@
+[
+  {
+    "id": "football",
+    "title": "Football: three depths",
+    "image": "football.jpg",
+    "depth": "football-depth.png",
+    "width": 960,
+    "height": 640,
+    "focusPoints": [
+      {
+        "label": "Football",
+        "x": 0.808133472367049,
+        "y": 0.5086071987480438
+      },
+      {
+        "label": "Near player",
+        "x": 0.397288842544317,
+        "y": 0.22065727699530516
+      },
+      {
+        "label": "Far player",
+        "x": 0.1470281543274244,
+        "y": 0.1705790297339593
+      }
+    ],
+    "credit": "AI-generated sample image \u00b7 Depth estimated with Depth Pro 2 Large \u00b7 Refocusing runs on your device.",
+    "alt": "AI-generated American football in the foreground, a diving player in the middle and another player behind."
+  },
+  {
+    "id": "lipstick",
+    "title": "Lipstick and face",
+    "image": "lipstick.jpg",
+    "depth": "lipstick-depth.png",
+    "width": 960,
+    "height": 640,
+    "focusPoints": [
+      {
+        "label": "Lipstick",
+        "x": 0.24087591240875914,
+        "y": 0.29890453834115804
+      },
+      {
+        "label": "Face",
+        "x": 0.6684045881126173,
+        "y": 0.4162754303599374
+      }
+    ],
+    "credit": "AI-generated sample image \u00b7 Depth estimated with Depth Pro 2 Large \u00b7 Refocusing runs on your device.",
+    "alt": "AI-generated woman holding a red lipstick close to the camera beside her face."
+  },
+  {
+    "id": "lollipop",
+    "title": "Child and lollipop",
+    "image": "lollipop.jpg",
+    "depth": "lollipop-depth.png",
+    "width": 960,
+    "height": 640,
+    "focusPoints": [
+      {
+        "label": "Lollipop",
+        "x": 0.2346193952033368,
+        "y": 0.3333333333333333
+      },
+      {
+        "label": "Child",
+        "x": 0.6256517205422315,
+        "y": 0.39123630672926446
+      }
+    ],
+    "credit": "AI-generated sample image \u00b7 Depth estimated with Depth Pro 2 Large \u00b7 Refocusing runs on your device.",
+    "alt": "AI-generated smiling child holding a large colorful lollipop beside his face."
+  }
+]
