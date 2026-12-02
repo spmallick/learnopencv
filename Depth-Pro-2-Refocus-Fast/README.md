@@ -2,6 +2,17 @@
 
 [![Clicking the football and players changes the selected focus plane](https://learnopencv.com/wp-content/uploads/2026/12/depth-pro-2-football-refocus-7-1p5-dithered.gif)](https://learnopencv.com/depth-pro-2-refocus/)
 
+<a href="https://github.com/spmallick/learnopencv/releases/download/depth-pro-2-refocus-2026.12.01/Depth-Pro-2-Refocus-Fast.zip">
+  <img src="https://learnopencv.com/wp-content/uploads/2022/07/download-button-e1657285155454.png" alt="Download Code" width="200" />
+</a>
+
+The [immutable standalone release](https://github.com/spmallick/learnopencv/releases/tag/depth-pro-2-refocus-2026.12.01)
+contains 46 files in one `Depth-Pro-2-Refocus-Fast/` folder, from commit
+[`06af0008dcb7259be8b3b756a0d44964d25b89be`](https://github.com/spmallick/learnopencv/commit/06af0008dcb7259be8b3b756a0d44964d25b89be).
+The [SHA-256 checksum file](https://github.com/spmallick/learnopencv/releases/download/depth-pro-2-refocus-2026.12.01/Depth-Pro-2-Refocus-Fast.zip.sha256)
+verifies the ZIP:
+`dbe4a3645da670f2f5be10c6fb4cb52a3e6a4e25a5f5e41b51a1065c6659d1c0`.
+
 Click a subject to select its depth, then adjust the blur strength and focus
 width. This companion includes Python and C++ desktop apps and a buildless
 [JavaScript browser demo](web/README.md). Each uses the continuous Gaussian
