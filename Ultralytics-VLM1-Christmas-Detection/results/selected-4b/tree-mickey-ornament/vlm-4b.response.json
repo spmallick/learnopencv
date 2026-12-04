@@ -1,0 +1,1 @@
+{"images":[{"shape":[997,748],"speed":{"preprocess":0,"inference":186.44347693771124,"postprocess":0},"results":[{"name":"Mickey Mouse ornament","class":0,"box":{"x1":328.13247,"y1":451.42519,"x2":426.3656,"y2":583.10666}}]}],"metadata":{"imageCount":1,"functionTimeCall":0.186,"task":"detect","version":{"ultralytics":"8.4.225"},"model":"vlm-4b","functionTimeAlive":24346.948}}

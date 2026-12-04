@@ -1,0 +1,52 @@
+{
+  "case_id": "snowman-spatial-relations",
+  "image_id": "satya-christmas-display",
+  "model": "vlm-4b",
+  "classes": [
+    "snowman to the right of Santa Claus",
+    "reindeer to the left of Santa Claus"
+  ],
+  "description": "snowman to the right of Santa Claus; reindeer to the left of Santa Claus",
+  "role": "relational_selection",
+  "requested_at_utc": "2026-12-02T22:44:11.415414+00:00",
+  "status": "ok",
+  "box_count": 2,
+  "class_counts": [
+    {
+      "index": 0,
+      "name": "snowman to the right of Santa Claus",
+      "count": 1
+    },
+    {
+      "index": 1,
+      "name": "reindeer to the left of Santa Claus",
+      "count": 1
+    }
+  ],
+  "client_request_seconds": 0.9119985001161695,
+  "response_file": "snowman-spatial-relations/vlm-4b.response.json",
+  "overlay_file": "snowman-spatial-relations/vlm-4b.annotated.jpg",
+  "error": null,
+  "http_status": null,
+  "error_response_file": null,
+  "endpoint": "https://api.ultralytics.com/v1/predict",
+  "source_filename": "satya-christmas-display.png",
+  "source_sha256": "582d0666518ebecca1b69ae6e61868b82943820b51abb532c66ea3e38eaf741b",
+  "uploaded_sha256": "9e74c5836c0f9c709f32ce94d742773d2c60382442d29b3e4b4f97e5647d09b3",
+  "source_size": [
+    1255,
+    941
+  ],
+  "oriented_size": [
+    1255,
+    941
+  ],
+  "uploaded_size": [
+    1255,
+    941
+  ],
+  "maximum_uploaded_side": 2048,
+  "resized": false,
+  "resize_filter": null,
+  "upload_changes": "EXIF orientation normalized; no resizing; RGB JPEG quality 95"
+}

@@ -1,0 +1,46 @@
+{
+  "case_id": "lights-all-bulbs",
+  "image_id": "ai-mixed-lights",
+  "model": "vlm-4b",
+  "classes": [
+    "Christmas light bulb"
+  ],
+  "description": "Christmas light bulb",
+  "role": "broad_object_selection",
+  "requested_at_utc": "2026-12-02T22:44:49.854527+00:00",
+  "status": "ok",
+  "box_count": 12,
+  "class_counts": [
+    {
+      "index": 0,
+      "name": "Christmas light bulb",
+      "count": 12
+    }
+  ],
+  "client_request_seconds": 1.3784067500382662,
+  "response_file": "lights-all-bulbs/vlm-4b.response.json",
+  "overlay_file": "lights-all-bulbs/vlm-4b.annotated.jpg",
+  "error": null,
+  "http_status": null,
+  "error_response_file": null,
+  "endpoint": "https://api.ultralytics.com/v1/predict",
+  "source_filename": "ai-mixed-lights.png",
+  "source_sha256": "c5609e50c544f42b8a9ccc547ebe3c716e960373716d4314589651e7864f0e93",
+  "uploaded_sha256": "fd8dc86da76efbe8ebd0796a2d2ac6660bdc4aeb2d5ace4250acd0762d6acf91",
+  "source_size": [
+    2172,
+    724
+  ],
+  "oriented_size": [
+    2172,
+    724
+  ],
+  "uploaded_size": [
+    2048,
+    683
+  ],
+  "maximum_uploaded_side": 2048,
+  "resized": true,
+  "resize_filter": "Pillow LANCZOS",
+  "upload_changes": "EXIF orientation normalized; downscaled from 2172x724 to 2048x683; RGB JPEG quality 95"
+}

@@ -1,0 +1,1 @@
+{"images":[{"shape":[941,1255],"speed":{"preprocess":0,"inference":187.19583300116938,"postprocess":0},"results":[{"name":"inflatable snowman","class":0,"box":{"x1":828.11314,"y1":231.08771,"x2":1067.71215,"y2":648.14781}}]}],"metadata":{"imageCount":1,"functionTimeCall":0.187,"task":"detect","version":{"ultralytics":"8.4.226"},"model":"vlm-4b","functionTimeAlive":23098.484}}

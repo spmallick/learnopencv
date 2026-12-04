@@ -1,0 +1,506 @@
+{
+  "models": [
+    "vlm-4b"
+  ],
+  "started_at_utc": "2026-12-02T22:44:05.005436+00:00",
+  "updated_at_utc": "2026-12-04T19:33:31.799109+00:00",
+  "finished": true,
+  "planned_requests": 20,
+  "completed_attempts": 20,
+  "successful_responses": 20,
+  "all_requests_completed": true,
+  "all_requests_succeeded": true,
+  "selection": "Only the published VLM1 4B cases; original response, run metadata and upload bytes unchanged.",
+  "records": [
+    {
+      "case_id": "snowman-objects",
+      "image_id": "satya-christmas-display",
+      "model": "vlm-4b",
+      "classes": [
+        "snowman",
+        "Santa Claus",
+        "reindeer"
+      ],
+      "description": "snowman; Santa Claus; reindeer",
+      "role": "multiple_objects",
+      "status": "ok",
+      "box_count": 4,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "snowman",
+          "count": 1
+        },
+        {
+          "index": 1,
+          "name": "Santa Claus",
+          "count": 1
+        },
+        {
+          "index": 2,
+          "name": "reindeer",
+          "count": 2
+        }
+      ],
+      "client_request_seconds": 0.994636916089803,
+      "requested_at_utc": "2026-12-02T22:44:05.005436+00:00",
+      "response_file": "snowman-objects/vlm-4b.response.json",
+      "error": null
+    },
+    {
+      "case_id": "tree-ornaments-broad",
+      "image_id": "satya-tree-closeup",
+      "model": "vlm-4b",
+      "classes": [
+        "Christmas ornament"
+      ],
+      "description": "Christmas ornament",
+      "role": "broad_ornaments",
+      "status": "ok",
+      "box_count": 15,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "Christmas ornament",
+          "count": 15
+        }
+      ],
+      "client_request_seconds": 1.6331817912869155,
+      "requested_at_utc": "2026-12-02T22:45:02.662784+00:00",
+      "response_file": "tree-ornaments-broad/vlm-4b.response.json",
+      "error": null
+    },
+    {
+      "case_id": "tree-mickey-ornament",
+      "image_id": "satya-tree-closeup",
+      "model": "vlm-4b",
+      "classes": [
+        "Mickey Mouse ornament"
+      ],
+      "description": "Mickey Mouse ornament",
+      "role": "specific_character_selection",
+      "status": "ok",
+      "box_count": 1,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "Mickey Mouse ornament",
+          "count": 1
+        }
+      ],
+      "client_request_seconds": 1.05293674999848,
+      "requested_at_utc": "2026-12-02T22:45:09.072812+00:00",
+      "response_file": "tree-mickey-ornament/vlm-4b.response.json",
+      "error": null
+    },
+    {
+      "case_id": "lights-unlit-bulbs",
+      "image_id": "ai-mixed-lights",
+      "model": "vlm-4b",
+      "classes": [
+        "unlit Christmas light bulb"
+      ],
+      "description": "unlit Christmas light bulb",
+      "role": "visible_state_selection",
+      "status": "ok",
+      "box_count": 2,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "unlit Christmas light bulb",
+          "count": 2
+        }
+      ],
+      "client_request_seconds": 0.9778414159081876,
+      "requested_at_utc": "2026-12-02T22:44:56.255607+00:00",
+      "response_file": "lights-unlit-bulbs/vlm-4b.response.json",
+      "error": null
+    },
+    {
+      "case_id": "forms-snow-real-snow",
+      "image_id": "snowman-fence-valerio",
+      "model": "vlm-4b",
+      "classes": [
+        "snowman made of real snow"
+      ],
+      "description": "snowman made of real snow",
+      "role": "representation_query",
+      "status": "ok",
+      "box_count": 1,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "snowman made of real snow",
+          "count": 1
+        }
+      ],
+      "client_request_seconds": 2.0834537921473384,
+      "requested_at_utc": "2026-12-04T19:04:06.374804+00:00",
+      "response_file": "forms-snow-real-snow/vlm-4b.response.json",
+      "error": null
+    },
+    {
+      "case_id": "forms-cup-printed-cup",
+      "image_id": "satya-snowman-cup",
+      "model": "vlm-4b",
+      "classes": [
+        "snowman illustration printed on a cup"
+      ],
+      "description": "snowman illustration printed on a cup",
+      "role": "representation_query",
+      "status": "ok",
+      "box_count": 1,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "snowman illustration printed on a cup",
+          "count": 1
+        }
+      ],
+      "client_request_seconds": 2.1404301254078746,
+      "requested_at_utc": "2026-12-04T19:04:22.388749+00:00",
+      "response_file": "forms-cup-printed-cup/vlm-4b.response.json",
+      "error": null
+    },
+    {
+      "case_id": "forms-inflatable-inflatable",
+      "image_id": "satya-christmas-display",
+      "model": "vlm-4b",
+      "classes": [
+        "inflatable snowman"
+      ],
+      "description": "inflatable snowman",
+      "role": "representation_query",
+      "status": "ok",
+      "box_count": 1,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "inflatable snowman",
+          "count": 1
+        }
+      ],
+      "client_request_seconds": 1.827663708012551,
+      "requested_at_utc": "2026-12-04T19:04:38.413969+00:00",
+      "response_file": "forms-inflatable-inflatable/vlm-4b.response.json",
+      "error": null
+    },
+    {
+      "case_id": "forms-lighted-inflatable",
+      "image_id": "satya-lighted-snowmen",
+      "model": "vlm-4b",
+      "classes": [
+        "inflatable snowman"
+      ],
+      "description": "inflatable snowman",
+      "role": "representation_query",
+      "status": "ok",
+      "box_count": 4,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "inflatable snowman",
+          "count": 4
+        }
+      ],
+      "client_request_seconds": 1.9053712501190603,
+      "requested_at_utc": "2026-12-04T19:04:51.231411+00:00",
+      "response_file": "forms-lighted-inflatable/vlm-4b.response.json",
+      "error": null
+    },
+    {
+      "case_id": "snowman-spatial-relations",
+      "image_id": "satya-christmas-display",
+      "model": "vlm-4b",
+      "classes": [
+        "snowman to the right of Santa Claus",
+        "reindeer to the left of Santa Claus"
+      ],
+      "description": "snowman to the right of Santa Claus; reindeer to the left of Santa Claus",
+      "role": "relational_selection",
+      "status": "ok",
+      "box_count": 2,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "snowman to the right of Santa Claus",
+          "count": 1
+        },
+        {
+          "index": 1,
+          "name": "reindeer to the left of Santa Claus",
+          "count": 1
+        }
+      ],
+      "client_request_seconds": 0.9119985001161695,
+      "requested_at_utc": "2026-12-02T22:44:11.415414+00:00",
+      "response_file": "snowman-spatial-relations/vlm-4b.response.json",
+      "error": null
+    },
+    {
+      "case_id": "tree-spatial-relations",
+      "image_id": "satya-christmas-tree",
+      "model": "vlm-4b",
+      "classes": [
+        "star at the top of the Christmas tree",
+        "reindeer decoration in front of the Christmas tree",
+        "gift underneath the Christmas tree"
+      ],
+      "description": "star at the top of the Christmas tree; reindeer decoration in front of the Christmas tree; gift underneath the Christmas tree",
+      "role": "relational_selection",
+      "status": "ok",
+      "box_count": 4,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "star at the top of the Christmas tree",
+          "count": 1
+        },
+        {
+          "index": 1,
+          "name": "reindeer decoration in front of the Christmas tree",
+          "count": 1
+        },
+        {
+          "index": 2,
+          "name": "gift underneath the Christmas tree",
+          "count": 2
+        }
+      ],
+      "client_request_seconds": 1.2092846245504916,
+      "requested_at_utc": "2026-12-02T22:44:30.637176+00:00",
+      "response_file": "tree-spatial-relations/vlm-4b.response.json",
+      "error": null
+    },
+    {
+      "case_id": "sweater-right-neighbor",
+      "image_id": "ai-mixed-sweaters",
+      "model": "vlm-4b",
+      "classes": [
+        "person standing immediately to the viewer's right of the person wearing a Christmas sweater"
+      ],
+      "description": "person standing immediately to the viewer's right of the person wearing a Christmas sweater",
+      "role": "relational_selection",
+      "status": "ok",
+      "box_count": 1,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "person standing immediately to the viewer's right of the person wearing a Christmas sweater",
+          "count": 1
+        }
+      ],
+      "client_request_seconds": 1.0334877921268344,
+      "requested_at_utc": "2026-12-02T22:44:43.449292+00:00",
+      "response_file": "sweater-right-neighbor/vlm-4b.response.json",
+      "error": null
+    },
+    {
+      "case_id": "forms-lighted-odd-one-out",
+      "image_id": "satya-lighted-snowmen",
+      "model": "vlm-4b",
+      "classes": [
+        "snowman that is the odd one out"
+      ],
+      "description": "snowman that is the odd one out",
+      "role": "underspecified_selection",
+      "status": "ok",
+      "box_count": 1,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "snowman that is the odd one out",
+          "count": 1
+        }
+      ],
+      "client_request_seconds": 1.732880791183561,
+      "requested_at_utc": "2026-12-04T19:04:54.436495+00:00",
+      "response_file": "forms-lighted-odd-one-out/vlm-4b.response.json",
+      "error": null
+    },
+    {
+      "case_id": "lights-different-from-others",
+      "image_id": "ai-mixed-lights",
+      "model": "vlm-4b",
+      "classes": [
+        "Christmas light bulbs that look different from the others"
+      ],
+      "description": "Christmas light bulbs that look different from the others",
+      "role": "underspecified_selection",
+      "status": "ok",
+      "box_count": 2,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "Christmas light bulbs that look different from the others",
+          "count": 2
+        }
+      ],
+      "client_request_seconds": 1.7782685002312064,
+      "requested_at_utc": "2026-12-04T19:05:00.846586+00:00",
+      "response_file": "lights-different-from-others/vlm-4b.response.json",
+      "error": null
+    },
+    {
+      "case_id": "sweater-odd-one-out",
+      "image_id": "ai-mixed-sweaters",
+      "model": "vlm-4b",
+      "classes": [
+        "person wearing the sweater that is the odd one out"
+      ],
+      "description": "person wearing the sweater that is the odd one out",
+      "role": "visual_oddity_query",
+      "status": "ok",
+      "box_count": 1,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "person wearing the sweater that is the odd one out",
+          "count": 1
+        }
+      ],
+      "client_request_seconds": 1.8793794582597911,
+      "requested_at_utc": "2026-12-04T19:19:36.076583+00:00",
+      "response_file": "sweater-odd-one-out/vlm-4b.response.json",
+      "error": null
+    },
+    {
+      "case_id": "vague-best-dressed-question",
+      "image_id": "ai-mixed-sweaters",
+      "model": "vlm-4b",
+      "classes": [
+        "Who is best dressed for Christmas?"
+      ],
+      "description": "Who is best dressed for Christmas?",
+      "role": "contextual_judgment",
+      "status": "ok",
+      "box_count": 1,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "Who is best dressed for Christmas?",
+          "count": 1
+        }
+      ],
+      "client_request_seconds": 1.46023750025779,
+      "requested_at_utc": "2026-12-04T19:32:53.369772+00:00",
+      "response_file": "vague-best-dressed-question/vlm-4b.response.json",
+      "error": null
+    },
+    {
+      "case_id": "vague-unusual-seat-question",
+      "image_id": "elf-bathroom",
+      "model": "vlm-4b",
+      "classes": [
+        "Who has found an unusual seat?"
+      ],
+      "description": "Who has found an unusual seat?",
+      "role": "contextual_judgment",
+      "status": "ok",
+      "box_count": 1,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "Who has found an unusual seat?",
+          "count": 1
+        }
+      ],
+      "client_request_seconds": 1.8999797911383212,
+      "requested_at_utc": "2026-12-04T19:33:06.185491+00:00",
+      "response_file": "vague-unusual-seat-question/vlm-4b.response.json",
+      "error": null
+    },
+    {
+      "case_id": "vague-hot-chocolate-question",
+      "image_id": "satya-snowman-cup",
+      "model": "vlm-4b",
+      "classes": [
+        "What could I drink hot chocolate from?"
+      ],
+      "description": "What could I drink hot chocolate from?",
+      "role": "purpose_and_use",
+      "status": "ok",
+      "box_count": 1,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "What could I drink hot chocolate from?",
+          "count": 1
+        }
+      ],
+      "client_request_seconds": 1.8527345419861376,
+      "requested_at_utc": "2026-12-04T19:33:12.595628+00:00",
+      "response_file": "vague-hot-chocolate-question/vlm-4b.response.json",
+      "error": null
+    },
+    {
+      "case_id": "vague-warm-head-question",
+      "image_id": "satya-santa-hat-selfie",
+      "model": "vlm-4b",
+      "classes": [
+        "What could I wear to keep my head warm?"
+      ],
+      "description": "What could I wear to keep my head warm?",
+      "role": "purpose_and_use",
+      "status": "ok",
+      "box_count": 1,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "What could I wear to keep my head warm?",
+          "count": 1
+        }
+      ],
+      "client_request_seconds": 1.1304919170215726,
+      "requested_at_utc": "2026-12-04T19:33:18.998857+00:00",
+      "response_file": "vague-warm-head-question/vlm-4b.response.json",
+      "error": null
+    },
+    {
+      "case_id": "vague-tree-topper-question",
+      "image_id": "satya-christmas-tree",
+      "model": "vlm-4b",
+      "classes": [
+        "What could go on top of the Christmas tree?"
+      ],
+      "description": "What could go on top of the Christmas tree?",
+      "role": "purpose_and_use",
+      "status": "ok",
+      "box_count": 1,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "What could go on top of the Christmas tree?",
+          "count": 1
+        }
+      ],
+      "client_request_seconds": 1.1008363333530724,
+      "requested_at_utc": "2026-12-04T19:33:25.396971+00:00",
+      "response_file": "vague-tree-topper-question/vlm-4b.response.json",
+      "error": null
+    },
+    {
+      "case_id": "vague-needs-replacing-question",
+      "image_id": "ornament-broken-red",
+      "model": "vlm-4b",
+      "classes": [
+        "Which decoration needs replacing?"
+      ],
+      "description": "Which decoration needs replacing?",
+      "role": "purpose_and_use",
+      "status": "ok",
+      "box_count": 0,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "Which decoration needs replacing?",
+          "count": 0
+        }
+      ],
+      "client_request_seconds": 1.949849708005786,
+      "requested_at_utc": "2026-12-04T19:33:31.799109+00:00",
+      "response_file": "vague-needs-replacing-question/vlm-4b.response.json",
+      "error": null
+    }
+  ]
+}

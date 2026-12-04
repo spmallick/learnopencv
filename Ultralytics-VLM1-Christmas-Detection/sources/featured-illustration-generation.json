@@ -1,0 +1,37 @@
+{
+  "id": "featured-vlm1-christmas",
+  "use_case": "illustration-story",
+  "asset_role": "Featured editorial illustration; not a model-inference input or result",
+  "tool": "Built-in image_gen.imagegen",
+  "mode": "new-image-generation",
+  "generated_on": "2026-12-04",
+  "prompt": "Use case: illustration-story.\nAsset type: finished featured hero banner for a LearnOpenCV technical blog article, original editorial artwork.\nPrimary request: Create a polished wide landscape 16:9 illustration, approximately 1800 pixels wide, about six Christmas vision-language object-detection tests with Ultralytics VLM1 4B. This is an editorial illustration, not an inference result.\nScene and subject: a thoughtfully arranged still life of a cheerful snowman with a simple dark top hat and red scarf, a cream ceramic cup with a small printed snowman graphic, one folded Christmas sweater with subtle reindeer/tree motifs, and a small decorated evergreen with a gold star and one round red ornament. Keep the objects elegant and visually distinct. A few tiny warm fairy-light glows may tie the composition together.\nStyle: sophisticated flat editorial illustration with gentle paper texture and soft dimensional shading, restrained shapes, adult technical-publication aesthetic.\nComposition: landscape 16:9; spacious and clean with a strong readable title area on the left and the Christmas still life on the right. All important elements comfortably inside generous margins. No crowded collage, no panels.\nPalette and mood: deep pine-green background, warm cream typography and cup, muted warm red accents, small gold highlights; welcoming winter-evening mood.\nText verbatim, set beautifully and exactly in clear modern editorial sans-serif: main title \"Ultralytics VLM1 4B\"; subtitle \"Six Christmas Detection Tests\". Small understated footer text \"Editorial illustration\" may appear at the bottom right.\nConstraints: No detection bounding boxes, no coordinates, no charts, no accuracy or speed numbers, no logos, no watermarks, no extra text, no photo montage, no human subjects, no copyrighted cartoon character.\nDeliver a finished crisp raster illustration with high-quality typography and legible words.",
+  "referenced_images": [],
+  "transparent_background": false,
+  "generated_original_file": "[local path omitted; file identity retained by SHA-256]",
+  "project_file": "assets/featured-vlm1-christmas.png",
+  "post_generation_changes": "None; copied unchanged into the project.",
+  "inspection": {
+    "text_main": "Ultralytics VLM1 4B",
+    "text_subtitle": "Six Christmas Detection Tests",
+    "disclosure_text": "Editorial illustration",
+    "visible_subjects": [
+      "Snowman",
+      "Cup with printed snowman",
+      "Folded Christmas sweater",
+      "Small decorated evergreen",
+      "Gold star",
+      "Red ornament"
+    ],
+    "forbidden_overlays_absent": true,
+    "text_spelling_checked": true,
+    "layout": "Wide approximately 16:9 landscape, 1672 by 941 pixels; generous title margins; no detection boxes"
+  },
+  "source_sha256": "7f14c09d2547b79e9b31ad9ed473e206f5860612d89b473a53fd5e650f67a123",
+  "project_sha256": "7f14c09d2547b79e9b31ad9ed473e206f5860612d89b473a53fd5e650f67a123",
+  "dimensions": {
+    "width": 1672,
+    "height": 941
+  },
+  "byte_size": 2700106
+}

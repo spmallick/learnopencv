@@ -1,0 +1,391 @@
+{
+  "models": [
+    "vlm-4b"
+  ],
+  "finished": true,
+  "planned_requests": 15,
+  "completed_attempts": 15,
+  "successful_responses": 15,
+  "all_requests_completed": true,
+  "all_requests_succeeded": true,
+  "started_at_utc": "2026-12-04T19:32:53.369772+00:00",
+  "updated_at_utc": "2026-12-04T19:34:50.615633+00:00",
+  "selection": "All requests in the supplemental plan, including successful zero detections.",
+  "records": [
+    {
+      "case_id": "vague-best-dressed-question",
+      "image_id": "ai-mixed-sweaters",
+      "model": "vlm-4b",
+      "classes": [
+        "Who is best dressed for Christmas?"
+      ],
+      "description": "Who is best dressed for Christmas?",
+      "role": "contextual_judgment",
+      "requested_at_utc": "2026-12-04T19:32:53.369772+00:00",
+      "status": "ok",
+      "box_count": 1,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "Who is best dressed for Christmas?",
+          "count": 1
+        }
+      ],
+      "client_request_seconds": 1.46023750025779,
+      "response_file": "vague-best-dressed-question/vlm-4b.response.json",
+      "error": null,
+      "http_status": null,
+      "error_response_file": null
+    },
+    {
+      "case_id": "vague-best-dressed-description",
+      "image_id": "ai-mixed-sweaters",
+      "model": "vlm-4b",
+      "classes": [
+        "person best dressed for Christmas"
+      ],
+      "description": "person best dressed for Christmas",
+      "role": "contextual_judgment",
+      "requested_at_utc": "2026-12-04T19:32:56.574887+00:00",
+      "status": "ok",
+      "box_count": 1,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "person best dressed for Christmas",
+          "count": 1
+        }
+      ],
+      "client_request_seconds": 1.1893408331088722,
+      "response_file": "vague-best-dressed-description/vlm-4b.response.json",
+      "error": null,
+      "http_status": null,
+      "error_response_file": null
+    },
+    {
+      "case_id": "vague-party-ready-question",
+      "image_id": "ai-mixed-sweaters",
+      "model": "vlm-4b",
+      "classes": [
+        "Who looks ready for a Christmas party?"
+      ],
+      "description": "Who looks ready for a Christmas party?",
+      "role": "contextual_judgment",
+      "requested_at_utc": "2026-12-04T19:32:59.779888+00:00",
+      "status": "ok",
+      "box_count": 5,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "Who looks ready for a Christmas party?",
+          "count": 5
+        }
+      ],
+      "client_request_seconds": 2.3743766248226166,
+      "response_file": "vague-party-ready-question/vlm-4b.response.json",
+      "error": null,
+      "http_status": null,
+      "error_response_file": null
+    },
+    {
+      "case_id": "vague-party-ready-description",
+      "image_id": "ai-mixed-sweaters",
+      "model": "vlm-4b",
+      "classes": [
+        "person who looks ready for a Christmas party"
+      ],
+      "description": "person who looks ready for a Christmas party",
+      "role": "contextual_judgment",
+      "requested_at_utc": "2026-12-04T19:33:02.980464+00:00",
+      "status": "ok",
+      "box_count": 5,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "person who looks ready for a Christmas party",
+          "count": 5
+        }
+      ],
+      "client_request_seconds": 1.770958208013326,
+      "response_file": "vague-party-ready-description/vlm-4b.response.json",
+      "error": null,
+      "http_status": null,
+      "error_response_file": null
+    },
+    {
+      "case_id": "vague-unusual-seat-question",
+      "image_id": "elf-bathroom",
+      "model": "vlm-4b",
+      "classes": [
+        "Who has found an unusual seat?"
+      ],
+      "description": "Who has found an unusual seat?",
+      "role": "contextual_judgment",
+      "requested_at_utc": "2026-12-04T19:33:06.185491+00:00",
+      "status": "ok",
+      "box_count": 1,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "Who has found an unusual seat?",
+          "count": 1
+        }
+      ],
+      "client_request_seconds": 1.8999797911383212,
+      "response_file": "vague-unusual-seat-question/vlm-4b.response.json",
+      "error": null,
+      "http_status": null,
+      "error_response_file": null
+    },
+    {
+      "case_id": "vague-unusual-seat-description",
+      "image_id": "elf-bathroom",
+      "model": "vlm-4b",
+      "classes": [
+        "character that has found an unusual seat"
+      ],
+      "description": "character that has found an unusual seat",
+      "role": "contextual_judgment",
+      "requested_at_utc": "2026-12-04T19:33:09.390533+00:00",
+      "status": "ok",
+      "box_count": 1,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "character that has found an unusual seat",
+          "count": 1
+        }
+      ],
+      "client_request_seconds": 1.498024667147547,
+      "response_file": "vague-unusual-seat-description/vlm-4b.response.json",
+      "error": null,
+      "http_status": null,
+      "error_response_file": null
+    },
+    {
+      "case_id": "vague-hot-chocolate-question",
+      "image_id": "satya-snowman-cup",
+      "model": "vlm-4b",
+      "classes": [
+        "What could I drink hot chocolate from?"
+      ],
+      "description": "What could I drink hot chocolate from?",
+      "role": "purpose_and_use",
+      "requested_at_utc": "2026-12-04T19:33:12.595628+00:00",
+      "status": "ok",
+      "box_count": 1,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "What could I drink hot chocolate from?",
+          "count": 1
+        }
+      ],
+      "client_request_seconds": 1.8527345419861376,
+      "response_file": "vague-hot-chocolate-question/vlm-4b.response.json",
+      "error": null,
+      "http_status": null,
+      "error_response_file": null
+    },
+    {
+      "case_id": "vague-hot-chocolate-description",
+      "image_id": "satya-snowman-cup",
+      "model": "vlm-4b",
+      "classes": [
+        "object I could drink hot chocolate from"
+      ],
+      "description": "object I could drink hot chocolate from",
+      "role": "purpose_and_use",
+      "requested_at_utc": "2026-12-04T19:33:15.800391+00:00",
+      "status": "ok",
+      "box_count": 1,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "object I could drink hot chocolate from",
+          "count": 1
+        }
+      ],
+      "client_request_seconds": 1.4708312079310417,
+      "response_file": "vague-hot-chocolate-description/vlm-4b.response.json",
+      "error": null,
+      "http_status": null,
+      "error_response_file": null
+    },
+    {
+      "case_id": "vague-warm-head-question",
+      "image_id": "satya-santa-hat-selfie",
+      "model": "vlm-4b",
+      "classes": [
+        "What could I wear to keep my head warm?"
+      ],
+      "description": "What could I wear to keep my head warm?",
+      "role": "purpose_and_use",
+      "requested_at_utc": "2026-12-04T19:33:18.998857+00:00",
+      "status": "ok",
+      "box_count": 1,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "What could I wear to keep my head warm?",
+          "count": 1
+        }
+      ],
+      "client_request_seconds": 1.1304919170215726,
+      "response_file": "vague-warm-head-question/vlm-4b.response.json",
+      "error": null,
+      "http_status": null,
+      "error_response_file": null
+    },
+    {
+      "case_id": "vague-warm-head-description",
+      "image_id": "satya-santa-hat-selfie",
+      "model": "vlm-4b",
+      "classes": [
+        "item I could wear to keep my head warm"
+      ],
+      "description": "item I could wear to keep my head warm",
+      "role": "purpose_and_use",
+      "requested_at_utc": "2026-12-04T19:33:22.197290+00:00",
+      "status": "ok",
+      "box_count": 1,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "item I could wear to keep my head warm",
+          "count": 1
+        }
+      ],
+      "client_request_seconds": 0.693940999917686,
+      "response_file": "vague-warm-head-description/vlm-4b.response.json",
+      "error": null,
+      "http_status": null,
+      "error_response_file": null
+    },
+    {
+      "case_id": "vague-tree-topper-question",
+      "image_id": "satya-christmas-tree",
+      "model": "vlm-4b",
+      "classes": [
+        "What could go on top of the Christmas tree?"
+      ],
+      "description": "What could go on top of the Christmas tree?",
+      "role": "purpose_and_use",
+      "requested_at_utc": "2026-12-04T19:33:25.396971+00:00",
+      "status": "ok",
+      "box_count": 1,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "What could go on top of the Christmas tree?",
+          "count": 1
+        }
+      ],
+      "client_request_seconds": 1.1008363333530724,
+      "response_file": "vague-tree-topper-question/vlm-4b.response.json",
+      "error": null,
+      "http_status": null,
+      "error_response_file": null
+    },
+    {
+      "case_id": "vague-tree-topper-description",
+      "image_id": "satya-christmas-tree",
+      "model": "vlm-4b",
+      "classes": [
+        "decoration that could go on top of a Christmas tree"
+      ],
+      "description": "decoration that could go on top of a Christmas tree",
+      "role": "purpose_and_use",
+      "requested_at_utc": "2026-12-04T19:33:28.597650+00:00",
+      "status": "ok",
+      "box_count": 1,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "decoration that could go on top of a Christmas tree",
+          "count": 1
+        }
+      ],
+      "client_request_seconds": 0.9626253750175238,
+      "response_file": "vague-tree-topper-description/vlm-4b.response.json",
+      "error": null,
+      "http_status": null,
+      "error_response_file": null
+    },
+    {
+      "case_id": "vague-needs-replacing-question",
+      "image_id": "ornament-broken-red",
+      "model": "vlm-4b",
+      "classes": [
+        "Which decoration needs replacing?"
+      ],
+      "description": "Which decoration needs replacing?",
+      "role": "purpose_and_use",
+      "requested_at_utc": "2026-12-04T19:33:31.799109+00:00",
+      "status": "ok",
+      "box_count": 0,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "Which decoration needs replacing?",
+          "count": 0
+        }
+      ],
+      "client_request_seconds": 1.949849708005786,
+      "response_file": "vague-needs-replacing-question/vlm-4b.response.json",
+      "error": null,
+      "http_status": null,
+      "error_response_file": null
+    },
+    {
+      "case_id": "vague-needs-replacing-description",
+      "image_id": "ornament-broken-red",
+      "model": "vlm-4b",
+      "classes": [
+        "decoration that needs replacing"
+      ],
+      "description": "decoration that needs replacing",
+      "role": "purpose_and_use",
+      "requested_at_utc": "2026-12-04T19:33:35.000085+00:00",
+      "status": "ok",
+      "box_count": 0,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "decoration that needs replacing",
+          "count": 0
+        }
+      ],
+      "client_request_seconds": 1.421423708088696,
+      "response_file": "vague-needs-replacing-description/vlm-4b.response.json",
+      "error": null,
+      "http_status": null,
+      "error_response_file": null
+    },
+    {
+      "case_id": "vague-needs-replacing-explicit-control",
+      "image_id": "ornament-broken-red",
+      "model": "vlm-4b",
+      "classes": [
+        "broken Christmas ornament"
+      ],
+      "description": "broken Christmas ornament",
+      "role": "matched_upload_explicit_control",
+      "requested_at_utc": "2026-12-04T19:34:50.615633+00:00",
+      "status": "ok",
+      "box_count": 1,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "broken Christmas ornament",
+          "count": 1
+        }
+      ],
+      "client_request_seconds": 4.203101917169988,
+      "response_file": "vague-needs-replacing-explicit-control/vlm-4b.response.json",
+      "error": null,
+      "http_status": null,
+      "error_response_file": null
+    }
+  ]
+}

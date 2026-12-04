@@ -1,0 +1,165 @@
+[
+  {
+    "case_id": "vague-best-dressed-question",
+    "image_id": "ai-mixed-sweaters",
+    "image_file": "ai-mixed-sweaters.png",
+    "classes": [
+      "Who is best dressed for Christmas?"
+    ],
+    "role": "contextual_judgment",
+    "prompt_pair": "best-dressed",
+    "wording": "question"
+  },
+  {
+    "case_id": "vague-best-dressed-description",
+    "image_id": "ai-mixed-sweaters",
+    "image_file": "ai-mixed-sweaters.png",
+    "classes": [
+      "person best dressed for Christmas"
+    ],
+    "role": "contextual_judgment",
+    "prompt_pair": "best-dressed",
+    "wording": "description"
+  },
+  {
+    "case_id": "vague-party-ready-question",
+    "image_id": "ai-mixed-sweaters",
+    "image_file": "ai-mixed-sweaters.png",
+    "classes": [
+      "Who looks ready for a Christmas party?"
+    ],
+    "role": "contextual_judgment",
+    "prompt_pair": "party-ready",
+    "wording": "question"
+  },
+  {
+    "case_id": "vague-party-ready-description",
+    "image_id": "ai-mixed-sweaters",
+    "image_file": "ai-mixed-sweaters.png",
+    "classes": [
+      "person who looks ready for a Christmas party"
+    ],
+    "role": "contextual_judgment",
+    "prompt_pair": "party-ready",
+    "wording": "description"
+  },
+  {
+    "case_id": "vague-unusual-seat-question",
+    "image_id": "elf-bathroom",
+    "image_file": "elf-bathroom.jpg",
+    "classes": [
+      "Who has found an unusual seat?"
+    ],
+    "role": "contextual_judgment",
+    "prompt_pair": "unusual-seat",
+    "wording": "question"
+  },
+  {
+    "case_id": "vague-unusual-seat-description",
+    "image_id": "elf-bathroom",
+    "image_file": "elf-bathroom.jpg",
+    "classes": [
+      "character that has found an unusual seat"
+    ],
+    "role": "contextual_judgment",
+    "prompt_pair": "unusual-seat",
+    "wording": "description"
+  },
+  {
+    "case_id": "vague-hot-chocolate-question",
+    "image_id": "satya-snowman-cup",
+    "image_file": "satya-snowman-cup.jpg",
+    "classes": [
+      "What could I drink hot chocolate from?"
+    ],
+    "role": "purpose_and_use",
+    "prompt_pair": "hot-chocolate",
+    "wording": "question"
+  },
+  {
+    "case_id": "vague-hot-chocolate-description",
+    "image_id": "satya-snowman-cup",
+    "image_file": "satya-snowman-cup.jpg",
+    "classes": [
+      "object I could drink hot chocolate from"
+    ],
+    "role": "purpose_and_use",
+    "prompt_pair": "hot-chocolate",
+    "wording": "description"
+  },
+  {
+    "case_id": "vague-warm-head-question",
+    "image_id": "satya-santa-hat-selfie",
+    "image_file": "satya-santa-hat-selfie.png",
+    "classes": [
+      "What could I wear to keep my head warm?"
+    ],
+    "role": "purpose_and_use",
+    "prompt_pair": "warm-head",
+    "wording": "question"
+  },
+  {
+    "case_id": "vague-warm-head-description",
+    "image_id": "satya-santa-hat-selfie",
+    "image_file": "satya-santa-hat-selfie.png",
+    "classes": [
+      "item I could wear to keep my head warm"
+    ],
+    "role": "purpose_and_use",
+    "prompt_pair": "warm-head",
+    "wording": "description"
+  },
+  {
+    "case_id": "vague-tree-topper-question",
+    "image_id": "satya-christmas-tree",
+    "image_file": "satya-christmas-tree.png",
+    "classes": [
+      "What could go on top of the Christmas tree?"
+    ],
+    "role": "purpose_and_use",
+    "prompt_pair": "tree-topper",
+    "wording": "question"
+  },
+  {
+    "case_id": "vague-tree-topper-description",
+    "image_id": "satya-christmas-tree",
+    "image_file": "satya-christmas-tree.png",
+    "classes": [
+      "decoration that could go on top of a Christmas tree"
+    ],
+    "role": "purpose_and_use",
+    "prompt_pair": "tree-topper",
+    "wording": "description"
+  },
+  {
+    "case_id": "vague-needs-replacing-question",
+    "image_id": "ornament-broken-red",
+    "image_file": "ornament-broken-red.jpg",
+    "classes": [
+      "Which decoration needs replacing?"
+    ],
+    "role": "purpose_and_use",
+    "prompt_pair": "needs-replacing",
+    "wording": "question"
+  },
+  {
+    "case_id": "vague-needs-replacing-description",
+    "image_id": "ornament-broken-red",
+    "image_file": "ornament-broken-red.jpg",
+    "classes": [
+      "decoration that needs replacing"
+    ],
+    "role": "purpose_and_use",
+    "prompt_pair": "needs-replacing",
+    "wording": "description"
+  },
+  {
+    "case_id": "vague-needs-replacing-explicit-control",
+    "image_id": "ornament-broken-red",
+    "image_file": "ornament-broken-red.jpg",
+    "classes": [
+      "broken Christmas ornament"
+    ],
+    "role": "matched_upload_explicit_control"
+  }
+]

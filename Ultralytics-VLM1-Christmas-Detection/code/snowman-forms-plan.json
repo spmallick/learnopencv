@@ -1,0 +1,205 @@
+[
+  {
+    "case_id": "forms-snow-broad",
+    "image_id": "snowman-fence-valerio",
+    "image_file": "snowman-fence-valerio.jpg",
+    "classes": [
+      "snowman"
+    ],
+    "role": "representation_query",
+    "matrix_row": "Snow-built snowman",
+    "matrix_column": "broad"
+  },
+  {
+    "case_id": "forms-snow-real-snow",
+    "image_id": "snowman-fence-valerio",
+    "image_file": "snowman-fence-valerio.jpg",
+    "classes": [
+      "snowman made of real snow"
+    ],
+    "role": "representation_query",
+    "matrix_row": "Snow-built snowman",
+    "matrix_column": "real-snow"
+  },
+  {
+    "case_id": "forms-snow-printed-cup",
+    "image_id": "snowman-fence-valerio",
+    "image_file": "snowman-fence-valerio.jpg",
+    "classes": [
+      "snowman illustration printed on a cup"
+    ],
+    "role": "representation_query",
+    "matrix_row": "Snow-built snowman",
+    "matrix_column": "printed-cup"
+  },
+  {
+    "case_id": "forms-snow-inflatable",
+    "image_id": "snowman-fence-valerio",
+    "image_file": "snowman-fence-valerio.jpg",
+    "classes": [
+      "inflatable snowman"
+    ],
+    "role": "representation_query",
+    "matrix_row": "Snow-built snowman",
+    "matrix_column": "inflatable"
+  },
+  {
+    "case_id": "forms-cup-broad",
+    "image_id": "satya-snowman-cup",
+    "image_file": "satya-snowman-cup.jpg",
+    "classes": [
+      "snowman"
+    ],
+    "role": "representation_query",
+    "matrix_row": "Snowman illustration on a cup",
+    "matrix_column": "broad"
+  },
+  {
+    "case_id": "forms-cup-real-snow",
+    "image_id": "satya-snowman-cup",
+    "image_file": "satya-snowman-cup.jpg",
+    "classes": [
+      "snowman made of real snow"
+    ],
+    "role": "representation_query",
+    "matrix_row": "Snowman illustration on a cup",
+    "matrix_column": "real-snow"
+  },
+  {
+    "case_id": "forms-cup-printed-cup",
+    "image_id": "satya-snowman-cup",
+    "image_file": "satya-snowman-cup.jpg",
+    "classes": [
+      "snowman illustration printed on a cup"
+    ],
+    "role": "representation_query",
+    "matrix_row": "Snowman illustration on a cup",
+    "matrix_column": "printed-cup"
+  },
+  {
+    "case_id": "forms-cup-inflatable",
+    "image_id": "satya-snowman-cup",
+    "image_file": "satya-snowman-cup.jpg",
+    "classes": [
+      "inflatable snowman"
+    ],
+    "role": "representation_query",
+    "matrix_row": "Snowman illustration on a cup",
+    "matrix_column": "inflatable"
+  },
+  {
+    "case_id": "forms-inflatable-broad",
+    "image_id": "satya-christmas-display",
+    "image_file": "satya-christmas-display.png",
+    "classes": [
+      "snowman"
+    ],
+    "role": "representation_query",
+    "matrix_row": "Inflatable snowman",
+    "matrix_column": "broad"
+  },
+  {
+    "case_id": "forms-inflatable-real-snow",
+    "image_id": "satya-christmas-display",
+    "image_file": "satya-christmas-display.png",
+    "classes": [
+      "snowman made of real snow"
+    ],
+    "role": "representation_query",
+    "matrix_row": "Inflatable snowman",
+    "matrix_column": "real-snow"
+  },
+  {
+    "case_id": "forms-inflatable-printed-cup",
+    "image_id": "satya-christmas-display",
+    "image_file": "satya-christmas-display.png",
+    "classes": [
+      "snowman illustration printed on a cup"
+    ],
+    "role": "representation_query",
+    "matrix_row": "Inflatable snowman",
+    "matrix_column": "printed-cup"
+  },
+  {
+    "case_id": "forms-inflatable-inflatable",
+    "image_id": "satya-christmas-display",
+    "image_file": "satya-christmas-display.png",
+    "classes": [
+      "inflatable snowman"
+    ],
+    "role": "representation_query",
+    "matrix_row": "Inflatable snowman",
+    "matrix_column": "inflatable"
+  },
+  {
+    "case_id": "forms-lighted-broad",
+    "image_id": "satya-lighted-snowmen",
+    "image_file": "satya-lighted-snowmen.jpg",
+    "classes": [
+      "snowman"
+    ],
+    "role": "representation_query",
+    "matrix_row": "Illuminated frame decorations",
+    "matrix_column": "broad"
+  },
+  {
+    "case_id": "forms-lighted-real-snow",
+    "image_id": "satya-lighted-snowmen",
+    "image_file": "satya-lighted-snowmen.jpg",
+    "classes": [
+      "snowman made of real snow"
+    ],
+    "role": "representation_query",
+    "matrix_row": "Illuminated frame decorations",
+    "matrix_column": "real-snow"
+  },
+  {
+    "case_id": "forms-lighted-printed-cup",
+    "image_id": "satya-lighted-snowmen",
+    "image_file": "satya-lighted-snowmen.jpg",
+    "classes": [
+      "snowman illustration printed on a cup"
+    ],
+    "role": "representation_query",
+    "matrix_row": "Illuminated frame decorations",
+    "matrix_column": "printed-cup"
+  },
+  {
+    "case_id": "forms-lighted-inflatable",
+    "image_id": "satya-lighted-snowmen",
+    "image_file": "satya-lighted-snowmen.jpg",
+    "classes": [
+      "inflatable snowman"
+    ],
+    "role": "representation_query",
+    "matrix_row": "Illuminated frame decorations",
+    "matrix_column": "inflatable"
+  },
+  {
+    "case_id": "forms-lighted-odd-one-out",
+    "image_id": "satya-lighted-snowmen",
+    "image_file": "satya-lighted-snowmen.jpg",
+    "classes": [
+      "snowman that is the odd one out"
+    ],
+    "role": "underspecified_selection"
+  },
+  {
+    "case_id": "forms-lighted-black-top-hat",
+    "image_id": "satya-lighted-snowmen",
+    "image_file": "satya-lighted-snowmen.jpg",
+    "classes": [
+      "snowman wearing a black top hat rather than a red Santa hat"
+    ],
+    "role": "explicit_attribute_selection"
+  },
+  {
+    "case_id": "lights-different-from-others",
+    "image_id": "ai-mixed-lights",
+    "image_file": "ai-mixed-lights.png",
+    "classes": [
+      "Christmas light bulbs that look different from the others"
+    ],
+    "role": "underspecified_selection"
+  }
+]

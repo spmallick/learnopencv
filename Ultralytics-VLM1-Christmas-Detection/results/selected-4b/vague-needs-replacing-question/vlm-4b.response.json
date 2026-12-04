@@ -1,0 +1,1 @@
+{"images":[{"shape":[1365,2048],"speed":{"preprocess":0,"inference":341.43077499902574,"postprocess":0},"results":[]}],"metadata":{"imageCount":1,"functionTimeCall":0.341,"task":"detect","version":{"ultralytics":"8.4.226"},"model":"vlm-4b","functionTimeAlive":25084.112}}

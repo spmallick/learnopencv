@@ -1,0 +1,46 @@
+{
+  "case_id": "vague-needs-replacing-explicit-control",
+  "image_id": "ornament-broken-red",
+  "model": "vlm-4b",
+  "classes": [
+    "broken Christmas ornament"
+  ],
+  "description": "broken Christmas ornament",
+  "role": "matched_upload_explicit_control",
+  "requested_at_utc": "2026-12-04T19:34:50.615633+00:00",
+  "status": "ok",
+  "box_count": 1,
+  "class_counts": [
+    {
+      "index": 0,
+      "name": "broken Christmas ornament",
+      "count": 1
+    }
+  ],
+  "client_request_seconds": 4.203101917169988,
+  "response_file": "vague-needs-replacing-explicit-control/vlm-4b.response.json",
+  "overlay_file": "vague-needs-replacing-explicit-control/vlm-4b.annotated.jpg",
+  "error": null,
+  "http_status": null,
+  "error_response_file": null,
+  "endpoint": "https://api.ultralytics.com/v1/predict",
+  "source_filename": "ornament-broken-red.jpg",
+  "source_sha256": "9de4374b3c95428b368171590d7cd25eee8edcfe0282081ee9c919cfe146bff2",
+  "uploaded_sha256": "fd1201d4755efedcfd0316e4cb999d959597b70bc71ebaf3423bc3afeb0d39bd",
+  "source_size": [
+    4824,
+    3216
+  ],
+  "oriented_size": [
+    4824,
+    3216
+  ],
+  "uploaded_size": [
+    2048,
+    1365
+  ],
+  "maximum_uploaded_side": 2048,
+  "resized": true,
+  "resize_filter": "Pillow LANCZOS",
+  "upload_changes": "EXIF orientation normalized; downscaled from 4824x3216 to 2048x1365; RGB JPEG quality 95"
+}

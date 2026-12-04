@@ -1,0 +1,56 @@
+[
+  {
+    "id": "ai-mixed-sweaters",
+    "file": "images/ai-mixed-sweaters.png",
+    "title": "Five people in different sweaters with one Christmas sweater",
+    "creator": "LearnOpenCV using OpenAI image generation",
+    "creator_profile_url": null,
+    "source_url": null,
+    "direct_asset_url": null,
+    "license_name": "AI-generated for this tutorial; no stock-photo license asserted",
+    "license_url": null,
+    "creditMarkdown": "AI-generated input created for LearnOpenCV using OpenAI image generation on December 2, 2026. Source image unmodified.",
+    "retrieved_at_utc": "2026-12-02",
+    "dimensions": {
+      "width": 1672,
+      "height": 941
+    },
+    "sha256": "be22e5fbae28c5f5eccc605d74c40160435465dad94e572618458b344cc1b41b",
+    "changes": "None to the saved generated source image.",
+    "alt": "Five adults stand in a row. From the viewer’s left: mustard cable-knit, grey turtleneck, a red-and-green Christmas sweater with reindeer and trees, navy-and-white stripes, and camel argyle. Only the middle person wears Christmas motifs.",
+    "task": "christmas-sweater-selection",
+    "source_kind": "synthetic",
+    "is_generated": true,
+    "generation_evidence_file": "sources/generated-prompts.json",
+    "source_evidence_file": "sources/generated-prompts.json",
+    "visual_inspection_completed": true,
+    "visual_inspection_note": "Five adults stand in a row. From the viewer’s left: mustard cable-knit, grey turtleneck, a red-and-green Christmas sweater with reindeer and trees, navy-and-white stripes, and camel argyle. Only the middle person wears Christmas motifs."
+  },
+  {
+    "id": "ai-mixed-lights",
+    "file": "images/ai-mixed-lights.png",
+    "title": "Twelve Christmas light bulbs with two visibly unlit",
+    "creator": "LearnOpenCV using OpenAI image generation",
+    "creator_profile_url": null,
+    "source_url": null,
+    "direct_asset_url": null,
+    "license_name": "AI-generated for this tutorial; no stock-photo license asserted",
+    "license_url": null,
+    "creditMarkdown": "AI-generated input created for LearnOpenCV using OpenAI image generation on December 2, 2026. Source image unmodified.",
+    "retrieved_at_utc": "2026-12-02",
+    "dimensions": {
+      "width": 2172,
+      "height": 724
+    },
+    "sha256": "c5609e50c544f42b8a9ccc547ebe3c716e960373716d4314589651e7864f0e93",
+    "changes": "None to the saved generated source image.",
+    "alt": "One continuous green strand has twelve clear bulbs. Counting from the viewer’s left, the fourth and ninth are visibly unlit, while the other ten glow warm amber.",
+    "task": "christmas-light-inspection",
+    "source_kind": "synthetic",
+    "is_generated": true,
+    "generation_evidence_file": "sources/generated-prompts.json",
+    "source_evidence_file": "sources/generated-prompts.json",
+    "visual_inspection_completed": true,
+    "visual_inspection_note": "One continuous green strand has twelve clear bulbs. Counting from the viewer’s left, the fourth and ninth are visibly unlit, while the other ten glow warm amber."
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "id": "featured-vlm1-christmas",
+  "file": "assets/featured-vlm1-christmas.png",
+  "title": "Ultralytics VLM1 4B Six Christmas Detection Tests editorial illustration",
+  "creator": "LearnOpenCV using OpenAI image generation",
+  "source_kind": "synthetic",
+  "is_generated": true,
+  "source_url": null,
+  "creator_profile_url": null,
+  "direct_asset_url": null,
+  "license_name": "AI-generated for this tutorial; no stock-photo license asserted",
+  "license_url": null,
+  "sha256": "7f14c09d2547b79e9b31ad9ed473e206f5860612d89b473a53fd5e650f67a123",
+  "dimensions": {
+    "width": 1672,
+    "height": 941
+  },
+  "retrieved_at_utc": "2026-12-04",
+  "generation_evidence_file": "sources/featured-illustration-generation.json",
+  "source_evidence_file": "sources/featured-illustration-generation.json",
+  "creditMarkdown": "AI-generated editorial illustration created for LearnOpenCV using OpenAI image generation on December 4, 2026. Illustrative artwork; not a VLM1 inference input or model result. Source image unmodified.",
+  "changes": "Source image unmodified; copied unchanged into the project.",
+  "alt": "Editorial illustration on a deep green background: a Christmas sweater, snowman, cup printed with a snowman, and decorated tree. Text reads Ultralytics VLM1 4B and Six Christmas Detection Tests. This is AI-generated artwork, not a model result.",
+  "usage": "Featured image only; excluded from detection evaluation."
+}

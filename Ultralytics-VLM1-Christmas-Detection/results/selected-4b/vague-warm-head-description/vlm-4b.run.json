@@ -1,0 +1,46 @@
+{
+  "case_id": "vague-warm-head-description",
+  "image_id": "satya-santa-hat-selfie",
+  "model": "vlm-4b",
+  "classes": [
+    "item I could wear to keep my head warm"
+  ],
+  "description": "item I could wear to keep my head warm",
+  "role": "purpose_and_use",
+  "requested_at_utc": "2026-12-04T19:33:22.197290+00:00",
+  "status": "ok",
+  "box_count": 1,
+  "class_counts": [
+    {
+      "index": 0,
+      "name": "item I could wear to keep my head warm",
+      "count": 1
+    }
+  ],
+  "client_request_seconds": 0.693940999917686,
+  "response_file": "vague-warm-head-description/vlm-4b.response.json",
+  "overlay_file": "vague-warm-head-description/vlm-4b.annotated.jpg",
+  "error": null,
+  "http_status": null,
+  "error_response_file": null,
+  "endpoint": "https://api.ultralytics.com/v1/predict",
+  "source_filename": "satya-santa-hat-selfie.png",
+  "source_sha256": "7e6a352395fc6d58d54e6a8cbfc00956b89b5a0a948875e59d67819254df21b2",
+  "uploaded_sha256": "6a400385fdf19efb898b86d5d58b39e49692fc3b481bca98523a2f49d9ca47dc",
+  "source_size": [
+    706,
+    941
+  ],
+  "oriented_size": [
+    706,
+    941
+  ],
+  "uploaded_size": [
+    706,
+    941
+  ],
+  "maximum_uploaded_side": 2048,
+  "resized": false,
+  "resize_filter": null,
+  "upload_changes": "EXIF orientation normalized; no resizing; RGB JPEG quality 95"
+}

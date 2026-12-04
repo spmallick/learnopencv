@@ -1,0 +1,25 @@
+{
+  "image_id": "elf-bathroom",
+  "model": "vlm-4b",
+  "description": "elf figurine sitting on a toilet seat",
+  "role": "positive",
+  "requested_at_utc": "2026-12-02T19:40:38.783913+00:00",
+  "status": "ok",
+  "box_count": 1,
+  "client_request_seconds": 3.003600333817303,
+  "response_file": "elf-bathroom/vlm-4b.response.json",
+  "overlay_file": "elf-bathroom/vlm-4b.annotated.jpg",
+  "error": null,
+  "endpoint": "https://api.ultralytics.com/v1/predict",
+  "classes": [
+    "elf figurine sitting on a toilet seat"
+  ],
+  "source_filename": "elf-bathroom.jpg",
+  "source_sha256": "dc359723c6382e7e7c7fcee1074b2f506d338b25e4a33259c3e91c18604a8395",
+  "uploaded_sha256": "c3aa1bcbfc01a8ed3ccc6b92d54694b63c9cdd50450db806d8db0e71933e631a",
+  "uploaded_size": [
+    3265,
+    4898
+  ],
+  "upload_changes": "EXIF orientation normalized; RGB JPEG quality 95"
+}

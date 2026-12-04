@@ -1,0 +1,37 @@
+[
+  {
+    "id": "snowman-fence-valerio",
+    "task": "classic-snowman",
+    "title": "a snowman in front of a bamboo fence",
+    "creator": "Davide Valerio",
+    "creator_profile_url": "https://unsplash.com/@davidedante",
+    "source_url": "https://unsplash.com/photos/a-snowman-in-front-of-a-bamboo-fence-IRs-Kb9WB5E",
+    "direct_asset_url": "https://images.unsplash.com/photo-1701792555731-85c60cdcf76d",
+    "license_name": "Unsplash License",
+    "license_url": "https://unsplash.com/license",
+    "source_publication_date": "2023-12-05",
+    "source_camera": "FUJIFILM X-T4",
+    "alt": "A snowman made of snow with a carrot nose and twig arms standing in front of a bamboo fence.",
+    "visual_inspection": "Accepted. A single real snowman is clear, with a carrot nose and two twig arms against a bamboo fence. There are no drawn model outputs.",
+    "suggested_class_names": [
+      "snowman"
+    ],
+    "source_evidence_reference": "Primary Unsplash photo page extracted by the web tool on 2026-12-02; author profile and license links were opened and verified.",
+    "file": "images/snowman-fence-valerio.jpg",
+    "retrieved_at_utc": "2026-12-02T19:24:01.333095+00:00",
+    "retrieved_date_utc": "2026-12-02",
+    "dimensions": {
+      "width": 4160,
+      "height": 6240
+    },
+    "sha256": "e251c7818cff876753dc342dc30d7749cb6da12b1e3f6f53f23a9f041c2859f5",
+    "bytes": 5476709,
+    "mime_type": "image/jpeg",
+    "changes": "None. Original downloaded bytes retained; no crop, resize, overlay or other editing.",
+    "is_generated": false,
+    "visual_inspection_completed": true,
+    "source_evidence_file": "sources/snowman-fence-valerio.source-evidence.json",
+    "download_evidence_file": "sources/snowman-fence-valerio.download-evidence.json",
+    "creditMarkdown": "Photo: [Davide Valerio](https://unsplash.com/@davidedante), [\"a snowman in front of a bamboo fence\"](https://unsplash.com/photos/a-snowman-in-front-of-a-bamboo-fence-IRs-Kb9WB5E) on Unsplash, used under the [Unsplash License](https://unsplash.com/license). Source photograph unmodified."
+  }
+]

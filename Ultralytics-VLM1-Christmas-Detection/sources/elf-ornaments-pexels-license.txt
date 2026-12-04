@@ -1,0 +1,17 @@
+### Result
+{
+  "retrievedAtUTC": "2026-12-02T19:27:12.596Z",
+  "url": "https://www.pexels.com/license/",
+  "title": "Free Stock Photo & Video License - Pexels",
+  "text": "Photos\nExplore\nLicense\nJoin\nAbout Us\nLicense\nHelp Center\nLegal Simplicity\n\nAll photos and videos on Pexels can be downloaded and used for free.\n\nWhat is allowed? 👌\n\nAll photos and videos on Pexels are free to use.\n\nAttribution is not required. Giving credit to the photographer or Pexels is not necessary but always appreciated.\n\nYou can modify the photos and videos from Pexels. Be creative and edit them as you like.\n\nWhat is not allowed? 👎\n\nIdentifiable people may not appear in a bad light or in a way that is offensive.\n\nDon't sell unaltered copies of a photo or video, e.g. as a poster, print or on a physical product without modifying it first.\n\nDon't imply endorsement of your product by people or brands on the imagery.\n\nDon't redistribute or sell the photos and videos on other stock photo or wallpaper platforms.\n\nDon't use the photos or videos as part of your trade-mark, design-mark, trade-name, business name or service mark.\n\nTell your story with imagery\n\nSome of the use cases for which you can use photos and videos from Pexels.\n\nOn your website, blog or app\n\nUse the photos and videos online – whether it’s a website, e-commerce shop, newsletter, e-book, presentation, blog or a template you sell.\n\nPromote your product\n\nCreate unique ads, banners and marketing campaigns with photos from Pexels and promote your product.\n\nPrint marketing material\n\nUse the photos for flyers, postcards, invitations, magazines, albums, books, CD covers and more.\n\nShare them on social media\n\nGrow your audience by posting authentic and engaging photos and videos on social media like Facebook, Instagram or YouTube.\n\nUpload Your Own Photos\nHelp Center\nWhere stories come together.\nDownload on iOS\nDownload on Android\nPEXELS\nFree Stock Photos\nFree Videos\nPopular searches\nCollections\nChallenges\nLeaderboard\nOther plugins & apps\nCOMPANY\nAbout\nBlog\nHelp Center\nReport content\nBecome a Hero\nPartner with Pexels\nImage & Video API\nSign Up\nFREE STOCK PHOTOS\n4K wallpaper\nNature photos\nDesktop wallpaper\nFlower photos\nHD wallpaper\nMobile wallpaper\nDark photos\nBlack and white photography\nBlack background\nSunset photos\nLandscape photos\nCat photos\n© 2026 Pexels\nTerms of Use\nPrivacy Policy\nLicense\nImprint\nCookies Policy\nCookie Settings\nEnglish\n\nBut first, cookies 🍪\n\nWe use essential cookies to make Pexels work. We'd like to use other cookies to improve and personalize your visit, tailor ads you see from us on Pexels and partner sites, and to analyze our website's performance, but only if you accept. Learn more about your choices here: Cookie Policy\n\nReject All\nAccept All Cookies\nCookies Settings\nContinue without Accepting"
+}
+### Ran Playwright code
+```python
+await page.evaluate('() => ({retrievedAtUTC:new Date().toISOString(),url:location.href,title:document.title,text:document.body.innerText})');
+```
+### Page
+- Page URL: https://www.pexels.com/license/
+- Page Title: Free Stock Photo & Video License - Pexels
+- Console: 2 errors, 1 warnings
+### Events
+- New console entries: .playwright-mcp/console-2026-12-02T19-27-10-191Z.log#L1-L3

@@ -1,0 +1,85 @@
+{
+  "model": "vlm-4b",
+  "cases": [
+    {
+      "case_id": "snowman-objects",
+      "image_id": "satya-christmas-display"
+    },
+    {
+      "case_id": "tree-ornaments-broad",
+      "image_id": "satya-tree-closeup"
+    },
+    {
+      "case_id": "tree-mickey-ornament",
+      "image_id": "satya-tree-closeup"
+    },
+    {
+      "case_id": "lights-unlit-bulbs",
+      "image_id": "ai-mixed-lights"
+    },
+    {
+      "case_id": "forms-snow-real-snow",
+      "image_id": "snowman-fence-valerio"
+    },
+    {
+      "case_id": "forms-cup-printed-cup",
+      "image_id": "satya-snowman-cup"
+    },
+    {
+      "case_id": "forms-inflatable-inflatable",
+      "image_id": "satya-christmas-display"
+    },
+    {
+      "case_id": "forms-lighted-inflatable",
+      "image_id": "satya-lighted-snowmen"
+    },
+    {
+      "case_id": "snowman-spatial-relations",
+      "image_id": "satya-christmas-display"
+    },
+    {
+      "case_id": "tree-spatial-relations",
+      "image_id": "satya-christmas-tree"
+    },
+    {
+      "case_id": "sweater-right-neighbor",
+      "image_id": "ai-mixed-sweaters"
+    },
+    {
+      "case_id": "forms-lighted-odd-one-out",
+      "image_id": "satya-lighted-snowmen"
+    },
+    {
+      "case_id": "lights-different-from-others",
+      "image_id": "ai-mixed-lights"
+    },
+    {
+      "case_id": "sweater-odd-one-out",
+      "image_id": "ai-mixed-sweaters"
+    },
+    {
+      "case_id": "vague-best-dressed-question",
+      "image_id": "ai-mixed-sweaters"
+    },
+    {
+      "case_id": "vague-unusual-seat-question",
+      "image_id": "elf-bathroom"
+    },
+    {
+      "case_id": "vague-hot-chocolate-question",
+      "image_id": "satya-snowman-cup"
+    },
+    {
+      "case_id": "vague-warm-head-question",
+      "image_id": "satya-santa-hat-selfie"
+    },
+    {
+      "case_id": "vague-tree-topper-question",
+      "image_id": "satya-christmas-tree"
+    },
+    {
+      "case_id": "vague-needs-replacing-question",
+      "image_id": "ornament-broken-red"
+    }
+  ]
+}

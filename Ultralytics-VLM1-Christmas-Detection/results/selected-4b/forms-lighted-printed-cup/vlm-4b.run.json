@@ -1,0 +1,46 @@
+{
+  "case_id": "forms-lighted-printed-cup",
+  "image_id": "satya-lighted-snowmen",
+  "model": "vlm-4b",
+  "classes": [
+    "snowman illustration printed on a cup"
+  ],
+  "description": "snowman illustration printed on a cup",
+  "role": "representation_query",
+  "requested_at_utc": "2026-12-04T19:04:48.026366+00:00",
+  "status": "ok",
+  "box_count": 0,
+  "class_counts": [
+    {
+      "index": 0,
+      "name": "snowman illustration printed on a cup",
+      "count": 0
+    }
+  ],
+  "client_request_seconds": 1.5379314157180488,
+  "response_file": "forms-lighted-printed-cup/vlm-4b.response.json",
+  "overlay_file": "forms-lighted-printed-cup/vlm-4b.annotated.jpg",
+  "error": null,
+  "http_status": null,
+  "error_response_file": null,
+  "endpoint": "https://api.ultralytics.com/v1/predict",
+  "source_filename": "satya-lighted-snowmen.jpg",
+  "source_sha256": "fd9868fbfb7b8fe9e3b9954d5da372b9e8f78b40e58e261fa88694e885cecbe2",
+  "uploaded_sha256": "21cf535a478c4ebde1cd6ecbcdd7c0d903ebd1dd13fa6e73cbb224e5204a2622",
+  "source_size": [
+    1280,
+    960
+  ],
+  "oriented_size": [
+    1280,
+    960
+  ],
+  "uploaded_size": [
+    1280,
+    960
+  ],
+  "maximum_uploaded_side": 2048,
+  "resized": false,
+  "resize_filter": null,
+  "upload_changes": "EXIF orientation normalized; no resizing; RGB JPEG quality 95"
+}

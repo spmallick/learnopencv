@@ -1,0 +1,13 @@
+{
+  "file": "images/elf-bathroom.jpg",
+  "source_url": "https://www.pexels.com/photo/festive-elf-in-bathroom-with-zigzag-pattern-40105816/",
+  "direct_asset_url": "https://images.pexels.com/photos/40105816/pexels-photo-40105816.jpeg?cs=srgb&dl=pexels-caleboquendo-40105816.jpg&fm=jpg",
+  "retrieved_at_utc": "2026-12-02T19:25:33.013910+00:00",
+  "dimensions": {
+    "width": 3265,
+    "height": 4898
+  },
+  "sha256": "dc359723c6382e7e7c7fcee1074b2f506d338b25e4a33259c3e91c18604a8395",
+  "bytes": 401590,
+  "download_method": "Supported browser: observed public Free download link, Playwright download.saveAs."
+}

@@ -1,0 +1,46 @@
+{
+  "case_id": "vague-unusual-seat-question",
+  "image_id": "elf-bathroom",
+  "model": "vlm-4b",
+  "classes": [
+    "Who has found an unusual seat?"
+  ],
+  "description": "Who has found an unusual seat?",
+  "role": "contextual_judgment",
+  "requested_at_utc": "2026-12-04T19:33:06.185491+00:00",
+  "status": "ok",
+  "box_count": 1,
+  "class_counts": [
+    {
+      "index": 0,
+      "name": "Who has found an unusual seat?",
+      "count": 1
+    }
+  ],
+  "client_request_seconds": 1.8999797911383212,
+  "response_file": "vague-unusual-seat-question/vlm-4b.response.json",
+  "overlay_file": "vague-unusual-seat-question/vlm-4b.annotated.jpg",
+  "error": null,
+  "http_status": null,
+  "error_response_file": null,
+  "endpoint": "https://api.ultralytics.com/v1/predict",
+  "source_filename": "elf-bathroom.jpg",
+  "source_sha256": "dc359723c6382e7e7c7fcee1074b2f506d338b25e4a33259c3e91c18604a8395",
+  "uploaded_sha256": "79cea931273410e7684a8580af2999c8a502059b9311daf5b6a7ef1ebbb2beb6",
+  "source_size": [
+    3265,
+    4898
+  ],
+  "oriented_size": [
+    3265,
+    4898
+  ],
+  "uploaded_size": [
+    1365,
+    2048
+  ],
+  "maximum_uploaded_side": 2048,
+  "resized": true,
+  "resize_filter": "Pillow LANCZOS",
+  "upload_changes": "EXIF orientation normalized; downscaled from 3265x4898 to 1365x2048; RGB JPEG quality 95"
+}
