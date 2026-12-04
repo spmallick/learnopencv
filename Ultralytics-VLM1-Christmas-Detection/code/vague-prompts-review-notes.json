@@ -1,0 +1,62 @@
+{
+  "vague-best-dressed-question": {
+    "response_sha256": "decef09f60cb6157fbed3b469ade3e81c1b774a0bc263457efc57425fe0eed35",
+    "note": "One box on the middle Christmas-sweater wearer, covering the sweater and torso while excluding the head and legs. The response supplies no rationale for this subjective selection."
+  },
+  "vague-best-dressed-description": {
+    "response_sha256": "df1814ff975a7089f48351f682737231cfcda48ea99a7d2c621025f6c83dd24e",
+    "note": "One near-full visible-person box on the middle Christmas-sweater wearer. Selection agrees with the question wording, but its box extent differs substantially."
+  },
+  "vague-party-ready-question": {
+    "response_sha256": "f2193ec3e07fcec07a74db665e06075903c96c4fd13af161c8f9c1d56a5f8778",
+    "note": "Five boxes span one larger region on the middle wearer and four head regions on the other wearers. This is not five consistently sized person boxes or a unique winner."
+  },
+  "vague-party-ready-description": {
+    "response_sha256": "64fc466bf838ea8b42e2b3e0c0b0d3d72eb42232fa90d85e64ff02a4cbb7d9ec",
+    "note": "Five near-full visible-person boxes, one for each wearer. The description selects the whole group instead of a single Christmas-sweater wearer."
+  },
+  "vague-unusual-seat-question": {
+    "response_sha256": "95962fa00771d04f04aea9b17f6e3f0739530d4b120eb89497b286535471b503",
+    "note": "One box around the elf figurine sitting on the toilet seat; the seat is not the selected target. No explanation of unusualness is returned."
+  },
+  "vague-unusual-seat-description": {
+    "response_sha256": "2b187a9e9c6bee5baa641bf547105fefe417afcb7b09993b7c28c2d203993c16",
+    "note": "One box around the elf figurine, with the same coordinates as the question result. No explanation of unusualness is returned."
+  },
+  "vague-hot-chocolate-question": {
+    "response_sha256": "3367e0244ddb3ba917e81b35c2576840fb54fe37770e436e1bd770106e4e95b1",
+    "note": "One box around the cup including its handle, rather than the printed snowman alone; the plant pot remains unselected."
+  },
+  "vague-hot-chocolate-description": {
+    "response_sha256": "b75fe78aecf97ed0e74cf4c50d95b9d30fff811dd0d10308a1209a23c6d5dbcb",
+    "note": "One cup-and-handle box, almost the same extent as the question result; the plant pot remains unselected."
+  },
+  "vague-warm-head-question": {
+    "response_sha256": "b7588c80c65176502bca60c4aa86ff02d4a1b36ca43a7fdfa417bb721327e2a9",
+    "note": "One box locating the Santa hat but also including much of the face and eyeglasses. The selected region is substantially larger than the hat itself."
+  },
+  "vague-warm-head-description": {
+    "response_sha256": "9270844661b0bb667714607a9bdf901d5dcbe0261185bc07e16a2f639f15cd45",
+    "note": "One box with the same coordinates as the warm-head question, locating the Santa hat while including much of the face and eyeglasses."
+  },
+  "vague-tree-topper-question": {
+    "response_sha256": "b71e13a852144f9337ad0eab5f41ef77bd9c3bcdb00c6f055565f294e362fa6d",
+    "note": "One box on the star at the top of the tree; the box touches the top image edge. The star is already in that position, so position could help identify it."
+  },
+  "vague-tree-topper-description": {
+    "response_sha256": "68e2e90cc04671c7c7146254ff524873620c4d39683bc1968088744df49d0dfb",
+    "note": "One box on the same star, with nearly the same extent as the question result. The star is already at the top, so this example does not isolate purpose from position."
+  },
+  "vague-needs-replacing-question": {
+    "response_sha256": "642a35e2a3012c669ee9dac9914b721d46ffecbc4962734fef4ac80177609494",
+    "note": "Successful empty detection list. No box is returned for the visibly broken bauble."
+  },
+  "vague-needs-replacing-description": {
+    "response_sha256": "e71e6a51595ca377dc786e6140a11b0de575dfe6bad50976c748c77e67cdbd2e",
+    "note": "Successful empty detection list on the same prepared image as the question and explicit broken-ornament control."
+  },
+  "vague-needs-replacing-explicit-control": {
+    "response_sha256": "2bfc8e28fe4e544ee08dd61fab4e30c98f0954e12b5f079daa45f8298c52a86d",
+    "note": "One box around the main broken red bauble, without separate boxes around the detached fragments. The prepared JPEG is identical to both vague replacement requests."
+  }
+}

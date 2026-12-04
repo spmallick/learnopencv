@@ -1,0 +1,32 @@
+### Result
+{
+  "retrievedAtUTC": "2026-12-02T19:26:00.670Z",
+  "url": "https://www.pexels.com/photo/broken-christmas-ball-717989/",
+  "canonical": "https://www.pexels.com/photo/broken-christmas-ball-717989/",
+  "title": "Broken Christmas Ball · Free Stock Photo",
+  "text": "Photos\nExplore\nLicense\nJoin\n1\nfreestocks.org\n\n1.8B views • 7.3M downloads\n\nRemove Background\nEdit\n11\nFree download\n1\nfreestocks.org\n\nWant more photos? Check our website.\n\nFollow\nDonate\n\nLicense\n\nFree\n\nDimensions\n\n4824x3216\n\nAspect Ratio\n\n3:2\n\nColors\n\n#696969\n#b22222\n#c0c0c0\n\nDate\n\nDec 5, 2017\n\nDownloads\n\n395\n\nViews\n\n147.8K\n\nLikes\n\n11\n\nDescription\n\nA close-up image of a broken red Christmas ornament on a wooden floor.\nMore like this\nChristmas Ornaments\nBroken\nDesktop Wallpaper Christmas\n4k Wallpaper Christmas\nChristmas Decorations\nBroken Glass\nBall\nHoliday Wallpaper\nBreaking\nChristmas Wallpaper\nChristmas Decoration\nHoliday Party\nGlass Breaking\nChristmas Aesthetic\nChristmas\nGet 20% off with code PEXELS20 »\n\nBring your ideas to life with Canva AI\n\nGet started for free\nLoad More\nWhere stories come together.\nDownload on iOS\nDownload on Android\nPEXELS\nFree Stock Photos\nFree Videos\nPopular searches\nCollections\nChallenges\nLeaderboard\nOther plugins & apps\nCOMPANY\nAbout\nBlog\nHelp Center\nReport content\nBecome a Hero\nPartner with Pexels\nImage & Video API\nSign Up\nFREE STOCK PHOTOS\n4K wallpaper\nNature photos\nDesktop wallpaper\nFlower photos\nHD wallpaper\nMobile wallpaper\nDark photos\nBlack and white photography\nBlack background\nSunset photos\nLandscape photos\nCat photos\n© 2026 Pexels\nTerms of Use\nPrivacy Policy\nLicense\nImprint\nCookies Policy\nCookie Settings\nEnglish\nBut first, cookies 🍪\n\nWe use essential cookies to make Pexels work. We'd like to use other cookies to improve and personalize your visit, tailor ads you see from us on Pexels and partner sites, and to analyze our website's performance, but only if you accept. Learn more about your choices here: Cookie Policy\n\nReject All\nAccept All Cookies\nCookies Settings\nContinue without Accepting",
+  "downloadLinks": [
+    "https://images.pexels.com/photos/717989/pexels-photo-717989.jpeg?cs=srgb&dl=pexels-freestocks-717989.jpg&fm=jpg",
+    "https://images.pexels.com/photos/717989/pexels-photo-717989.jpeg?cs=srgb&dl=pexels-freestocks-717989.jpg&fm=jpg"
+  ],
+  "creatorLinks": [
+    {
+      "name": "freestocks.org",
+      "href": "https://www.pexels.com/@freestocks/"
+    },
+    {
+      "name": "1freestocks.orgWant more photos? Check our website.",
+      "href": "https://www.pexels.com/@freestocks/"
+    }
+  ]
+}
+### Ran Playwright code
+```python
+await page.evaluate('() => ({retrievedAtUTC:new Date().toISOString(),url:location.href,canonical:document.querySelector(\'link[rel=canonical]\')?.href,title:document.title,text:document.body.innerText.slice(0,7000),downloadLinks:Array.from(document.links).filter(a=>a.textContent.trim()===\'Free download\').map(a=>a.href),creatorLinks:Array.from(document.links).filter(a=>/freestocks/i.test(a.textContent)).map(a=>({name:a.textContent,href:a.href}))})');
+```
+### Page
+- Page URL: https://www.pexels.com/photo/broken-christmas-ball-717989/
+- Page Title: Broken Christmas Ball · Free Stock Photo
+- Console: 3 errors, 1 warnings
+### Events
+- New console entries: .playwright-mcp/console-2026-12-02T19-25-44-963Z.log#L1-L5

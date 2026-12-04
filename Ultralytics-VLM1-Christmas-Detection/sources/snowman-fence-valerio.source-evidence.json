@@ -1,0 +1,15 @@
+{
+  "recorded_at_utc": "2026-12-02T19:25:30.750136+00:00",
+  "method": "Primary-source web-tool page extraction and local pixel inspection; direct HTML archival requests returned 401/403 and were not bypassed.",
+  "source_url": "https://unsplash.com/photos/a-snowman-in-front-of-a-bamboo-fence-IRs-Kb9WB5E",
+  "title": "a snowman in front of a bamboo fence",
+  "creator": "Davide Valerio",
+  "creator_profile_url": "https://unsplash.com/@davidedante",
+  "license_name": "Unsplash License",
+  "license_url": "https://unsplash.com/license",
+  "source_publication_date": "2023-12-05",
+  "source_camera": "FUJIFILM X-T4",
+  "verification_notes": "Primary Unsplash photo page extracted by the web tool on 2026-12-02; author profile and license links were opened and verified.",
+  "visual_inspection": "Accepted. A single real snowman is clear, with a carrot nose and two twig arms against a bamboo fence. There are no drawn model outputs.",
+  "license_summary": "The official license allows free commercial and noncommercial photo use and modification. Attribution is supplied here regardless of whether the license requires it. Do not imply endorsement by depicted people or sell the unmodified photo as a standalone product."
+}

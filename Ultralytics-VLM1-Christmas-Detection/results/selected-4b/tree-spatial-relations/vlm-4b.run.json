@@ -1,0 +1,58 @@
+{
+  "case_id": "tree-spatial-relations",
+  "image_id": "satya-christmas-tree",
+  "model": "vlm-4b",
+  "classes": [
+    "star at the top of the Christmas tree",
+    "reindeer decoration in front of the Christmas tree",
+    "gift underneath the Christmas tree"
+  ],
+  "description": "star at the top of the Christmas tree; reindeer decoration in front of the Christmas tree; gift underneath the Christmas tree",
+  "role": "relational_selection",
+  "requested_at_utc": "2026-12-02T22:44:30.637176+00:00",
+  "status": "ok",
+  "box_count": 4,
+  "class_counts": [
+    {
+      "index": 0,
+      "name": "star at the top of the Christmas tree",
+      "count": 1
+    },
+    {
+      "index": 1,
+      "name": "reindeer decoration in front of the Christmas tree",
+      "count": 1
+    },
+    {
+      "index": 2,
+      "name": "gift underneath the Christmas tree",
+      "count": 2
+    }
+  ],
+  "client_request_seconds": 1.2092846245504916,
+  "response_file": "tree-spatial-relations/vlm-4b.response.json",
+  "overlay_file": "tree-spatial-relations/vlm-4b.annotated.jpg",
+  "error": null,
+  "http_status": null,
+  "error_response_file": null,
+  "endpoint": "https://api.ultralytics.com/v1/predict",
+  "source_filename": "satya-christmas-tree.png",
+  "source_sha256": "e0d294b1f17ee340ec0dd8f821b2b5541bdfcf274e4209a02b4b2f8cf1b8064d",
+  "uploaded_sha256": "ef947212e760a44c7e23506978744e77ff7412793ccc7bcc16e79b92671d8e55",
+  "source_size": [
+    693,
+    997
+  ],
+  "oriented_size": [
+    693,
+    997
+  ],
+  "uploaded_size": [
+    693,
+    997
+  ],
+  "maximum_uploaded_side": 2048,
+  "resized": false,
+  "resize_filter": null,
+  "upload_changes": "EXIF orientation normalized; no resizing; RGB JPEG quality 95"
+}

@@ -1,0 +1,11 @@
+[
+  {
+    "case_id": "vague-needs-replacing-explicit-control",
+    "image_id": "ornament-broken-red",
+    "image_file": "ornament-broken-red.jpg",
+    "classes": [
+      "broken Christmas ornament"
+    ],
+    "role": "matched_upload_explicit_control"
+  }
+]

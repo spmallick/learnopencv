@@ -1,0 +1,1 @@
+{"images":[{"shape":[941,1255],"speed":{"preprocess":0,"inference":189.94423999538412,"postprocess":0},"results":[{"name":"snowman","class":0,"box":{"x1":828.27002,"y1":231.20533,"x2":1067.55527,"y2":648.03019}}]}],"metadata":{"imageCount":1,"functionTimeCall":0.19,"task":"detect","version":{"ultralytics":"8.4.226"},"model":"vlm-4b","functionTimeAlive":23841.73}}

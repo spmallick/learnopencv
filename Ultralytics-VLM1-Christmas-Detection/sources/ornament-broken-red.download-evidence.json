@@ -1,0 +1,13 @@
+{
+  "file": "images/ornament-broken-red.jpg",
+  "source_url": "https://www.pexels.com/photo/broken-christmas-ball-717989/",
+  "direct_asset_url": "https://images.pexels.com/photos/717989/pexels-photo-717989.jpeg?cs=srgb&dl=pexels-freestocks-717989.jpg&fm=jpg",
+  "retrieved_at_utc": "2026-12-02T19:26:04.632899+00:00",
+  "dimensions": {
+    "width": 4824,
+    "height": 3216
+  },
+  "sha256": "9de4374b3c95428b368171590d7cd25eee8edcfe0282081ee9c919cfe146bff2",
+  "bytes": 1772261,
+  "download_method": "Supported browser: observed public Free download link, Playwright download.saveAs."
+}

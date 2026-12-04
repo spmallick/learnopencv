@@ -1,0 +1,13 @@
+{
+  "file": "images/elf-shoe-train.jpg",
+  "source_url": "https://www.pexels.com/photo/festive-elf-on-a-shoe-train-with-christmas-lights-29643406/",
+  "direct_asset_url": "https://images.pexels.com/photos/29643406/pexels-photo-29643406.jpeg?cs=srgb&dl=pexels-planka-29643406.jpg&fm=jpg",
+  "retrieved_at_utc": "2026-12-02T19:24:55.422854+00:00",
+  "dimensions": {
+    "width": 3024,
+    "height": 4032
+  },
+  "sha256": "916060ca0fc2f43d9d5dae3af1dc1f44495e07678f618b494cbbaccfc681c225",
+  "bytes": 796391,
+  "download_method": "Supported browser: observed public Free download link, Playwright download.saveAs."
+}

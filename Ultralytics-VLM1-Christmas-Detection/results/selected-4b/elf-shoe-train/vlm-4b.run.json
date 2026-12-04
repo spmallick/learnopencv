@@ -1,0 +1,25 @@
+{
+  "image_id": "elf-shoe-train",
+  "model": "vlm-4b",
+  "description": "elf figurine sitting in a shoe",
+  "role": "positive",
+  "requested_at_utc": "2026-12-02T19:40:32.378352+00:00",
+  "status": "ok",
+  "box_count": 1,
+  "client_request_seconds": 2.963747374713421,
+  "response_file": "elf-shoe-train/vlm-4b.response.json",
+  "overlay_file": "elf-shoe-train/vlm-4b.annotated.jpg",
+  "error": null,
+  "endpoint": "https://api.ultralytics.com/v1/predict",
+  "classes": [
+    "elf figurine sitting in a shoe"
+  ],
+  "source_filename": "elf-shoe-train.jpg",
+  "source_sha256": "916060ca0fc2f43d9d5dae3af1dc1f44495e07678f618b494cbbaccfc681c225",
+  "uploaded_sha256": "1ed3abeeb3f44d2c3cbe18d1bae4b169d13b54ceb652ddcc2d662b321d108f5a",
+  "uploaded_size": [
+    3024,
+    4032
+  ],
+  "upload_changes": "EXIF orientation normalized; RGB JPEG quality 95"
+}

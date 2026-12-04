@@ -1,0 +1,510 @@
+[
+  {
+    "case_id": "snowman-objects",
+    "image_id": "satya-christmas-display",
+    "classes": [
+      "snowman",
+      "Santa Claus",
+      "reindeer"
+    ],
+    "role": "multiple_objects",
+    "image_file": "satya-christmas-display.png"
+  },
+  {
+    "case_id": "snowman-spatial-relations",
+    "image_id": "satya-christmas-display",
+    "classes": [
+      "snowman to the right of Santa Claus",
+      "reindeer to the left of Santa Claus"
+    ],
+    "role": "relational_selection",
+    "image_file": "satya-christmas-display.png"
+  },
+  {
+    "case_id": "santa-scene-details",
+    "image_id": "satya-santa-scene",
+    "image_file": "satya-santa-scene.png",
+    "classes": [
+      "Santa Claus",
+      "Santa hat",
+      "illuminated palm tree",
+      "star-shaped decoration"
+    ],
+    "role": "multiple_objects_and_accessories"
+  },
+  {
+    "case_id": "santa-hat-selfie",
+    "image_id": "satya-santa-hat-selfie",
+    "image_file": "satya-santa-hat-selfie.png",
+    "classes": [
+      "person wearing a Santa hat",
+      "Santa hat",
+      "eyeglasses"
+    ],
+    "role": "person_and_accessories"
+  },
+  {
+    "case_id": "tree-spatial-relations",
+    "image_id": "satya-christmas-tree",
+    "image_file": "satya-christmas-tree.png",
+    "classes": [
+      "star at the top of the Christmas tree",
+      "reindeer decoration in front of the Christmas tree",
+      "gift underneath the Christmas tree"
+    ],
+    "role": "relational_selection"
+  },
+  {
+    "case_id": "forms-snow-real-snow",
+    "image_id": "snowman-fence-valerio",
+    "image_file": "snowman-fence-valerio.jpg",
+    "classes": [
+      "snowman made of real snow"
+    ],
+    "role": "representation_query",
+    "matrix_row": "Snow-built snowman",
+    "matrix_column": "real-snow"
+  },
+  {
+    "case_id": "forms-cup-printed-cup",
+    "image_id": "satya-snowman-cup",
+    "image_file": "satya-snowman-cup.jpg",
+    "classes": [
+      "snowman illustration printed on a cup"
+    ],
+    "role": "representation_query",
+    "matrix_row": "Snowman illustration on a cup",
+    "matrix_column": "printed-cup"
+  },
+  {
+    "case_id": "forms-inflatable-inflatable",
+    "image_id": "satya-christmas-display",
+    "image_file": "satya-christmas-display.png",
+    "classes": [
+      "inflatable snowman"
+    ],
+    "role": "representation_query",
+    "matrix_row": "Inflatable snowman",
+    "matrix_column": "inflatable"
+  },
+  {
+    "case_id": "forms-lighted-inflatable",
+    "image_id": "satya-lighted-snowmen",
+    "image_file": "satya-lighted-snowmen.jpg",
+    "classes": [
+      "inflatable snowman"
+    ],
+    "role": "representation_query",
+    "matrix_row": "Illuminated frame decorations",
+    "matrix_column": "inflatable"
+  },
+  {
+    "case_id": "sweater-christmas-person",
+    "image_id": "ai-mixed-sweaters",
+    "image_file": "ai-mixed-sweaters.png",
+    "classes": [
+      "person wearing a Christmas sweater"
+    ],
+    "role": "attribute_selection"
+  },
+  {
+    "case_id": "sweater-right-neighbor",
+    "image_id": "ai-mixed-sweaters",
+    "image_file": "ai-mixed-sweaters.png",
+    "classes": [
+      "person standing immediately to the viewer's right of the person wearing a Christmas sweater"
+    ],
+    "role": "relational_selection"
+  },
+  {
+    "case_id": "lights-all-bulbs",
+    "image_id": "ai-mixed-lights",
+    "image_file": "ai-mixed-lights.png",
+    "classes": [
+      "Christmas light bulb"
+    ],
+    "role": "broad_object_selection"
+  },
+  {
+    "case_id": "lights-unlit-bulbs",
+    "image_id": "ai-mixed-lights",
+    "image_file": "ai-mixed-lights.png",
+    "classes": [
+      "unlit Christmas light bulb"
+    ],
+    "role": "visible_state_selection"
+  },
+  {
+    "case_id": "elf-shoe-train",
+    "image_id": "elf-shoe-train",
+    "classes": [
+      "elf figurine sitting in a shoe"
+    ],
+    "role": "relational_selection"
+  },
+  {
+    "case_id": "elf-bathroom",
+    "image_id": "elf-bathroom",
+    "classes": [
+      "elf figurine sitting on a toilet seat"
+    ],
+    "role": "relational_selection"
+  },
+  {
+    "case_id": "tree-ornaments-broad",
+    "image_id": "satya-tree-closeup",
+    "image_file": "satya-tree-closeup.png",
+    "classes": [
+      "Christmas ornament"
+    ],
+    "role": "broad_ornaments"
+  },
+  {
+    "case_id": "tree-mickey-ornament",
+    "image_id": "satya-tree-closeup",
+    "image_file": "satya-tree-closeup.png",
+    "classes": [
+      "Mickey Mouse ornament"
+    ],
+    "role": "specific_character_selection"
+  },
+  {
+    "case_id": "ornament-broken-red",
+    "image_id": "ornament-broken-red",
+    "classes": [
+      "broken Christmas ornament"
+    ],
+    "role": "visible_state_selection"
+  },
+  {
+    "case_id": "forms-lighted-odd-one-out",
+    "image_id": "satya-lighted-snowmen",
+    "image_file": "satya-lighted-snowmen.jpg",
+    "classes": [
+      "snowman that is the odd one out"
+    ],
+    "role": "underspecified_selection"
+  },
+  {
+    "case_id": "lights-different-from-others",
+    "image_id": "ai-mixed-lights",
+    "image_file": "ai-mixed-lights.png",
+    "classes": [
+      "Christmas light bulbs that look different from the others"
+    ],
+    "role": "underspecified_selection"
+  },
+  {
+    "case_id": "sweater-odd-one-out",
+    "image_id": "ai-mixed-sweaters",
+    "image_file": "ai-mixed-sweaters.png",
+    "classes": [
+      "person wearing the sweater that is the odd one out"
+    ],
+    "role": "visual_oddity_query"
+  },
+  {
+    "case_id": "forms-snow-broad",
+    "image_id": "snowman-fence-valerio",
+    "image_file": "snowman-fence-valerio.jpg",
+    "classes": [
+      "snowman"
+    ],
+    "role": "representation_query",
+    "matrix_row": "Snow-built snowman",
+    "matrix_column": "broad"
+  },
+  {
+    "case_id": "forms-snow-printed-cup",
+    "image_id": "snowman-fence-valerio",
+    "image_file": "snowman-fence-valerio.jpg",
+    "classes": [
+      "snowman illustration printed on a cup"
+    ],
+    "role": "representation_query",
+    "matrix_row": "Snow-built snowman",
+    "matrix_column": "printed-cup"
+  },
+  {
+    "case_id": "forms-snow-inflatable",
+    "image_id": "snowman-fence-valerio",
+    "image_file": "snowman-fence-valerio.jpg",
+    "classes": [
+      "inflatable snowman"
+    ],
+    "role": "representation_query",
+    "matrix_row": "Snow-built snowman",
+    "matrix_column": "inflatable"
+  },
+  {
+    "case_id": "forms-cup-broad",
+    "image_id": "satya-snowman-cup",
+    "image_file": "satya-snowman-cup.jpg",
+    "classes": [
+      "snowman"
+    ],
+    "role": "representation_query",
+    "matrix_row": "Snowman illustration on a cup",
+    "matrix_column": "broad"
+  },
+  {
+    "case_id": "forms-cup-real-snow",
+    "image_id": "satya-snowman-cup",
+    "image_file": "satya-snowman-cup.jpg",
+    "classes": [
+      "snowman made of real snow"
+    ],
+    "role": "representation_query",
+    "matrix_row": "Snowman illustration on a cup",
+    "matrix_column": "real-snow"
+  },
+  {
+    "case_id": "forms-cup-inflatable",
+    "image_id": "satya-snowman-cup",
+    "image_file": "satya-snowman-cup.jpg",
+    "classes": [
+      "inflatable snowman"
+    ],
+    "role": "representation_query",
+    "matrix_row": "Snowman illustration on a cup",
+    "matrix_column": "inflatable"
+  },
+  {
+    "case_id": "forms-inflatable-broad",
+    "image_id": "satya-christmas-display",
+    "image_file": "satya-christmas-display.png",
+    "classes": [
+      "snowman"
+    ],
+    "role": "representation_query",
+    "matrix_row": "Inflatable snowman",
+    "matrix_column": "broad"
+  },
+  {
+    "case_id": "forms-inflatable-real-snow",
+    "image_id": "satya-christmas-display",
+    "image_file": "satya-christmas-display.png",
+    "classes": [
+      "snowman made of real snow"
+    ],
+    "role": "representation_query",
+    "matrix_row": "Inflatable snowman",
+    "matrix_column": "real-snow"
+  },
+  {
+    "case_id": "forms-inflatable-printed-cup",
+    "image_id": "satya-christmas-display",
+    "image_file": "satya-christmas-display.png",
+    "classes": [
+      "snowman illustration printed on a cup"
+    ],
+    "role": "representation_query",
+    "matrix_row": "Inflatable snowman",
+    "matrix_column": "printed-cup"
+  },
+  {
+    "case_id": "forms-lighted-broad",
+    "image_id": "satya-lighted-snowmen",
+    "image_file": "satya-lighted-snowmen.jpg",
+    "classes": [
+      "snowman"
+    ],
+    "role": "representation_query",
+    "matrix_row": "Illuminated frame decorations",
+    "matrix_column": "broad"
+  },
+  {
+    "case_id": "forms-lighted-real-snow",
+    "image_id": "satya-lighted-snowmen",
+    "image_file": "satya-lighted-snowmen.jpg",
+    "classes": [
+      "snowman made of real snow"
+    ],
+    "role": "representation_query",
+    "matrix_row": "Illuminated frame decorations",
+    "matrix_column": "real-snow"
+  },
+  {
+    "case_id": "forms-lighted-printed-cup",
+    "image_id": "satya-lighted-snowmen",
+    "image_file": "satya-lighted-snowmen.jpg",
+    "classes": [
+      "snowman illustration printed on a cup"
+    ],
+    "role": "representation_query",
+    "matrix_row": "Illuminated frame decorations",
+    "matrix_column": "printed-cup"
+  },
+  {
+    "case_id": "forms-lighted-black-top-hat",
+    "image_id": "satya-lighted-snowmen",
+    "image_file": "satya-lighted-snowmen.jpg",
+    "classes": [
+      "snowman wearing a black top hat rather than a red Santa hat"
+    ],
+    "role": "explicit_attribute_selection"
+  },
+  {
+    "case_id": "vague-best-dressed-question",
+    "image_id": "ai-mixed-sweaters",
+    "image_file": "ai-mixed-sweaters.png",
+    "classes": [
+      "Who is best dressed for Christmas?"
+    ],
+    "role": "contextual_judgment",
+    "prompt_pair": "best-dressed",
+    "wording": "question"
+  },
+  {
+    "case_id": "vague-best-dressed-description",
+    "image_id": "ai-mixed-sweaters",
+    "image_file": "ai-mixed-sweaters.png",
+    "classes": [
+      "person best dressed for Christmas"
+    ],
+    "role": "contextual_judgment",
+    "prompt_pair": "best-dressed",
+    "wording": "description"
+  },
+  {
+    "case_id": "vague-party-ready-question",
+    "image_id": "ai-mixed-sweaters",
+    "image_file": "ai-mixed-sweaters.png",
+    "classes": [
+      "Who looks ready for a Christmas party?"
+    ],
+    "role": "contextual_judgment",
+    "prompt_pair": "party-ready",
+    "wording": "question"
+  },
+  {
+    "case_id": "vague-party-ready-description",
+    "image_id": "ai-mixed-sweaters",
+    "image_file": "ai-mixed-sweaters.png",
+    "classes": [
+      "person who looks ready for a Christmas party"
+    ],
+    "role": "contextual_judgment",
+    "prompt_pair": "party-ready",
+    "wording": "description"
+  },
+  {
+    "case_id": "vague-unusual-seat-question",
+    "image_id": "elf-bathroom",
+    "image_file": "elf-bathroom.jpg",
+    "classes": [
+      "Who has found an unusual seat?"
+    ],
+    "role": "contextual_judgment",
+    "prompt_pair": "unusual-seat",
+    "wording": "question"
+  },
+  {
+    "case_id": "vague-unusual-seat-description",
+    "image_id": "elf-bathroom",
+    "image_file": "elf-bathroom.jpg",
+    "classes": [
+      "character that has found an unusual seat"
+    ],
+    "role": "contextual_judgment",
+    "prompt_pair": "unusual-seat",
+    "wording": "description"
+  },
+  {
+    "case_id": "vague-hot-chocolate-question",
+    "image_id": "satya-snowman-cup",
+    "image_file": "satya-snowman-cup.jpg",
+    "classes": [
+      "What could I drink hot chocolate from?"
+    ],
+    "role": "purpose_and_use",
+    "prompt_pair": "hot-chocolate",
+    "wording": "question"
+  },
+  {
+    "case_id": "vague-hot-chocolate-description",
+    "image_id": "satya-snowman-cup",
+    "image_file": "satya-snowman-cup.jpg",
+    "classes": [
+      "object I could drink hot chocolate from"
+    ],
+    "role": "purpose_and_use",
+    "prompt_pair": "hot-chocolate",
+    "wording": "description"
+  },
+  {
+    "case_id": "vague-warm-head-question",
+    "image_id": "satya-santa-hat-selfie",
+    "image_file": "satya-santa-hat-selfie.png",
+    "classes": [
+      "What could I wear to keep my head warm?"
+    ],
+    "role": "purpose_and_use",
+    "prompt_pair": "warm-head",
+    "wording": "question"
+  },
+  {
+    "case_id": "vague-warm-head-description",
+    "image_id": "satya-santa-hat-selfie",
+    "image_file": "satya-santa-hat-selfie.png",
+    "classes": [
+      "item I could wear to keep my head warm"
+    ],
+    "role": "purpose_and_use",
+    "prompt_pair": "warm-head",
+    "wording": "description"
+  },
+  {
+    "case_id": "vague-tree-topper-question",
+    "image_id": "satya-christmas-tree",
+    "image_file": "satya-christmas-tree.png",
+    "classes": [
+      "What could go on top of the Christmas tree?"
+    ],
+    "role": "purpose_and_use",
+    "prompt_pair": "tree-topper",
+    "wording": "question"
+  },
+  {
+    "case_id": "vague-tree-topper-description",
+    "image_id": "satya-christmas-tree",
+    "image_file": "satya-christmas-tree.png",
+    "classes": [
+      "decoration that could go on top of a Christmas tree"
+    ],
+    "role": "purpose_and_use",
+    "prompt_pair": "tree-topper",
+    "wording": "description"
+  },
+  {
+    "case_id": "vague-needs-replacing-question",
+    "image_id": "ornament-broken-red",
+    "image_file": "ornament-broken-red.jpg",
+    "classes": [
+      "Which decoration needs replacing?"
+    ],
+    "role": "purpose_and_use",
+    "prompt_pair": "needs-replacing",
+    "wording": "question"
+  },
+  {
+    "case_id": "vague-needs-replacing-description",
+    "image_id": "ornament-broken-red",
+    "image_file": "ornament-broken-red.jpg",
+    "classes": [
+      "decoration that needs replacing"
+    ],
+    "role": "purpose_and_use",
+    "prompt_pair": "needs-replacing",
+    "wording": "description"
+  },
+  {
+    "case_id": "vague-needs-replacing-explicit-control",
+    "image_id": "ornament-broken-red",
+    "image_file": "ornament-broken-red.jpg",
+    "classes": [
+      "broken Christmas ornament"
+    ],
+    "role": "matched_upload_explicit_control"
+  }
+]

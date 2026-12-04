@@ -1,0 +1,46 @@
+{
+  "case_id": "sweater-right-neighbor",
+  "image_id": "ai-mixed-sweaters",
+  "model": "vlm-4b",
+  "classes": [
+    "person standing immediately to the viewer's right of the person wearing a Christmas sweater"
+  ],
+  "description": "person standing immediately to the viewer's right of the person wearing a Christmas sweater",
+  "role": "relational_selection",
+  "requested_at_utc": "2026-12-02T22:44:43.449292+00:00",
+  "status": "ok",
+  "box_count": 1,
+  "class_counts": [
+    {
+      "index": 0,
+      "name": "person standing immediately to the viewer's right of the person wearing a Christmas sweater",
+      "count": 1
+    }
+  ],
+  "client_request_seconds": 1.0334877921268344,
+  "response_file": "sweater-right-neighbor/vlm-4b.response.json",
+  "overlay_file": "sweater-right-neighbor/vlm-4b.annotated.jpg",
+  "error": null,
+  "http_status": null,
+  "error_response_file": null,
+  "endpoint": "https://api.ultralytics.com/v1/predict",
+  "source_filename": "ai-mixed-sweaters.png",
+  "source_sha256": "be22e5fbae28c5f5eccc605d74c40160435465dad94e572618458b344cc1b41b",
+  "uploaded_sha256": "17704464734e1d3fc2fd691c4a6356cc1c3c9158cf0b8432e4ccfebb6f6dff36",
+  "source_size": [
+    1672,
+    941
+  ],
+  "oriented_size": [
+    1672,
+    941
+  ],
+  "uploaded_size": [
+    1672,
+    941
+  ],
+  "maximum_uploaded_side": 2048,
+  "resized": false,
+  "resize_filter": null,
+  "upload_changes": "EXIF orientation normalized; no resizing; RGB JPEG quality 95"
+}

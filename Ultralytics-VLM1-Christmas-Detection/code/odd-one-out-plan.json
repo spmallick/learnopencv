@@ -1,0 +1,11 @@
+[
+  {
+    "case_id": "sweater-odd-one-out",
+    "image_id": "ai-mixed-sweaters",
+    "image_file": "ai-mixed-sweaters.png",
+    "classes": [
+      "person wearing the sweater that is the odd one out"
+    ],
+    "role": "visual_oddity_query"
+  }
+]

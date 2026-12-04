@@ -1,0 +1,64 @@
+{
+  "case_id": "santa-scene-details",
+  "image_id": "satya-santa-scene",
+  "model": "vlm-4b",
+  "classes": [
+    "Santa Claus",
+    "Santa hat",
+    "illuminated palm tree",
+    "star-shaped decoration"
+  ],
+  "description": "Santa Claus; Santa hat; illuminated palm tree; star-shaped decoration",
+  "role": "multiple_objects_and_accessories",
+  "requested_at_utc": "2026-12-02T22:44:17.823834+00:00",
+  "status": "ok",
+  "box_count": 32,
+  "class_counts": [
+    {
+      "index": 0,
+      "name": "Santa Claus",
+      "count": 0
+    },
+    {
+      "index": 1,
+      "name": "Santa hat",
+      "count": 1
+    },
+    {
+      "index": 2,
+      "name": "illuminated palm tree",
+      "count": 14
+    },
+    {
+      "index": 3,
+      "name": "star-shaped decoration",
+      "count": 17
+    }
+  ],
+  "client_request_seconds": 1.9667352079413831,
+  "response_file": "santa-scene-details/vlm-4b.response.json",
+  "overlay_file": "santa-scene-details/vlm-4b.annotated.jpg",
+  "error": null,
+  "http_status": null,
+  "error_response_file": null,
+  "endpoint": "https://api.ultralytics.com/v1/predict",
+  "source_filename": "satya-santa-scene.png",
+  "source_sha256": "c9e03b60012f33826298b7a7100dca400c1832d99b9eadbce72d985e770110f7",
+  "uploaded_sha256": "44942c4e9b0669954df9e7894cf97332397b8da2881bbddb537f656aaec51f0e",
+  "source_size": [
+    1368,
+    631
+  ],
+  "oriented_size": [
+    1368,
+    631
+  ],
+  "uploaded_size": [
+    1368,
+    631
+  ],
+  "maximum_uploaded_side": 2048,
+  "resized": false,
+  "resize_filter": null,
+  "upload_changes": "EXIF orientation normalized; no resizing; RGB JPEG quality 95"
+}

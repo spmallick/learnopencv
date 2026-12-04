@@ -1,0 +1,46 @@
+{
+  "case_id": "forms-snow-printed-cup",
+  "image_id": "snowman-fence-valerio",
+  "model": "vlm-4b",
+  "classes": [
+    "snowman illustration printed on a cup"
+  ],
+  "description": "snowman illustration printed on a cup",
+  "role": "representation_query",
+  "requested_at_utc": "2026-12-04T19:04:09.576853+00:00",
+  "status": "ok",
+  "box_count": 0,
+  "class_counts": [
+    {
+      "index": 0,
+      "name": "snowman illustration printed on a cup",
+      "count": 0
+    }
+  ],
+  "client_request_seconds": 2.7156109577044845,
+  "response_file": "forms-snow-printed-cup/vlm-4b.response.json",
+  "overlay_file": "forms-snow-printed-cup/vlm-4b.annotated.jpg",
+  "error": null,
+  "http_status": null,
+  "error_response_file": null,
+  "endpoint": "https://api.ultralytics.com/v1/predict",
+  "source_filename": "snowman-fence-valerio.jpg",
+  "source_sha256": "e251c7818cff876753dc342dc30d7749cb6da12b1e3f6f53f23a9f041c2859f5",
+  "uploaded_sha256": "be8e63d15b126c11eb2f8aaab630b3abe33d346955f928d49d29d6f2832ad9b1",
+  "source_size": [
+    4160,
+    6240
+  ],
+  "oriented_size": [
+    4160,
+    6240
+  ],
+  "uploaded_size": [
+    1365,
+    2048
+  ],
+  "maximum_uploaded_side": 2048,
+  "resized": true,
+  "resize_filter": "Pillow LANCZOS",
+  "upload_changes": "EXIF orientation normalized; downscaled from 4160x6240 to 1365x2048; RGB JPEG quality 95"
+}

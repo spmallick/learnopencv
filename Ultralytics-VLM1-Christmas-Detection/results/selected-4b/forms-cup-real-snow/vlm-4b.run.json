@@ -1,0 +1,46 @@
+{
+  "case_id": "forms-cup-real-snow",
+  "image_id": "satya-snowman-cup",
+  "model": "vlm-4b",
+  "classes": [
+    "snowman made of real snow"
+  ],
+  "description": "snowman made of real snow",
+  "role": "representation_query",
+  "requested_at_utc": "2026-12-04T19:04:19.183676+00:00",
+  "status": "ok",
+  "box_count": 0,
+  "class_counts": [
+    {
+      "index": 0,
+      "name": "snowman made of real snow",
+      "count": 0
+    }
+  ],
+  "client_request_seconds": 1.8168792501091957,
+  "response_file": "forms-cup-real-snow/vlm-4b.response.json",
+  "overlay_file": "forms-cup-real-snow/vlm-4b.annotated.jpg",
+  "error": null,
+  "http_status": null,
+  "error_response_file": null,
+  "endpoint": "https://api.ultralytics.com/v1/predict",
+  "source_filename": "satya-snowman-cup.jpg",
+  "source_sha256": "715ffc1c506737a9f791e0d844e3c0ac307c9d2a95c8e9da824577238af0ba74",
+  "uploaded_sha256": "b5138195f1a2da7e22b420472bf1039d7c26b6f14b95bd1f048366c8cc37745e",
+  "source_size": [
+    2880,
+    3840
+  ],
+  "oriented_size": [
+    2880,
+    3840
+  ],
+  "uploaded_size": [
+    1536,
+    2048
+  ],
+  "maximum_uploaded_side": 2048,
+  "resized": true,
+  "resize_filter": "Pillow LANCZOS",
+  "upload_changes": "EXIF orientation normalized; downscaled from 2880x3840 to 1536x2048; RGB JPEG quality 95"
+}
