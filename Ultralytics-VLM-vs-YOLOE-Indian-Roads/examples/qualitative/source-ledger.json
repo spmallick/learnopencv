@@ -1,0 +1,144 @@
+{
+  "created_at_utc": "2026-12-06T22:30:42.021851+00:00",
+  "scope": "Three newly collected, openly licensed qualitative inputs for a new experiment; not the original 29-image video study and no scoring claim.",
+  "manual_visual_review": "Previews were visually inspected before selection. The first two originals match Commons SHA1; Aronda is the documented upstream 1920-pixel rendition. All local files were decoded and hashed.",
+  "originals_unchanged": false,
+  "source_modifications_disclosed": true,
+  "no_inference_calls_made": true,
+  "no_artificial_prediction_boxes": true,
+  "images": [
+    {
+      "id": "ppe-himeji-workers",
+      "scene": "ppe",
+      "title": "File:Himeji Castle Construction Workers (4060073031).jpg",
+      "filename": "himeji-construction-workers.jpg",
+      "creator": "Kojach",
+      "creator_url": "https://www.flickr.com/people/37325040@N07/",
+      "canonical_source": "https://www.flickr.com/photos/kojach/4060073031/",
+      "visual_notes": "Five construction workers seen from behind, several clear hard hats and work equipment, partial occlusion. No high-visibility vests or held hard hat is clearly visible. Useful hard-hat detection and absent-condition control; not an Indian scene. Do not claim a held-hat example.",
+      "place": "Himeji Castle, Japan",
+      "commons_source": "https://commons.wikimedia.org/wiki/File:Himeji_Castle_Construction_Workers_(4060073031).jpg",
+      "licence": {
+        "name": "CC BY 2.0",
+        "url": "https://creativecommons.org/licenses/by/2.0",
+        "attribution_required": "true",
+        "share_alike": false
+      },
+      "retrieved_at_utc": "2026-12-06T22:30:41.409570+00:00",
+      "file": {
+        "bytes": 3854201,
+        "sha256": "1fd8040084ef444e2483d2401d6375388f05f3ef92fc58a85d7450fcd101a6b0",
+        "original_commons_sha1": "a890218518bb533fd10025f17f1e02d3a30c627d",
+        "local_sha1": "a890218518bb533fd10025f17f1e02d3a30c627d",
+        "width": 3888,
+        "height": 2592,
+        "download_url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Himeji_Castle_Construction_Workers_%284060073031%29.jpg",
+        "original_source_url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Himeji_Castle_Construction_Workers_%284060073031%29.jpg",
+        "archive_file": "examples/qualitative/scenes.zip",
+        "archive_member": "ppe/himeji-construction-workers.jpg"
+      },
+      "licence_evidence": {
+        "description_page_revision": 1298413783,
+        "permanent_page_url": "https://commons.wikimedia.org/w/index.php?title=File:Himeji_Castle_Construction_Workers_(4060073031).jpg&oldid=1298413783",
+        "licence_name": "CC BY 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by/2.0",
+        "flickr_review": "Commons records FlickreviewR confirmation of CC BY2.0 on 2015-09-11.",
+        "evidence_note": "Canonical Commons license and description-page revision verified; original source-page snapshots remain in the local editorial archive."
+      },
+      "modifications": "Original downloaded unchanged. Inference preparation and annotated derivatives are separate outputs.",
+      "credit_markdown_original": "Photo: [Kojach](https://www.flickr.com/people/37325040@N07/), [Himeji Castle Construction Workers (4060073031).jpg](https://www.flickr.com/photos/kojach/4060073031/) via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Himeji_Castle_Construction_Workers_(4060073031).jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0). Original downloaded unchanged.",
+      "credit_markdown_annotated_template": "Photo: [Kojach](https://www.flickr.com/people/37325040@N07/), [Himeji Castle Construction Workers (4060073031).jpg](https://www.flickr.com/photos/kojach/4060073031/) via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Himeji_Castle_Construction_Workers_(4060073031).jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0). Changes: resized/re-encoded to JPEG and annotated with actual model predictions; derivative figure under CC BY 2.0.",
+      "study_scope": "New qualitative example collected December 6, 2026. Not one of the original 29 video-study images; no results or ground-truth annotations are supplied."
+    },
+    {
+      "id": "road-jaipur-traffic",
+      "scene": "road",
+      "title": "File:Jaipur - Verkehr 2.jpg",
+      "filename": "jaipur-motorcycle-traffic.jpg",
+      "creator": "Wolfgang Sauber",
+      "visual_notes": "Street-level Jaipur traffic with multiple motorcycle/scooter riders, several visible helmets, other head coverings, passengers and an adjacent motorized rickshaw. Good varied-target qualitative scene; partial occlusion and rider-vs-passenger definition require review.",
+      "place": "Jaipur, Rajasthan, India",
+      "creator_url": "https://commons.wikimedia.org/wiki/User:Xenophon",
+      "canonical_source": "https://commons.wikimedia.org/wiki/File:Jaipur_-_Verkehr_2.jpg",
+      "commons_source": "https://commons.wikimedia.org/wiki/File:Jaipur_-_Verkehr_2.jpg",
+      "licence": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attribution_required": "true",
+        "share_alike": true
+      },
+      "retrieved_at_utc": "2026-12-06T22:30:41.539265+00:00",
+      "file": {
+        "bytes": 3314606,
+        "sha256": "8d3fd64126718b6529db466274a1eff44664d3b3ed27e19a92618aa572f3f4b1",
+        "original_commons_sha1": "047a67e0a27d2e60f5c7bd8286f0aa91760d3aef",
+        "local_sha1": "047a67e0a27d2e60f5c7bd8286f0aa91760d3aef",
+        "width": 3312,
+        "height": 2284,
+        "download_url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Jaipur_-_Verkehr_2.jpg",
+        "original_source_url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Jaipur_-_Verkehr_2.jpg",
+        "archive_file": "examples/qualitative/scenes.zip",
+        "archive_member": "road/jaipur-motorcycle-traffic.jpg"
+      },
+      "licence_evidence": {
+        "description_page_revision": 888598939,
+        "permanent_page_url": "https://commons.wikimedia.org/w/index.php?title=File:Jaipur_-_Verkehr_2.jpg&oldid=888598939",
+        "licence_name": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "evidence_note": "Canonical Commons license and description-page revision verified; original source-page snapshots remain in the local editorial archive."
+      },
+      "modifications": "Original downloaded unchanged. Inference preparation and annotated derivatives are separate outputs.",
+      "credit_markdown_original": "Photo: [Wolfgang Sauber](https://commons.wikimedia.org/wiki/User:Xenophon), [Jaipur - Verkehr 2.jpg](https://commons.wikimedia.org/wiki/File:Jaipur_-_Verkehr_2.jpg) via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Jaipur_-_Verkehr_2.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0). Original downloaded unchanged.",
+      "credit_markdown_annotated_template": "Photo: [Wolfgang Sauber](https://commons.wikimedia.org/wiki/User:Xenophon), [Jaipur - Verkehr 2.jpg](https://commons.wikimedia.org/wiki/File:Jaipur_-_Verkehr_2.jpg) via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Jaipur_-_Verkehr_2.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0). Changes: resized/re-encoded to JPEG and annotated with actual model predictions; derivative figure under CC BY-SA 4.0.",
+      "study_scope": "New qualitative example collected December 6, 2026. Not one of the original 29 video-study images; no results or ground-truth annotations are supplied."
+    },
+    {
+      "id": "desi-aronda-night",
+      "scene": "desi",
+      "title": "File:Aronda, Maharashtra, January, 2018.jpg",
+      "filename": "aronda-rickshaw-cow-night.jpg",
+      "creator": "Alexey Komarov",
+      "visual_notes": "Night roadside scene showing a clear auto-rickshaw and resting cattle beside a small shop. Strong target combination for the desi prompt; low light is an explicit challenge. The shop is not a clear street-food cart.",
+      "place": "Aronda, Maharashtra, India",
+      "creator_url": "https://commons.wikimedia.org/wiki/User:Alexkom000",
+      "canonical_source": "https://commons.wikimedia.org/wiki/File:Aronda,_Maharashtra,_January,_2018.jpg",
+      "commons_source": "https://commons.wikimedia.org/wiki/File:Aronda,_Maharashtra,_January,_2018.jpg",
+      "licence": {
+        "name": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attribution_required": "true",
+        "share_alike": true
+      },
+      "retrieved_at_utc": "2026-12-06T22:30:42.020008+00:00",
+      "file": {
+        "bytes": 843277,
+        "sha256": "32545a2bd145d06573c8609bbd8fa78e269c8b790558b2af91e7f2108655a53a",
+        "original_commons_sha1": "685852ac49ba4c8e30185a71801193c87c36d363",
+        "local_sha1": "a6df280adf2058b6e42bf2dd95bd16d1a283c17c",
+        "width": 1920,
+        "height": 1280,
+        "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Aronda%2C_Maharashtra%2C_January%2C_2018.jpg/1920px-Aronda%2C_Maharashtra%2C_January%2C_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "original_source_url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Aronda%2C_Maharashtra%2C_January%2C_2018.jpg",
+        "archive_file": "examples/qualitative/scenes.zip",
+        "archive_member": "desi/aronda-rickshaw-cow-night.jpg"
+      },
+      "licence_evidence": {
+        "description_page_revision": 1257815371,
+        "permanent_page_url": "https://commons.wikimedia.org/w/index.php?title=File:Aronda,_Maharashtra,_January,_2018.jpg&oldid=1257815371",
+        "licence_name": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "evidence_note": "Canonical Commons license and description-page revision verified; original source-page snapshots remain in the local editorial archive."
+      },
+      "modifications": "Wikimedia-generated 1920-pixel rendition; downloaded unchanged, no further modifications. Inference preparation and annotated derivatives are separate outputs.",
+      "credit_markdown_original": "Photo: [Alexey Komarov](https://commons.wikimedia.org/wiki/User:Alexkom000), [Aronda, Maharashtra, January, 2018.jpg](https://commons.wikimedia.org/wiki/File:Aronda,_Maharashtra,_January,_2018.jpg) via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Aronda,_Maharashtra,_January,_2018.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0). Wikimedia-generated 1920-pixel rendition; downloaded unchanged, no further modifications.",
+      "credit_markdown_annotated_template": "Photo: [Alexey Komarov](https://commons.wikimedia.org/wiki/User:Alexkom000), [Aronda, Maharashtra, January, 2018.jpg](https://commons.wikimedia.org/wiki/File:Aronda,_Maharashtra,_January,_2018.jpg) via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Aronda,_Maharashtra,_January,_2018.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0). Changes: resized/re-encoded to JPEG and annotated with actual model predictions; derivative figure under CC BY-SA 4.0.",
+      "study_scope": "New qualitative example collected December 6, 2026. Not one of the original 29 video-study images; no results or ground-truth annotations are supplied."
+    }
+  ],
+  "archive": {
+    "file": "examples/qualitative/scenes.zip",
+    "sha256": "3fa29ccdedf7791fc6930280f1c51d1c8cb370eb2fd388872c793c85e0a204dd",
+    "bytes": 7963371,
+    "members": "Three JPEG inputs and CREDITS.md; no predictions supplied."
+  }
+}

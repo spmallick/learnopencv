@@ -52,6 +52,10 @@ YOLOE uses `yoloe-26l-seg.pt` with confidence 0.25. A load failure does not sile
 
 The classes are supplied to the VLM API as repeated multipart fields. This follows the documented interface without relying on serialized-list handling. The current API also accepts other documented list representations; the original notebook's blanket warning against JSON-list fields has been corrected.
 
+## Three supplied qualitative examples
+
+[examples/qualitative](examples/qualitative/README.md) contains one newly licensed photograph per scene group in a single `scenes.zip`: Himeji construction workers in Japan, Jaipur motorcycle traffic, and an Aronda rickshaw/cattle scene at night. They are new qualitative inputs, not the original 29 video-study images. No predictions are supplied yet. Upload that ZIP through the notebook's existing workflow, and preserve its [complete credits](examples/qualitative/IMAGE_CREDITS.md), including CC BY-SA 4.0 on the Jaipur and Aronda adapted figures.
+
 ## Read the outputs
 
 The output ZIP contains `out/` and the exact shared JPEGs in `prep/`:
@@ -89,6 +93,8 @@ Ultralytics-VLM-vs-YOLOE-Indian-Roads/
 ├── requirements.txt
 ├── prompts.json
 ├── ultralytics_vlm_vs_yoloe.ipynb
+├── examples/
+│   └── qualitative/  # One ZIP, full credits, source ledger and usage notes
 ├── sample/
 │   └── christmas-display.png
 ├── sources/
