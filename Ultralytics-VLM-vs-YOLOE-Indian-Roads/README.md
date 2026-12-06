@@ -1,0 +1,131 @@
+# Ultralytics VLM vs YOLOE-26: Test It on Your Own Images
+
+This notebook accompanies the LearnOpenCV video [Ultralytics VLM vs YOLOE: Tested on Indian Roads](https://www.youtube.com/watch?v=4tUoJJ7JEok). It is a maintained copy of the [public Colab notebook shared by LearnOpenCV](https://colab.research.google.com/drive/1oUqn107LGfU2NIpRvbC66xCmaL12ZOa2?usp=sharing). The companion article is in preparation; this README does not claim that an unpublished article or default-branch thumbnail is already available.
+
+The original flow is retained: three scene folders, the same class descriptions, two frames per video, shared 1,280-pixel JPEG preparation, hosted VLM1 2B and 4B, local YOLOE-26l, three-model grids, tables and a results ZIP. The original public notebook has no saved outputs or study images. This package does not reproduce or redistribute the video's 29 licensed study inputs or its measured results. Runs on your files produce new results.
+
+## Install and open
+
+Use Python 3.10 or newer. A GPU Colab runtime is recommended for the full comparison; local CPU execution is also possible. VLM runs through Ultralytics Platform, so a local GPU is not used for its API inference.
+
+```shell
+python -m pip install -r requirements.txt
+```
+
+Open `ultralytics_vlm_vs_yoloe.ipynb` in Colab or Jupyter and run the cells in order. In local Jupyter, use this project folder as the notebook's working directory so the bundled sample can be found. The notebook can also fetch the exact credited sample from its pinned public source.
+
+The requirements pin Ultralytics 8.4.228, the version used for this maintained companion's validation. The original cleared notebook did not record the video run's package version. YOLOE weights and its text encoder download from the official Ultralytics assets repository on first use; they are not distributed in this package.
+
+Use your own Ultralytics Platform key. The notebook reads `ULTRALYTICS_API_KEY` from the environment or asks with a hidden `getpass` prompt. Never save a key in a notebook cell, output, commit, screenshot or shared command history. Check current Platform pricing, account access and prediction limits before running a batch.
+
+## Quick test
+
+Run the install, settings, key and Quick test cells. This sends one VLM1 4B request on the supplied Christmas-display photograph with the classes `snowman`, `Santa Claus`, and `reindeer`. The photograph is by Satya Mallick and is included with its credit. It is a separate smoke-test input, not an Indian-street/PPE study image. The prepared JPEG and exact successful response are retained in a new temporary folder.
+
+## Full comparison on your files
+
+Create the following structure and compress it as `scenes.zip`:
+
+```text
+scenes.zip
+├── ppe/
+│   └── your-photo-or-video
+├── road/
+│   └── your-photo-or-video
+└── desi/
+    └── your-photo-or-video
+```
+
+Upload the ZIP through Colab's Files panel and wait for completion. Alternatively set `SCENES_ZIP` in the settings cell to an explicit local path, or set `USE_DRIVE=True` to mount Google Drive. Use roughly 400 MB or less and prefer 720p/1080p videos. Each run gets a new working directory, so it does not erase the previous run.
+
+The class descriptions match the original notebook:
+
+| Scene | Ordered classes |
+| --- | --- |
+| `ppe` | `hard hat`, `high-vis vest`, `person without a hard hat` |
+| `road` | `motorcycle rider`, `helmet`, `rider without a helmet` |
+| `desi` | `auto-rickshaw`, `cow`, `street food cart` |
+
+Two frames are selected per video, at 30% and 70% of its reported frame count. Photographs and extracted frames are reduced proportionally when needed to a maximum side of 1,280 pixels and encoded as JPEG at quality 92. The same prepared file is sent to both VLM sizes and passed to local YOLOE. Its SHA-256 is checked before each prediction and before export. This common source does not guarantee identical internal preprocessing: YOLOE's network input is explicitly `imgsz=640`, while hosted VLM preprocessing is controlled by the service.
+
+YOLOE uses `yoloe-26l-seg.pt` with confidence 0.25. A load failure does not silently substitute the smaller 26s checkpoint. The chosen checkpoint hash, device, GPU name where applicable, confidence, image size and library versions are recorded. One warm-up per scene and class setup are excluded from each local timed prediction. CUDA synchronization uses the actual selected device.
+
+The classes are supplied to the VLM API as repeated multipart fields. This follows the documented interface without relying on serialized-list handling. The current API also accepts other documented list representations; the original notebook's blanket warning against JSON-list fields has been corrected.
+
+## Read the outputs
+
+The output ZIP contains `out/` and the exact shared JPEGs in `prep/`:
+
+- `grid_<scene>_<index>.jpg`: one prepared image with each model's returned boxes.
+- `results.csv`: per-image status, returned counts, client time and separate VLM server inference time.
+- `statuses.csv`: successful, failed and unrun image counts.
+- `summary.csv`: timing and returned-box aggregates from successful predictions only.
+- `raw_*.json`: successful VLM response bytes or clearly identified serialized YOLOE predictions.
+- `error_*.txt`: redacted HTTP error responses when applicable.
+- `run-manifest.json`: source/upload/raw hashes, exact class lists, preprocessing, model settings and environment.
+
+A successful empty list is zero detections. HTTP, parsing and local-model errors remain errors; their counts and times are blank. Account/access/rate-limit failures stop later API calls without relabeling unrun cases as zero. Requests are not retried automatically.
+
+VLM `time_s` includes the complete API round trip and network travel. YOLOE `time_s` measures local `predict` wall time, with warm-up excluded. VLM server-reported inference is a separate field. These measurements use different hardware and include different stages; they are not an equal-hardware speed benchmark. Returned counts alone are not accuracy, precision or recall. Review every box and retain the creators' credits before publishing your results.
+
+## Validation
+
+```shell
+python -m unittest discover -s tests -v
+```
+
+Ten offline tests exercise the actual notebook code: original defaults and syntax, exact historical HTTP-fixture identities, repeated class fields, raw-response preservation, key redaction/no retry, valid/invalid/empty boxes, ZIP path and symlink protection, shared JPEG preparation/source immutability, changed-byte rejection, error/unrun distinction, grids, tables and ZIP export.
+
+The HTTP fixtures are saved VLM responses from a separate December 2, 2026 Christmas test on Satya Mallick's photo. They test request/response handling and are explicitly not fresh API calls or the 29-image study. A separate local CPU smoke test exercised the maintained YOLOE cell using the bundled photo, the explicit 26l checkpoint and current recorded settings. Its results and timing are not a Colab T4 run or a repeat of the video study. Full live API execution requires your own key.
+
+The original notebook is preserved unchanged in the local editorial archive. [Source provenance](sources/original-notebook-provenance.json) records its canonical link, timestamps and SHA-256. The refactor preserves its 23-cell structure and corrects extraction, error handling, settings and timing/provenance reporting. API access and hosted implementations can change; retain your raw records with any findings.
+
+## Files and credits
+
+```text
+Ultralytics-VLM-vs-YOLOE-Indian-Roads/
+├── README.md
+├── IMAGE_CREDITS.md
+├── requirements.txt
+├── prompts.json
+├── ultralytics_vlm_vs_yoloe.ipynb
+├── sample/
+│   └── christmas-display.png
+├── sources/
+│   └── original-notebook-provenance.json
+└── tests/
+    ├── test_notebook.py
+    └── fixtures/
+        ├── input.upload.jpg
+        ├── provenance.json
+        ├── vlm-2b.response.json
+        └── vlm-4b.response.json
+```
+
+The sample and HTTP-fixture image retain their complete credit in [IMAGE_CREDITS.md](IMAGE_CREDITS.md). Uploading your own images does not transfer their rights to this project. Keep each source, creator, applicable license or supplied permission, and modification statement with figures derived from your inputs.
+
+References: [Ultralytics annotation API](https://docs.ultralytics.com/platform/api/#run-an-annotation-model), [VLM1 annotation workflow](https://docs.ultralytics.com/platform/data/annotation/#ultralytics-vlm1), and [YOLOE documentation](https://docs.ultralytics.com/models/yoloe/).
+
+---
+
+<p align="center">
+  <a href="https://bigvision.ai/">
+    <img src="https://bigvision.ai/logos/logo.png" alt="BigVision.AI" width="300">
+  </a>
+</p>
+
+<h2 align="center">Build Production-Ready Computer Vision &amp; AI Solutions</h2>
+
+<p align="center">
+  LearnOpenCV is maintained by <a href="https://bigvision.ai/"><strong>BigVision.AI</strong></a>, a computer vision and AI consulting company. We help organizations design, build, optimize, and deploy production-ready AI solutions. Our team has deep expertise in computer vision, deep learning, multimodal AI, and edge deployment, with experience solving complex technical challenges across industries.
+</p>
+
+<p align="center">
+  Have a project in mind? Talk with our expert AI solution builders.
+</p>
+
+<p align="center">
+  <a href="https://bigvision.ai/expert-ai-solution-builders?utm_source=locv-github">
+    <img src="https://img.shields.io/badge/Get%20in%20Touch-087EA4?style=for-the-badge" alt="Get in Touch with BigVision.AI">
+  </a>
+</p>

@@ -1,0 +1,6 @@
+ultralytics==8.4.228
+requests>=2.32,<3
+Pillow>=10.1,<13
+opencv-python>=4.10,<6
+matplotlib>=3.9,<4
+pandas>=2.2,<4

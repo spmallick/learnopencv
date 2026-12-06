@@ -1,0 +1,15 @@
+{
+  "purpose": "Historical HTTP-contract fixtures from Dec2,2026 Christmas test; not fresh API calls or29-image Indian-road benchmark evidence.",
+  "classes": [
+    "snowman",
+    "Santa Claus",
+    "reindeer"
+  ],
+  "image_credit": "Photo: Satya Mallick. Supplied by the photographer for this tutorial and companion. Prepared JPEG derivative with orientation normalization and quality95 encoding; original sourcePNG unchanged.",
+  "source_sha256": "582d0666518ebecca1b69ae6e61868b82943820b51abb532c66ea3e38eaf741b",
+  "files": {
+    "input.upload.jpg": "9e74c5836c0f9c709f32ce94d742773d2c60382442d29b3e4b4f97e5647d09b3",
+    "vlm-2b.response.json": "305c4e7b1ddb317e8f7afa178504380f9727b6cec5376a055204de4b6f0b8bde",
+    "vlm-4b.response.json": "93d80ab47797ff872b6be6b4fd60584b9f5f57a64a2e680c3881e76c896f5674"
+  }
+}

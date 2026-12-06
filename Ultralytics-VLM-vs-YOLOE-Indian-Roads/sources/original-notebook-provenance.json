@@ -1,0 +1,18 @@
+{
+  "canonical_notebook_url": "https://colab.research.google.com/drive/1oUqn107LGfU2NIpRvbC66xCmaL12ZOa2?usp=sharing",
+  "official_comment_url": "https://www.youtube.com/watch?v=4tUoJJ7JEok&lc=Ugy2_VC8skjq7-6MXMt4AaABAg.Ae2AMoHxSUXAe2KB3qKC72",
+  "source_sha256": "07ada45997d58104b6382506cb8b0295a8a665b1a44822d0c6bfd7f71f767eec",
+  "source_md5": "f9a136a8ba14827b4ccb71538888a8c9",
+  "byte_size": 17709,
+  "drive_created_at_utc": "2026-12-05T17:27:19.922Z",
+  "drive_modified_at_utc": "2026-12-05T17:27:34.997Z",
+  "retrieval_method": "Google Drive connector raw-file fetch; bytes preserved unchanged.",
+  "anonymous_download_http_status": 200,
+  "anonymous_download_matches_original": true,
+  "saved_output_cells": 0,
+  "total_cells": 23,
+  "benchmark_dataset_included": false,
+  "benchmark_results_included": false,
+  "author_attribution": "Shared publicly by the LearnOpenCV YouTube account; notebook author attribution awaiting internal confirmation.",
+  "source_notebook_unmodified": "Original bytes retained in the local editorial archive; this project links to the public original."
+}
