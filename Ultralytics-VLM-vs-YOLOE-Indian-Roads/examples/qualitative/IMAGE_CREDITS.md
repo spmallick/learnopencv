@@ -25,3 +25,9 @@ Photo: [Alexey Komarov](https://commons.wikimedia.org/wiki/User:Alexkom000), [Ar
 Night roadside scene showing a clear auto-rickshaw and resting cattle beside a small shop. Strong target combination for the desi prompt; low light is an explicit challenge. The shop is not a clear street-food cart.
 
 For an annotated output, retain this credit and describe the actual changes. Share-alike applies to the adapted photograph/figure; distribute it under CC BY-SA 4.0.
+
+## Saved prepared photographs and actual prediction grids
+
+The new qualitative run is distributed in [results.zip](results.zip). Its `prep/ppe_00.jpg`, `prep/road_00.jpg` and `prep/desi_00.jpg` are resized/re-encoded JPEG derivatives of the three photographs credited above. Its `out/grid_ppe_00.jpg`, `out/grid_road_00.jpg` and `out/grid_desi_00.jpg` repeat the respective prepared photograph in three panels with actual VLM1 2B, VLM1 4B and YOLOE-26l predictions, labels and panel titles. No boxes were added by hand. The ZIP’s adjacent `IMAGE_CREDITS.md` and README repeat each full creator/source/license credit, modifications and exact covered filenames; keep those complete credits beside any displayed or reposted grid.
+
+The Himeji prepared photograph and grid are distributed under CC BY 2.0. The Jaipur and Aronda prepared photographs and grids retain CC BY-SA 4.0. The raw scene records correspond to their respective credited source; aggregate CSVs and the manifest cover all three sources. These are new results on three examples, not the original 29-image study or reviewed ground truth.

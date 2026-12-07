@@ -24,4 +24,4 @@ The original 29 study inputs were not part of that public notebook. None is redi
 
 The three new inputs are distributed once, inside [examples/qualitative/scenes.zip](examples/qualitative/scenes.zip). Their complete creator, canonical-source, license and modification credits are in [examples/qualitative/IMAGE_CREDITS.md](examples/qualitative/IMAGE_CREDITS.md), with file identities and archive members in [source-ledger.json](examples/qualitative/source-ledger.json).
 
-These are separate new qualitative examples, not the original 29-image study, and no predictions are supplied yet. Preserve CC BY-SA 4.0 and the required attribution/change notices for adapted Jaipur and Aronda photographs or figures.
+These are separate new qualitative examples, not the original 29-image study, with actual new saved predictions in [results.zip](examples/qualitative/results.zip). The result archive contains complete per-file credits and changes for its prepared JPEGs and actual prediction grids. Preserve CC BY-SA 4.0 and the required attribution/change notices for adapted Jaipur and Aronda photographs or figures.

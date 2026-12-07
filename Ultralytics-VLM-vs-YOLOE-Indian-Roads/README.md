@@ -54,7 +54,7 @@ The classes are supplied to the VLM API as repeated multipart fields. This follo
 
 ## Three supplied qualitative examples
 
-[examples/qualitative](examples/qualitative/README.md) contains one newly licensed photograph per scene group in a single `scenes.zip`: Himeji construction workers in Japan, Jaipur motorcycle traffic, and an Aronda rickshaw/cattle scene at night. They are new qualitative inputs, not the original 29 video-study images. No predictions are supplied yet. Upload that ZIP through the notebook's existing workflow, and preserve its [complete credits](examples/qualitative/IMAGE_CREDITS.md), including CC BY-SA 4.0 on the Jaipur and Aronda adapted figures.
+[examples/qualitative](examples/qualitative/README.md) contains one newly licensed photograph per scene group in a single `scenes.zip`: Himeji construction workers in Japan, Jaipur motorcycle traffic, and an Aronda rickshaw/cattle scene at night. They are new qualitative inputs, not the original 29 video-study images. The matching `results.zip` contains nine successful prediction records and 32 returned boxes from an actual Colab T4 run, with exact prepared JPEGs, raw responses, grids, tables, provenance and complete per-file credits. These are qualitative examples without reviewed ground truth or an accuracy claim. Upload `scenes.zip` through the existing notebook workflow to make a new run. Preserve the [complete credits](examples/qualitative/IMAGE_CREDITS.md), including CC BY-SA 4.0 on the Jaipur and Aronda adapted figures.
 
 ## Read the outputs
 
@@ -82,19 +82,27 @@ Eleven offline tests exercise the actual notebook code: original defaults and sy
 
 The HTTP fixtures are saved VLM responses from a separate December 2, 2026 Christmas test on Satya Mallick's photo. They test request/response handling and are explicitly not fresh API calls or the 29-image study. A separate local CPU smoke test exercised the maintained YOLOE cell using the bundled photo, the explicit 26l checkpoint and current recorded settings. Its results and timing are not a Colab T4 run or a repeat of the video study. Full live API execution requires your own key.
 
+A separate three-image run of this maintained notebook completed on Colab’s Tesla T4 (`cuda:0`) with Python 3.13.16, Ultralytics 8.4.228, PyTorch 2.14.1+cu130 and OpenCV 4.14.0. All nine model/image records succeeded. The saved evidence and runtime/source identities are in [examples/qualitative/results.zip](examples/qualitative/results.zip). The downloaded executed notebook’s first 23 source cells matched this public notebook; its private diagnostic cell is not redistributed. After correcting the active-device lookup, only YOLOE was rerun with CUDA synchronization. All 32 returned boxes matched the first run, while the six original hosted VLM responses were retained byte-for-byte without repeat API calls. This validates execution and saved provenance on the three new inputs; it does not reproduce the original 29-image study or establish a general accuracy/speed ranking.
+
 The original notebook is preserved unchanged in the local editorial archive. [Source provenance](sources/original-notebook-provenance.json) records its canonical link, timestamps and SHA-256. The refactor preserves its 23-cell structure and corrects extraction, error handling, settings and timing/provenance reporting. API access and hosted implementations can change; retain your raw records with any findings.
 
 ## Files and credits
 
 ```text
 Ultralytics-VLM-vs-YOLOE-Indian-Roads/
+├── .gitignore
 ├── README.md
 ├── IMAGE_CREDITS.md
 ├── requirements.txt
 ├── prompts.json
 ├── ultralytics_vlm_vs_yoloe.ipynb
 ├── examples/
-│   └── qualitative/  # One ZIP, full credits, source ledger and usage notes
+│   └── qualitative/
+│       ├── README.md
+│       ├── IMAGE_CREDITS.md
+│       ├── source-ledger.json
+│       ├── scenes.zip
+│       └── results.zip
 ├── sample/
 │   └── christmas-display.png
 ├── sources/
