@@ -10,10 +10,12 @@ import io
 import json
 from pathlib import Path
 import stat
+import sys
 import tempfile
 import time
+from types import ModuleType, SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, call, patch
 import warnings
 import zipfile
 
@@ -204,6 +206,42 @@ class NotebookTests(unittest.TestCase):
             self.assertEqual(archive.read("prep/ppe_00.jpg"), image.read_bytes())
             manifest = json.loads(archive.read("out/run-manifest.json"))
             self.assertEqual(len(manifest["records"]), 3)
+
+    def test_yoloe_uses_cuda_predictor_when_outer_model_remains_on_cpu(self):
+        """YOLOE's active backend can differ from the original model wrapper."""
+        image = str(self.fixtures / "input.upload.jpg")
+        weight = self.root / "mock-checkpoint.pt"
+        weight.write_bytes(b"offline test checkpoint")
+        empty_tensor = SimpleNamespace(cpu=lambda: [])
+        result = SimpleNamespace(boxes=SimpleNamespace(xyxy=empty_tensor, cls=empty_tensor, conf=empty_tensor))
+        outer_parameters = Mock(return_value=iter([SimpleNamespace(device="cpu")]))
+        detector = SimpleNamespace(
+            ckpt_path=str(weight),
+            model=SimpleNamespace(parameters=outer_parameters),
+            predictor=SimpleNamespace(device="cuda:0", model=SimpleNamespace(device="cuda:0")),
+            set_classes=Mock(),
+            predict=Mock(return_value=[result]),
+        )
+        fake_module = ModuleType("ultralytics")
+        fake_module.__version__ = "offline-test-double"
+        fake_module.YOLOE = Mock(return_value=detector)
+        synchronize = Mock()
+        gpu_name = Mock(return_value="Offline mock T4")
+        self.ns.update(
+            ultralytics=fake_module,
+            torch=SimpleNamespace(__version__="offline-test-double", cuda=SimpleNamespace(synchronize=synchronize, get_device_name=gpu_name)),
+            YOLOE_WEIGHTS="yoloe-26l-seg.pt", YOLOE_CONF=0.25, YOLOE_IMGSZ=640, YOLOE_DEVICE=0,
+            PREP={"smoke": [image]}, SCENES={"smoke": self.provenance["classes"]}, RES={}, VLM_MODELS=[],
+        )
+        with patch.dict(sys.modules, {"ultralytics": fake_module}), contextlib.redirect_stdout(io.StringIO()):
+            exec(source(16), self.ns)
+        self.assertEqual(self.ns["YOLOE_INFO"]["device_actual"], "cuda:0")
+        self.assertEqual(self.ns["YOLOE_INFO"]["gpu_name"], "Offline mock T4")
+        gpu_name.assert_called_once_with("cuda:0")
+        self.assertEqual(synchronize.call_args_list, [call("cuda:0"), call("cuda:0")])
+        outer_parameters.assert_not_called()
+        self.assertEqual(detector.predict.call_count, 2)  # One warm-up, then one timed prediction.
+        self.assertEqual(self.ns["RES"][("yoloe-26", "smoke", 0)]["status"], "ok")
 
 
 if __name__ == "__main__":

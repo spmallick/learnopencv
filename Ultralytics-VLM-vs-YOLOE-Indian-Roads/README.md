@@ -48,7 +48,7 @@ The class descriptions match the original notebook:
 
 Two frames are selected per video, at 30% and 70% of its reported frame count. Photographs and extracted frames are reduced proportionally when needed to a maximum side of 1,280 pixels and encoded as JPEG at quality 92. The same prepared file is sent to both VLM sizes and passed to local YOLOE. Its SHA-256 is checked before each prediction and before export. This common source does not guarantee identical internal preprocessing: YOLOE's network input is explicitly `imgsz=640`, while hosted VLM preprocessing is controlled by the service.
 
-YOLOE uses `yoloe-26l-seg.pt` with confidence 0.25. A load failure does not silently substitute the smaller 26s checkpoint. The chosen checkpoint hash, device, GPU name where applicable, confidence, image size and library versions are recorded. One warm-up per scene and class setup are excluded from each local timed prediction. CUDA synchronization uses the actual selected device.
+YOLOE uses `yoloe-26l-seg.pt` with confidence 0.25. A load failure does not silently substitute the smaller 26s checkpoint. The chosen checkpoint hash, device, GPU name where applicable, confidence, image size and library versions are recorded. One warm-up per scene and class setup are excluded from each local timed prediction. CUDA synchronization and GPU metadata use the active predictor’s device. The outer model wrapper can remain on the CPU while prediction runs on CUDA.
 
 The classes are supplied to the VLM API as repeated multipart fields. This follows the documented interface without relying on serialized-list handling. The current API also accepts other documented list representations; the original notebook's blanket warning against JSON-list fields has been corrected.
 
@@ -78,7 +78,7 @@ VLM `time_s` includes the complete API round trip and network travel. YOLOE `tim
 python -m unittest discover -s tests -v
 ```
 
-Ten offline tests exercise the actual notebook code: original defaults and syntax, exact historical HTTP-fixture identities, repeated class fields, raw-response preservation, key redaction/no retry, valid/invalid/empty boxes, ZIP path and symlink protection, shared JPEG preparation/source immutability, changed-byte rejection, error/unrun distinction, grids, tables and ZIP export.
+Eleven offline tests exercise the actual notebook code: original defaults and syntax, exact historical HTTP-fixture identities, repeated class fields, raw-response preservation, key redaction/no retry, valid/invalid/empty boxes, ZIP path and symlink protection, shared JPEG preparation/source immutability, changed-byte rejection, error/unrun distinction, grids, tables and ZIP export. A mock-runtime regression executes the actual YOLOE cell with a CPU outer model and CUDA predictor to check GPU metadata and both synchronization calls.
 
 The HTTP fixtures are saved VLM responses from a separate December 2, 2026 Christmas test on Satya Mallick's photo. They test request/response handling and are explicitly not fresh API calls or the 29-image study. A separate local CPU smoke test exercised the maintained YOLOE cell using the bundled photo, the explicit 26l checkpoint and current recorded settings. Its results and timing are not a Colab T4 run or a repeat of the video study. Full live API execution requires your own key.
 
