@@ -1,0 +1,17 @@
+{
+  "ppe": [
+    "hard hat",
+    "high-vis vest",
+    "person without a hard hat"
+  ],
+  "road": [
+    "motorcycle rider",
+    "helmet",
+    "rider without a helmet"
+  ],
+  "desi": [
+    "auto-rickshaw",
+    "cow",
+    "street food cart"
+  ]
+}
