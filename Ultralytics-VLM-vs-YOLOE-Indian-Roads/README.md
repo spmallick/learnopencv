@@ -1,8 +1,18 @@
-# Ultralytics VLM vs YOLOE-26: Test It on Your Own Images
+# [Ultralytics VLM vs YOLOE: Zero-Shot Detection Tested on Indian Roads](https://learnopencv.com/ultralytics-vlm-vs-yoloe-indian-roads/)
 
-This notebook accompanies the LearnOpenCV video [Ultralytics VLM vs YOLOE: Tested on Indian Roads](https://www.youtube.com/watch?v=4tUoJJ7JEok). It is a maintained copy of the [public Colab notebook shared by LearnOpenCV](https://colab.research.google.com/drive/1oUqn107LGfU2NIpRvbC66xCmaL12ZOa2?usp=sharing). The companion article is in preparation; this README does not claim that an unpublished article or default-branch thumbnail is already available.
+[<img src="https://learnopencv.com/wp-content/uploads/2026/12/vlm-yoloe-featured-vlm-vs-yoloe-f52790a6e546.png" alt="Ultralytics VLM versus YOLOE editorial illustration; not a model prediction." width="800">](https://learnopencv.com/ultralytics-vlm-vs-yoloe-indian-roads/)
 
-The original flow is retained: three scene folders, the same class descriptions, two frames per video, shared 1,280-pixel JPEG preparation, hosted VLM1 2B and 4B, local YOLOE-26l, three-model grids, tables and a results ZIP. The original public notebook has no saved outputs or study images. This package does not reproduce or redistribute the video's 29 licensed study inputs or its measured results. Runs on your files produce new results.
+[<img src="https://learnopencv.com/wp-content/uploads/2022/07/download-button-e1657285155454.png" alt="Download Code" width="200">](https://github.com/spmallick/learnopencv/releases/download/vlm-yoloe-indian-roads-2026.12.06/Ultralytics-VLM-vs-YOLOE-Indian-Roads.zip)
+
+Authors: **Minakshi Das** and **Dr. Satya Mallick**.
+
+This notebook accompanies the [LearnOpenCV comparison article](https://learnopencv.com/ultralytics-vlm-vs-yoloe-indian-roads/). It is a maintained copy of the [public Colab notebook shared by LearnOpenCV](https://colab.research.google.com/drive/1oUqn107LGfU2NIpRvbC66xCmaL12ZOa2?usp=sharing), following the original experiment supplied and reviewed by Minakshi Das.
+
+The original flow is retained: three scene folders, the same class descriptions, two frames per video, shared 1,280-pixel JPEG preparation, hosted VLM1 2B and 4B, local YOLOE-26l, three-model grids, tables and a results ZIP. The original public notebook has no saved outputs or study images. This package does not redistribute the original study's 29 licensed Envato inputs, source video, annotation grids or recorded results. Runs on your files produce new results.
+
+The [earlier LearnOpenCV video](https://www.youtube.com/watch?v=4tUoJJ7JEok) describes one traffic frame as 21 detected riders. Its saved VLM1 4B output contains **21 predicted rider boxes**; Minakshi's manual review classified **13 as rider regions, six as pedestrians and two as unclear**. The article uses that distinction. Prediction totals are not accuracy scores, and the separate three-image examples below are not part of the original study.
+
+The Download Code button uses the existing verified standalone snapshot at commit `e0f82f00a77d844df5e3189fc8c28eb34a97a4d0`, with SHA-256 `4ae5497e6109a16e5df9f1b4283ce6d8ed4e066c58da88b531fe16fc47fb2c37`. The current repository documentation supplies the article links; the executable notebook and supplied examples are unchanged. No original Envato media is included in that download.
 
 ## Install and open
 

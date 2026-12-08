@@ -13,6 +13,14 @@
   "total_cells": 23,
   "benchmark_dataset_included": false,
   "benchmark_results_included": false,
-  "author_attribution": "Shared publicly by the LearnOpenCV YouTube account; notebook author attribution awaiting internal confirmation.",
-  "source_notebook_unmodified": "Original bytes retained in the local editorial archive; this project links to the public original."
+  "author_attribution": "Original notebook shared publicly by the LearnOpenCV YouTube account. Minakshi Das supplied the original experiment and verification package; article authors are Minakshi Das and Dr. Satya Mallick.",
+  "source_notebook_unmodified": "Original bytes retained in the local editorial archive; this project links to the public original.",
+  "article_authors": [
+    "Minakshi Das",
+    "Dr. Satya Mallick"
+  ],
+  "original_experiment_owner": "Minakshi Das",
+  "canonical_article_url": "https://learnopencv.com/ultralytics-vlm-vs-yoloe-indian-roads/",
+  "verification_archive_sha256": "af41ed5a0aaea7bd9c6c34242be8da4ee6937f7de03ad9b5c6da5f03ad5f84c9",
+  "verification_scope": "Original 29-image counts and supplied manual review recovered separately from the cleared public notebook. Licensed Envato inputs, video, grids and original results remain outside this public code package."
 }
