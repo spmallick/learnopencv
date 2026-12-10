@@ -1,10 +1,10 @@
-# Ultralytics VLM1 4B: Six Christmas Detection Tests
+# Ultralytics VLM1 4B: Six Christmas Object Detection Tests
 
-![AI-generated editorial illustration for six Christmas detection tests](assets/featured-vlm1-christmas.png)
+[![AI-generated editorial illustration for six Christmas detection tests](https://learnopencv.com/wp-content/uploads/2026/12/vlm1-4b-featured-vlm1-christmas.png)](https://learnopencv.com/ultralytics-vlm1-4b-christmas-object-detection/)
 
-AI-generated editorial illustration created for LearnOpenCV using OpenAI image generation on December 4, 2026. Illustrative artwork; not a VLM1 inference input or model result. Source image unmodified. Generation prompt and file identity: [featured illustration provenance](sources/featured-illustration-generation.json).
+AI-generated editorial illustration created for LearnOpenCV using OpenAI image generation on December 4, 2026. Illustrative artwork; not a VLM1 inference input or model result. The displayed thumbnail was resized for publication; the original is retained in `assets/featured-vlm1-christmas.png`. Generation prompt and original file identity: [featured illustration provenance](sources/featured-illustration-generation.json).
 
-Companion code for a LearnOpenCV article currently in editorial draft. The article tests **VLM1 4B only** in six sections: simple detection, the same object in different forms, spatial relationships, odd one out, contextual judgment, and purpose and use. The article contains 20 illustrated requests on 11 source images. The complete companion preserves **49 saved requests on 13 credited inputs**, including successful empty responses and prompts that did not make an article figure.
+Code and saved results for the LearnOpenCV article [Ultralytics VLM1 4B: Six Christmas Object Detection Tests](https://learnopencv.com/ultralytics-vlm1-4b-christmas-object-detection/). The article tests **VLM1 4B only** in six sections: simple detection, the same object in different forms, spatial relationships, odd one out, contextual judgment, and purpose and use. The article contains 20 illustrated requests on 11 source images. The complete companion preserves **49 saved requests on 13 credited inputs**, including successful empty responses and prompts that did not make an article figure.
 
 <a href="https://github.com/spmallick/learnopencv/releases/download/vlm1-christmas-4b-2026.12.04/Ultralytics-VLM1-Christmas-Detection.zip">
   <img src="https://learnopencv.com/wp-content/uploads/2022/07/download-button-e1657285155454.png" alt="Download Code" width="200" />

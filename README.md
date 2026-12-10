@@ -30,6 +30,7 @@ This repository contains code for Computer Vision, Deep learning, and AI researc
 
 | Blog Post | Code|
 | ------------- |:-------------|
+| [Ultralytics VLM1 4B: Six Christmas Object Detection Tests](https://learnopencv.com/ultralytics-vlm1-4b-christmas-object-detection/) | [Code](https://github.com/spmallick/learnopencv/tree/master/Ultralytics-VLM1-Christmas-Detection) |
 | [Ultralytics VLM vs YOLOE: Zero-Shot Detection Tested on Indian Roads](https://learnopencv.com/ultralytics-vlm-vs-yoloe-indian-roads/) | [Code](https://github.com/spmallick/learnopencv/tree/master/Ultralytics-VLM-vs-YOLOE-Indian-Roads) |
 | [Click to Refocus Images with Depth Pro 2 and OpenCV](https://learnopencv.com/depth-pro-2-refocus/) | [Code](https://github.com/spmallick/learnopencv/tree/master/Depth-Pro-2-Refocus-Fast) |
 | [OpenCV 5.1 DNN on the GPU: When Does CUDA Actually Help?](https://learnopencv.com/opencv-5-1-dnn-cuda/) | [Code](https://github.com/spmallick/learnopencv/tree/master/OpenCV-5-1-DNN-CUDA) |
