@@ -1,0 +1,25 @@
+{
+  "image_id": "ornament-broken-red",
+  "model": "vlm-4b",
+  "description": "broken Christmas ornament",
+  "role": "positive",
+  "requested_at_utc": "2026-12-02T19:40:45.417584+00:00",
+  "status": "ok",
+  "box_count": 1,
+  "client_request_seconds": 4.632891207933426,
+  "response_file": "ornament-broken-red/vlm-4b.response.json",
+  "overlay_file": "ornament-broken-red/vlm-4b.annotated.jpg",
+  "error": null,
+  "endpoint": "https://api.ultralytics.com/v1/predict",
+  "classes": [
+    "broken Christmas ornament"
+  ],
+  "source_filename": "ornament-broken-red.jpg",
+  "source_sha256": "9de4374b3c95428b368171590d7cd25eee8edcfe0282081ee9c919cfe146bff2",
+  "uploaded_sha256": "2a949d524a6f481c3ddaf1df875a423d44f1b6106913438d324758ea7a0e2525",
+  "uploaded_size": [
+    4824,
+    3216
+  ],
+  "upload_changes": "EXIF orientation normalized; RGB JPEG quality 95"
+}

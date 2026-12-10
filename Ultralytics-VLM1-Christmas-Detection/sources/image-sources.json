@@ -1,0 +1,522 @@
+[
+  {
+    "id": "satya-christmas-display",
+    "file": "images/satya-christmas-display.png",
+    "title": "Christmas decorations outside a home at night",
+    "creator": "Satya Mallick",
+    "creator_profile_url": null,
+    "source_url": null,
+    "direct_asset_url": null,
+    "license_name": "Photograph supplied by its photographer, Satya Mallick, for this tutorial",
+    "license_url": null,
+    "creditMarkdown": "Photo: Satya Mallick. Provided by the photographer for this tutorial. Source photograph unmodified.",
+    "retrieved_at_utc": "2026-12-02",
+    "dimensions": {
+      "width": 1255,
+      "height": 941
+    },
+    "sha256": "582d0666518ebecca1b69ae6e61868b82943820b51abb532c66ea3e38eaf741b",
+    "changes": "None to the user-supplied source file.",
+    "alt": "A nighttime Christmas display outside a home: an inflatable Santa stands near the door, a large inflatable snowman is to the viewer’s right, and illuminated reindeer stand to the viewer’s left among festive lights.",
+    "task": "snowman-and-christmas-display-detection",
+    "source_kind": "user-provided-photograph",
+    "is_generated": false,
+    "source_evidence_file": "sources/satya-photo-authorship.json",
+    "visual_inspection_completed": true,
+    "visual_inspection_note": "Snowman to viewer’s right of Santa. Two illuminated reindeer are to the left of Santa; one is partly obscured by a lit shrub.",
+    "source_number": 1,
+    "case_ids": [
+      "snowman-objects",
+      "forms-inflatable-inflatable",
+      "snowman-spatial-relations"
+    ],
+    "figure_numbers": [
+      1,
+      7,
+      9
+    ],
+    "figure_number": 1
+  },
+  {
+    "id": "satya-tree-closeup",
+    "file": "images/satya-tree-closeup.png",
+    "title": "Christmas tree branches with ornaments and a small character figurine",
+    "creator": "Satya Mallick",
+    "creator_profile_url": null,
+    "source_url": null,
+    "direct_asset_url": null,
+    "license_name": "Photograph supplied by its photographer, Satya Mallick, for this tutorial",
+    "license_url": null,
+    "creditMarkdown": "Photo: Satya Mallick. Provided by the photographer for this tutorial. Source photograph unmodified.",
+    "retrieved_at_utc": "2026-12-02",
+    "dimensions": {
+      "width": 748,
+      "height": 997
+    },
+    "sha256": "ebc267e75ea0a8ffa79516107101139981c556f6b834d9dfcfc213a5d5ac1480",
+    "changes": "None to the user-supplied source file.",
+    "alt": "A close-up of tree branches shows red and pink ball ornaments, a gold bell-shaped ornament, colored light bulbs, gold ribbon, and a small cartoon character figurine wearing festive clothing.",
+    "task": "snowman-and-christmas-display-detection",
+    "source_kind": "user-provided-photograph",
+    "is_generated": false,
+    "source_evidence_file": "sources/satya-tree-closeup-authorship.json",
+    "visual_inspection_completed": true,
+    "visual_inspection_note": "A close-up of tree branches shows red and pink ball ornaments, a gold bell-shaped ornament, colored light bulbs, gold ribbon, and a small cartoon character figurine wearing festive clothing.",
+    "source_number": 2,
+    "case_ids": [
+      "tree-ornaments-broad",
+      "tree-mickey-ornament"
+    ],
+    "figure_numbers": [
+      2,
+      3
+    ],
+    "figure_number": 2
+  },
+  {
+    "id": "ai-mixed-lights",
+    "file": "images/ai-mixed-lights.png",
+    "title": "Twelve Christmas light bulbs with two visibly unlit",
+    "creator": "LearnOpenCV using OpenAI image generation",
+    "creator_profile_url": null,
+    "source_url": null,
+    "direct_asset_url": null,
+    "license_name": "AI-generated for this tutorial; no stock-photo license asserted",
+    "license_url": null,
+    "creditMarkdown": "AI-generated input created for LearnOpenCV using OpenAI image generation on December 2, 2026. Source image unmodified.",
+    "retrieved_at_utc": "2026-12-02",
+    "dimensions": {
+      "width": 2172,
+      "height": 724
+    },
+    "sha256": "c5609e50c544f42b8a9ccc547ebe3c716e960373716d4314589651e7864f0e93",
+    "changes": "None to the saved generated source image.",
+    "alt": "One continuous green strand has twelve clear bulbs. Counting from the viewer’s left, the fourth and ninth are visibly unlit, while the other ten glow warm amber.",
+    "task": "christmas-light-inspection",
+    "source_kind": "synthetic",
+    "is_generated": true,
+    "generation_evidence_file": "sources/generated-prompts.json",
+    "source_evidence_file": "sources/generated-prompts.json",
+    "visual_inspection_completed": true,
+    "visual_inspection_note": "One continuous green strand has twelve clear bulbs. Counting from the viewer’s left, the fourth and ninth are visibly unlit, while the other ten glow warm amber.",
+    "source_number": 3,
+    "case_ids": [
+      "lights-unlit-bulbs",
+      "lights-different-from-others"
+    ],
+    "figure_numbers": [
+      4,
+      13
+    ],
+    "figure_number": 4
+  },
+  {
+    "id": "snowman-fence-valerio",
+    "task": "classic-snowman",
+    "title": "a snowman in front of a bamboo fence",
+    "creator": "Davide Valerio",
+    "creator_profile_url": "https://unsplash.com/@davidedante",
+    "source_url": "https://unsplash.com/photos/a-snowman-in-front-of-a-bamboo-fence-IRs-Kb9WB5E",
+    "direct_asset_url": "https://images.unsplash.com/photo-1701792555731-85c60cdcf76d",
+    "license_name": "Unsplash License",
+    "license_url": "https://unsplash.com/license",
+    "source_publication_date": "2023-12-05",
+    "source_camera": "FUJIFILM X-T4",
+    "alt": "A snowman made of snow with a carrot nose and twig arms standing in front of a bamboo fence.",
+    "visual_inspection": "Accepted. A single real snowman is clear, with a carrot nose and two twig arms against a bamboo fence. There are no drawn model outputs.",
+    "suggested_class_names": [
+      "snowman"
+    ],
+    "source_evidence_reference": "Primary Unsplash photo page extracted by the web tool on 2026-12-02; author profile and license links were opened and verified.",
+    "file": "images/snowman-fence-valerio.jpg",
+    "retrieved_at_utc": "2026-12-02T19:24:01.333095+00:00",
+    "retrieved_date_utc": "2026-12-02",
+    "dimensions": {
+      "width": 4160,
+      "height": 6240
+    },
+    "sha256": "e251c7818cff876753dc342dc30d7749cb6da12b1e3f6f53f23a9f041c2859f5",
+    "bytes": 5476709,
+    "mime_type": "image/jpeg",
+    "changes": "None. Original downloaded bytes retained; no crop, resize, overlay or other editing.",
+    "is_generated": false,
+    "visual_inspection_completed": true,
+    "source_evidence_file": "sources/snowman-fence-valerio.source-evidence.json",
+    "download_evidence_file": "sources/snowman-fence-valerio.download-evidence.json",
+    "creditMarkdown": "Photo: [Davide Valerio](https://unsplash.com/@davidedante), [\"a snowman in front of a bamboo fence\"](https://unsplash.com/photos/a-snowman-in-front-of-a-bamboo-fence-IRs-Kb9WB5E) on Unsplash, used under the [Unsplash License](https://unsplash.com/license). Source photograph unmodified.",
+    "source_kind": "photograph",
+    "source_number": 4,
+    "case_ids": [
+      "forms-snow-real-snow"
+    ],
+    "figure_numbers": [
+      5
+    ],
+    "figure_number": 5
+  },
+  {
+    "id": "satya-snowman-cup",
+    "file": "images/satya-snowman-cup.jpg",
+    "title": "A snowman illustration printed on a cup",
+    "creator": "Satya Mallick",
+    "creator_profile_url": null,
+    "source_url": null,
+    "direct_asset_url": null,
+    "license_name": "Photograph supplied by its photographer, Satya Mallick, for this tutorial",
+    "license_url": null,
+    "creditMarkdown": "Photo: Satya Mallick. Provided by the photographer for this tutorial. Source photograph unmodified.",
+    "retrieved_at_utc": "2026-12-04T19:00:18.075249+00:00",
+    "retrieved_date_utc": "2026-12-04",
+    "dimensions": {
+      "width": 2880,
+      "height": 3840
+    },
+    "sha256": "715ffc1c506737a9f791e0d844e3c0ac307c9d2a95c8e9da824577238af0ba74",
+    "bytes": 1305097,
+    "mime_type": "image/jpeg",
+    "exif_orientation": 1,
+    "changes": "None. User-supplied original JPEG bytes retained unchanged; local filename changed. No crop, resize, orientation normalization, overlay or pixel editing.",
+    "alt": "A hand holds a white cup printed with a smiling snowman wearing a red hat and green scarf against a blue snowflake background, with a leafy plant behind it.",
+    "task": "snowman-form-and-material-selection",
+    "source_kind": "user-provided-photograph",
+    "is_generated": false,
+    "source_evidence_file": "sources/satya-snowman-cup-authorship.json",
+    "source_original_file_name": "1-Photo-1.jpg",
+    "source_attachment_collection": "0E40B588-DE06-452E-A548-A5AF9EBC3E4E",
+    "authorship_confirmation_date": "2026-12-02",
+    "authorship_basis": "Standing collection-wide user confirmation, applied to this later supplied photograph.",
+    "visual_inspection_completed": true,
+    "visual_inspection_note": "One printed snowman illustration is visible on the cup. The snowman has a red knit-style hat, carrot nose, green scarf, branch-like arms and two dark buttons. It is a depiction printed on a physical cup, not a snow-built figure or an inflatable decoration.",
+    "visible_snowman_count": 1,
+    "depicted_form": "printed snowman illustration on a cup",
+    "source_number": 5,
+    "case_ids": [
+      "forms-cup-printed-cup",
+      "vague-hot-chocolate-question"
+    ],
+    "figure_numbers": [
+      6,
+      17
+    ],
+    "figure_number": 6
+  },
+  {
+    "id": "satya-lighted-snowmen",
+    "file": "images/satya-lighted-snowmen.jpg",
+    "title": "Four illuminated snowman decorations outside a home",
+    "creator": "Satya Mallick",
+    "creator_profile_url": null,
+    "source_url": null,
+    "direct_asset_url": null,
+    "license_name": "Photograph supplied by its photographer, Satya Mallick, for this tutorial",
+    "license_url": null,
+    "creditMarkdown": "Photo: Satya Mallick. Provided by the photographer for this tutorial. Source photograph unmodified.",
+    "retrieved_at_utc": "2026-12-04T19:00:18.075249+00:00",
+    "retrieved_date_utc": "2026-12-04",
+    "dimensions": {
+      "width": 1280,
+      "height": 960
+    },
+    "sha256": "fd9868fbfb7b8fe9e3b9954d5da372b9e8f78b40e58e261fa88694e885cecbe2",
+    "bytes": 417450,
+    "mime_type": "image/jpeg",
+    "exif_orientation": 1,
+    "changes": "None. User-supplied original JPEG bytes retained unchanged; local filename changed. No crop, resize, orientation normalization, overlay or pixel editing.",
+    "alt": "Four illuminated snowman decorations stand on gravel outside a home. Three wear red Santa-style hats and the rightmost wears a tall black top hat; their bodies show a lattice structure and visible support bases.",
+    "task": "snowman-form-and-material-selection",
+    "source_kind": "user-provided-photograph",
+    "is_generated": false,
+    "source_evidence_file": "sources/satya-lighted-snowmen-authorship.json",
+    "source_original_file_name": "2-Photo-2.jpg",
+    "source_attachment_collection": "0E40B588-DE06-452E-A548-A5AF9EBC3E4E",
+    "authorship_confirmation_date": "2026-12-02",
+    "authorship_basis": "Standing collection-wide user confirmation, applied to this later supplied photograph.",
+    "visual_inspection_completed": true,
+    "visual_inspection_note": "Four separate illuminated snowman decorations are visible. From the viewer’s left, the first three have red Santa-style hats and the rightmost has a black top hat. Lattice-like body surfaces and open support bases are visible. These are light-up/wireframe-style decorations; the photograph is not labeled as showing inflatable snowmen.",
+    "visible_snowman_count": 4,
+    "depicted_form": "light-up snowman decorations with visible lattice/wireframe-style construction",
+    "source_number": 6,
+    "case_ids": [
+      "forms-lighted-inflatable",
+      "forms-lighted-odd-one-out"
+    ],
+    "figure_numbers": [
+      8,
+      12
+    ],
+    "figure_number": 8
+  },
+  {
+    "id": "satya-christmas-tree",
+    "file": "images/satya-christmas-tree.png",
+    "title": "Decorated Christmas tree with a reindeer and presents",
+    "creator": "Satya Mallick",
+    "creator_profile_url": null,
+    "source_url": null,
+    "direct_asset_url": null,
+    "license_name": "Photograph supplied by its photographer, Satya Mallick, for this tutorial",
+    "license_url": null,
+    "creditMarkdown": "Photo: Satya Mallick. Provided by the photographer for this tutorial. Source photograph unmodified.",
+    "retrieved_at_utc": "2026-12-02",
+    "dimensions": {
+      "width": 693,
+      "height": 997
+    },
+    "sha256": "e0d294b1f17ee340ec0dd8f821b2b5541bdfcf274e4209a02b4b2f8cf1b8064d",
+    "changes": "None to the user-supplied source file.",
+    "alt": "A decorated Christmas tree has a star topper, a gold bow, colorful lights and ornaments. A gold illuminated reindeer stands in front, with gold-wrapped gifts underneath to the left.",
+    "task": "snowman-and-christmas-display-detection",
+    "source_kind": "user-provided-photograph",
+    "is_generated": false,
+    "source_evidence_file": "sources/satya-christmas-tree-authorship.json",
+    "visual_inspection_completed": true,
+    "visual_inspection_note": "A decorated Christmas tree has a star topper, a gold bow, colorful lights and ornaments. A gold illuminated reindeer stands in front, with gold-wrapped gifts underneath to the left.",
+    "source_number": 7,
+    "case_ids": [
+      "tree-spatial-relations",
+      "vague-tree-topper-question"
+    ],
+    "figure_numbers": [
+      10,
+      19
+    ],
+    "figure_number": 10
+  },
+  {
+    "id": "ai-mixed-sweaters",
+    "file": "images/ai-mixed-sweaters.png",
+    "title": "Five people in different sweaters with one Christmas sweater",
+    "creator": "LearnOpenCV using OpenAI image generation",
+    "creator_profile_url": null,
+    "source_url": null,
+    "direct_asset_url": null,
+    "license_name": "AI-generated for this tutorial; no stock-photo license asserted",
+    "license_url": null,
+    "creditMarkdown": "AI-generated input created for LearnOpenCV using OpenAI image generation on December 2, 2026. Source image unmodified.",
+    "retrieved_at_utc": "2026-12-02",
+    "dimensions": {
+      "width": 1672,
+      "height": 941
+    },
+    "sha256": "be22e5fbae28c5f5eccc605d74c40160435465dad94e572618458b344cc1b41b",
+    "changes": "None to the saved generated source image.",
+    "alt": "Five adults stand in a row. From the viewer’s left: mustard cable-knit, grey turtleneck, a red-and-green Christmas sweater with reindeer and trees, navy-and-white stripes, and camel argyle. Only the middle person wears Christmas motifs.",
+    "task": "christmas-sweater-selection",
+    "source_kind": "synthetic",
+    "is_generated": true,
+    "generation_evidence_file": "sources/generated-prompts.json",
+    "source_evidence_file": "sources/generated-prompts.json",
+    "visual_inspection_completed": true,
+    "visual_inspection_note": "Five adults stand in a row. From the viewer’s left: mustard cable-knit, grey turtleneck, a red-and-green Christmas sweater with reindeer and trees, navy-and-white stripes, and camel argyle. Only the middle person wears Christmas motifs.",
+    "source_number": 8,
+    "case_ids": [
+      "sweater-right-neighbor",
+      "sweater-odd-one-out",
+      "vague-best-dressed-question"
+    ],
+    "figure_numbers": [
+      11,
+      14,
+      15
+    ],
+    "figure_number": 11
+  },
+  {
+    "id": "elf-bathroom",
+    "task": "elf-household-situations",
+    "title": "Festive Elf in Bathroom with Zigzag Pattern",
+    "creator": "Caleb Oquendo",
+    "creator_profile_url": "https://www.pexels.com/@caleboquendo/",
+    "source_url": "https://www.pexels.com/photo/festive-elf-in-bathroom-with-zigzag-pattern-40105816/",
+    "direct_asset_url": "https://images.pexels.com/photos/40105816/pexels-photo-40105816.jpeg?cs=srgb&dl=pexels-caleboquendo-40105816.jpg&fm=jpg",
+    "source_publication_date": "2026-10-07",
+    "alt": "A red scout elf doll sits on the edge of a white toilet seat with a blurred blue and grey zigzag shower curtain behind.",
+    "visual_inspection": "Accepted. Actual photographed scout elf sits on a clearly visible toilet seat. Full elf is visible, with a household bathroom context. No model outputs or drawn boxes.",
+    "suggested_class_names": [
+      "elf doll sitting on a toilet seat"
+    ],
+    "file": "images/elf-bathroom.jpg",
+    "source_evidence_file": "sources/elf-bathroom-page.txt",
+    "license_name": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "license_evidence_file": "sources/elf-ornaments-pexels-license.txt",
+    "retrieved_at_utc": "2026-12-02T19:25:33.013910+00:00",
+    "retrieved_date_utc": "2026-12-02",
+    "dimensions": {
+      "width": 3265,
+      "height": 4898
+    },
+    "exif_orientation": 1,
+    "sha256": "dc359723c6382e7e7c7fcee1074b2f506d338b25e4a33259c3e91c18604a8395",
+    "bytes": 401590,
+    "mime_type": "image/jpeg",
+    "changes": "None by us. The public original-resolution JPEG download supplied by Pexels was retained byte-for-byte. Local filename changed; no crop, resize, overlay or pixel editing. Pexels download parameters specify sRGB and JPEG.",
+    "is_generated": false,
+    "visual_inspection_completed": true,
+    "source_evidence_reference": "Primary Pexels photo page and Pexels License viewed through the supported Chrome browser on 2026-12-02. Download used the observed public Free download link. Browser version 158.0.8127.89.",
+    "download_method": "Supported browser: observed public Free download link, Playwright download.saveAs.",
+    "creditMarkdown": "Photo: [Caleb Oquendo](https://www.pexels.com/@caleboquendo/), [\"Festive Elf in Bathroom with Zigzag Pattern\"](https://www.pexels.com/photo/festive-elf-in-bathroom-with-zigzag-pattern-40105816/) on Pexels, used under the [Pexels License](https://www.pexels.com/license/). Source photograph unmodified.",
+    "download_evidence_file": "sources/elf-bathroom.download-evidence.json",
+    "source_kind": "photograph",
+    "source_number": 9,
+    "case_ids": [
+      "vague-unusual-seat-question"
+    ],
+    "figure_numbers": [
+      16
+    ],
+    "figure_number": 16
+  },
+  {
+    "id": "satya-santa-hat-selfie",
+    "file": "images/satya-santa-hat-selfie.png",
+    "title": "A person wearing a Santa hat and glasses",
+    "creator": "Satya Mallick",
+    "creator_profile_url": null,
+    "source_url": null,
+    "direct_asset_url": null,
+    "license_name": "Photograph supplied by its photographer, Satya Mallick, for this tutorial",
+    "license_url": null,
+    "creditMarkdown": "Photo: Satya Mallick. Provided by the photographer for this tutorial. Source photograph unmodified.",
+    "retrieved_at_utc": "2026-12-02",
+    "dimensions": {
+      "width": 706,
+      "height": 941
+    },
+    "sha256": "7e6a352395fc6d58d54e6a8cbfc00956b89b5a0a948875e59d67819254df21b2",
+    "changes": "None to the user-supplied source file.",
+    "alt": "A person wearing eyeglasses, a red-and-white Santa hat, and a red sports jersey stands indoors.",
+    "task": "snowman-and-christmas-display-detection",
+    "source_kind": "user-provided-photograph",
+    "is_generated": false,
+    "source_evidence_file": "sources/satya-santa-hat-selfie-authorship.json",
+    "visual_inspection_completed": true,
+    "visual_inspection_note": "A person wearing eyeglasses, a red-and-white Santa hat, and a red sports jersey stands indoors.",
+    "source_number": 10,
+    "case_ids": [
+      "vague-warm-head-question"
+    ],
+    "figure_numbers": [
+      18
+    ],
+    "figure_number": 18
+  },
+  {
+    "id": "ornament-broken-red",
+    "task": "broken-ornaments",
+    "title": "Broken Christmas Ball",
+    "creator": "freestocks.org",
+    "creator_profile_url": "https://www.pexels.com/@freestocks/",
+    "source_url": "https://www.pexels.com/photo/broken-christmas-ball-717989/",
+    "direct_asset_url": "https://images.pexels.com/photos/717989/pexels-photo-717989.jpeg?cs=srgb&dl=pexels-freestocks-717989.jpg&fm=jpg",
+    "source_publication_date": "2017-12-05",
+    "alt": "A broken red Christmas bauble lies on a wooden floor, with a large section missing and red and silver fragments scattered around it.",
+    "visual_inspection": "Accepted positive example. Large curved break is visible in main red bauble and detached shards surround it. A large fragment behind it should not automatically be treated as a second complete ornament. No model outputs or drawn boxes.",
+    "suggested_class_names": [
+      "broken Christmas ornament"
+    ],
+    "file": "images/ornament-broken-red.jpg",
+    "source_evidence_file": "sources/ornament-broken-red-page.txt",
+    "license_name": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "license_evidence_file": "sources/elf-ornaments-pexels-license.txt",
+    "retrieved_at_utc": "2026-12-02T19:26:04.632899+00:00",
+    "retrieved_date_utc": "2026-12-02",
+    "dimensions": {
+      "width": 4824,
+      "height": 3216
+    },
+    "exif_orientation": 1,
+    "sha256": "9de4374b3c95428b368171590d7cd25eee8edcfe0282081ee9c919cfe146bff2",
+    "bytes": 1772261,
+    "mime_type": "image/jpeg",
+    "changes": "None by us. The public original-resolution JPEG download supplied by Pexels was retained byte-for-byte. Local filename changed; no crop, resize, overlay or pixel editing. Pexels download parameters specify sRGB and JPEG.",
+    "is_generated": false,
+    "visual_inspection_completed": true,
+    "source_evidence_reference": "Primary Pexels photo page and Pexels License viewed through the supported Chrome browser on 2026-12-02. Download used the observed public Free download link. Browser version 158.0.8127.89.",
+    "download_method": "Supported browser: observed public Free download link, Playwright download.saveAs.",
+    "creditMarkdown": "Photo: [freestocks.org](https://www.pexels.com/@freestocks/), [\"Broken Christmas Ball\"](https://www.pexels.com/photo/broken-christmas-ball-717989/) on Pexels, used under the [Pexels License](https://www.pexels.com/license/). Source photograph unmodified.",
+    "download_evidence_file": "sources/ornament-broken-red.download-evidence.json",
+    "source_kind": "photograph",
+    "source_number": 11,
+    "case_ids": [
+      "vague-needs-replacing-question"
+    ],
+    "figure_numbers": [
+      20
+    ],
+    "figure_number": 20
+  },
+  {
+    "id": "satya-santa-scene",
+    "file": "images/satya-santa-scene.png",
+    "title": "Illuminated palm trees and a Santa-hat decoration at night",
+    "creator": "Satya Mallick",
+    "creator_profile_url": null,
+    "source_url": null,
+    "direct_asset_url": null,
+    "license_name": "Photograph supplied by its photographer, Satya Mallick, for this tutorial",
+    "license_url": null,
+    "creditMarkdown": "Photo: Satya Mallick. Provided by the photographer for this tutorial. Source photograph unmodified.",
+    "retrieved_at_utc": "2026-12-02",
+    "dimensions": {
+      "width": 1368,
+      "height": 631
+    },
+    "sha256": "c9e03b60012f33826298b7a7100dca400c1832d99b9eadbce72d985e770110f7",
+    "changes": "None to the user-supplied source file.",
+    "alt": "A nighttime display has palm trees wrapped in red, white, and green lights, suspended star-shaped decorations, and a small festive figure wearing a red-and-white hat near the center.",
+    "task": "snowman-and-christmas-display-detection",
+    "source_kind": "user-provided-photograph",
+    "is_generated": false,
+    "source_evidence_file": "sources/satya-santa-scene-authorship.json",
+    "visual_inspection_completed": true,
+    "visual_inspection_note": "A nighttime display has palm trees wrapped in red, white, and green lights, suspended star-shaped decorations, and a small festive figure wearing a red-and-white hat near the center.",
+    "source_number": 12,
+    "case_ids": [],
+    "figure_numbers": [],
+    "figure_number": 0
+  },
+  {
+    "id": "elf-shoe-train",
+    "task": "elf-household-situations",
+    "title": "Festive Elf on a Shoe Train with Christmas Lights",
+    "creator": "Natalia S",
+    "creator_profile_url": "https://www.pexels.com/@planka/",
+    "source_url": "https://www.pexels.com/photo/festive-elf-on-a-shoe-train-with-christmas-lights-29643406/",
+    "direct_asset_url": "https://images.pexels.com/photos/29643406/pexels-photo-29643406.jpeg?cs=srgb&dl=pexels-planka-29643406.jpg&fm=jpg",
+    "source_publication_date": "2024-12-05",
+    "alt": "A red scout elf doll sits inside a pale Crocs shoe in a line of shoes containing toys, beside a handwritten shoe train sign.",
+    "visual_inspection": "Accepted. Actual photographed scout elf inside a pale shoe; other shoes and toys form a train behind it. Elf body is partly hidden by shoe and sign. No model outputs or drawn boxes.",
+    "suggested_class_names": [
+      "elf doll sitting in a shoe"
+    ],
+    "file": "images/elf-shoe-train.jpg",
+    "source_evidence_file": "sources/elf-shoe-train-page.txt",
+    "license_name": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "license_evidence_file": "sources/elf-ornaments-pexels-license.txt",
+    "retrieved_at_utc": "2026-12-02T19:24:55.422854+00:00",
+    "retrieved_date_utc": "2026-12-02",
+    "dimensions": {
+      "width": 3024,
+      "height": 4032
+    },
+    "exif_orientation": 1,
+    "sha256": "916060ca0fc2f43d9d5dae3af1dc1f44495e07678f618b494cbbaccfc681c225",
+    "bytes": 796391,
+    "mime_type": "image/jpeg",
+    "changes": "None by us. The public original-resolution JPEG download supplied by Pexels was retained byte-for-byte. Local filename changed; no crop, resize, overlay or pixel editing. Pexels download parameters specify sRGB and JPEG.",
+    "is_generated": false,
+    "visual_inspection_completed": true,
+    "source_evidence_reference": "Primary Pexels photo page and Pexels License viewed through the supported Chrome browser on 2026-12-02. Download used the observed public Free download link. Browser version 158.0.8127.89.",
+    "download_method": "Supported browser: observed public Free download link, Playwright download.saveAs.",
+    "creditMarkdown": "Photo: [Natalia S](https://www.pexels.com/@planka/), [\"Festive Elf on a Shoe Train with Christmas Lights\"](https://www.pexels.com/photo/festive-elf-on-a-shoe-train-with-christmas-lights-29643406/) on Pexels, used under the [Pexels License](https://www.pexels.com/license/). Source photograph unmodified.",
+    "download_evidence_file": "sources/elf-shoe-train.download-evidence.json",
+    "source_kind": "photograph",
+    "source_number": 13,
+    "case_ids": [],
+    "figure_numbers": [],
+    "figure_number": 0
+  }
+]

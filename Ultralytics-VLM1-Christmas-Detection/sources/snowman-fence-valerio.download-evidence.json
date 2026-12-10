@@ -1,0 +1,16 @@
+{
+  "retrieved_at_utc": "2026-12-02T19:24:01.333095+00:00",
+  "asset_requested_url": "https://images.unsplash.com/photo-1701792555731-85c60cdcf76d",
+  "asset_resolved_url": "https://images.unsplash.com/photo-1701792555731-85c60cdcf76d",
+  "http_status": 200,
+  "content_type": "image/jpeg",
+  "bytes": 5476709,
+  "sha256": "e251c7818cff876753dc342dc30d7749cb6da12b1e3f6f53f23a9f041c2859f5",
+  "dimensions": [
+    4160,
+    6240
+  ],
+  "format": "JPEG",
+  "source_url": "https://unsplash.com/photos/a-snowman-in-front-of-a-bamboo-fence-IRs-Kb9WB5E",
+  "source_page_fetch_error": "HTTP Error 401: Unauthorized"
+}

@@ -1,0 +1,113 @@
+[
+  {
+    "id": "elf-shoe-train",
+    "task": "elf-household-situations",
+    "title": "Festive Elf on a Shoe Train with Christmas Lights",
+    "creator": "Natalia S",
+    "creator_profile_url": "https://www.pexels.com/@planka/",
+    "source_url": "https://www.pexels.com/photo/festive-elf-on-a-shoe-train-with-christmas-lights-29643406/",
+    "direct_asset_url": "https://images.pexels.com/photos/29643406/pexels-photo-29643406.jpeg?cs=srgb&dl=pexels-planka-29643406.jpg&fm=jpg",
+    "source_publication_date": "2024-12-05",
+    "alt": "A red scout elf doll sits inside a pale Crocs shoe in a line of shoes containing toys, beside a handwritten shoe train sign.",
+    "visual_inspection": "Accepted. Actual photographed scout elf inside a pale shoe; other shoes and toys form a train behind it. Elf body is partly hidden by shoe and sign. No model outputs or drawn boxes.",
+    "suggested_class_names": [
+      "elf doll sitting in a shoe"
+    ],
+    "file": "images/elf-shoe-train.jpg",
+    "source_evidence_file": "sources/elf-shoe-train-page.txt",
+    "license_name": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "license_evidence_file": "sources/elf-ornaments-pexels-license.txt",
+    "retrieved_at_utc": "2026-12-02T19:24:55.422854+00:00",
+    "retrieved_date_utc": "2026-12-02",
+    "dimensions": {
+      "width": 3024,
+      "height": 4032
+    },
+    "exif_orientation": 1,
+    "sha256": "916060ca0fc2f43d9d5dae3af1dc1f44495e07678f618b494cbbaccfc681c225",
+    "bytes": 796391,
+    "mime_type": "image/jpeg",
+    "changes": "None by us. The public original-resolution JPEG download supplied by Pexels was retained byte-for-byte. Local filename changed; no crop, resize, overlay or pixel editing. Pexels download parameters specify sRGB and JPEG.",
+    "is_generated": false,
+    "visual_inspection_completed": true,
+    "source_evidence_reference": "Primary Pexels photo page and Pexels License viewed through the supported Chrome browser on 2026-12-02. Download used the observed public Free download link. Browser version 158.0.8127.89.",
+    "download_method": "Supported browser: observed public Free download link, Playwright download.saveAs.",
+    "creditMarkdown": "Photo: [Natalia S](https://www.pexels.com/@planka/), [\"Festive Elf on a Shoe Train with Christmas Lights\"](https://www.pexels.com/photo/festive-elf-on-a-shoe-train-with-christmas-lights-29643406/) on Pexels, used under the [Pexels License](https://www.pexels.com/license/). Source photograph unmodified.",
+    "download_evidence_file": "sources/elf-shoe-train.download-evidence.json"
+  },
+  {
+    "id": "elf-bathroom",
+    "task": "elf-household-situations",
+    "title": "Festive Elf in Bathroom with Zigzag Pattern",
+    "creator": "Caleb Oquendo",
+    "creator_profile_url": "https://www.pexels.com/@caleboquendo/",
+    "source_url": "https://www.pexels.com/photo/festive-elf-in-bathroom-with-zigzag-pattern-40105816/",
+    "direct_asset_url": "https://images.pexels.com/photos/40105816/pexels-photo-40105816.jpeg?cs=srgb&dl=pexels-caleboquendo-40105816.jpg&fm=jpg",
+    "source_publication_date": "2026-10-07",
+    "alt": "A red scout elf doll sits on the edge of a white toilet seat with a blurred blue and grey zigzag shower curtain behind.",
+    "visual_inspection": "Accepted. Actual photographed scout elf sits on a clearly visible toilet seat. Full elf is visible, with a household bathroom context. No model outputs or drawn boxes.",
+    "suggested_class_names": [
+      "elf doll sitting on a toilet seat"
+    ],
+    "file": "images/elf-bathroom.jpg",
+    "source_evidence_file": "sources/elf-bathroom-page.txt",
+    "license_name": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "license_evidence_file": "sources/elf-ornaments-pexels-license.txt",
+    "retrieved_at_utc": "2026-12-02T19:25:33.013910+00:00",
+    "retrieved_date_utc": "2026-12-02",
+    "dimensions": {
+      "width": 3265,
+      "height": 4898
+    },
+    "exif_orientation": 1,
+    "sha256": "dc359723c6382e7e7c7fcee1074b2f506d338b25e4a33259c3e91c18604a8395",
+    "bytes": 401590,
+    "mime_type": "image/jpeg",
+    "changes": "None by us. The public original-resolution JPEG download supplied by Pexels was retained byte-for-byte. Local filename changed; no crop, resize, overlay or pixel editing. Pexels download parameters specify sRGB and JPEG.",
+    "is_generated": false,
+    "visual_inspection_completed": true,
+    "source_evidence_reference": "Primary Pexels photo page and Pexels License viewed through the supported Chrome browser on 2026-12-02. Download used the observed public Free download link. Browser version 158.0.8127.89.",
+    "download_method": "Supported browser: observed public Free download link, Playwright download.saveAs.",
+    "creditMarkdown": "Photo: [Caleb Oquendo](https://www.pexels.com/@caleboquendo/), [\"Festive Elf in Bathroom with Zigzag Pattern\"](https://www.pexels.com/photo/festive-elf-in-bathroom-with-zigzag-pattern-40105816/) on Pexels, used under the [Pexels License](https://www.pexels.com/license/). Source photograph unmodified.",
+    "download_evidence_file": "sources/elf-bathroom.download-evidence.json"
+  },
+  {
+    "id": "ornament-broken-red",
+    "task": "broken-ornaments",
+    "title": "Broken Christmas Ball",
+    "creator": "freestocks.org",
+    "creator_profile_url": "https://www.pexels.com/@freestocks/",
+    "source_url": "https://www.pexels.com/photo/broken-christmas-ball-717989/",
+    "direct_asset_url": "https://images.pexels.com/photos/717989/pexels-photo-717989.jpeg?cs=srgb&dl=pexels-freestocks-717989.jpg&fm=jpg",
+    "source_publication_date": "2017-12-05",
+    "alt": "A broken red Christmas bauble lies on a wooden floor, with a large section missing and red and silver fragments scattered around it.",
+    "visual_inspection": "Accepted positive example. Large curved break is visible in main red bauble and detached shards surround it. A large fragment behind it should not automatically be treated as a second complete ornament. No model outputs or drawn boxes.",
+    "suggested_class_names": [
+      "broken Christmas ornament"
+    ],
+    "file": "images/ornament-broken-red.jpg",
+    "source_evidence_file": "sources/ornament-broken-red-page.txt",
+    "license_name": "Pexels License",
+    "license_url": "https://www.pexels.com/license/",
+    "license_evidence_file": "sources/elf-ornaments-pexels-license.txt",
+    "retrieved_at_utc": "2026-12-02T19:26:04.632899+00:00",
+    "retrieved_date_utc": "2026-12-02",
+    "dimensions": {
+      "width": 4824,
+      "height": 3216
+    },
+    "exif_orientation": 1,
+    "sha256": "9de4374b3c95428b368171590d7cd25eee8edcfe0282081ee9c919cfe146bff2",
+    "bytes": 1772261,
+    "mime_type": "image/jpeg",
+    "changes": "None by us. The public original-resolution JPEG download supplied by Pexels was retained byte-for-byte. Local filename changed; no crop, resize, overlay or pixel editing. Pexels download parameters specify sRGB and JPEG.",
+    "is_generated": false,
+    "visual_inspection_completed": true,
+    "source_evidence_reference": "Primary Pexels photo page and Pexels License viewed through the supported Chrome browser on 2026-12-02. Download used the observed public Free download link. Browser version 158.0.8127.89.",
+    "download_method": "Supported browser: observed public Free download link, Playwright download.saveAs.",
+    "creditMarkdown": "Photo: [freestocks.org](https://www.pexels.com/@freestocks/), [\"Broken Christmas Ball\"](https://www.pexels.com/photo/broken-christmas-ball-717989/) on Pexels, used under the [Pexels License](https://www.pexels.com/license/). Source photograph unmodified.",
+    "download_evidence_file": "sources/ornament-broken-red.download-evidence.json"
+  }
+]

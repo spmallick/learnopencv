@@ -1,0 +1,491 @@
+{
+  "models": [
+    "vlm-4b"
+  ],
+  "finished": true,
+  "planned_requests": 19,
+  "completed_attempts": 19,
+  "successful_responses": 19,
+  "all_requests_completed": true,
+  "all_requests_succeeded": true,
+  "started_at_utc": "2026-12-04T19:04:02.790816+00:00",
+  "updated_at_utc": "2026-12-04T19:05:00.846586+00:00",
+  "selection": "All requests in the supplemental plan, including successful zero detections.",
+  "records": [
+    {
+      "case_id": "forms-snow-broad",
+      "image_id": "snowman-fence-valerio",
+      "model": "vlm-4b",
+      "classes": [
+        "snowman"
+      ],
+      "description": "snowman",
+      "role": "representation_query",
+      "requested_at_utc": "2026-12-04T19:04:02.790816+00:00",
+      "status": "ok",
+      "box_count": 1,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "snowman",
+          "count": 1
+        }
+      ],
+      "client_request_seconds": 3.265469499863684,
+      "response_file": "forms-snow-broad/vlm-4b.response.json",
+      "error": null,
+      "http_status": null,
+      "error_response_file": null
+    },
+    {
+      "case_id": "forms-snow-real-snow",
+      "image_id": "snowman-fence-valerio",
+      "model": "vlm-4b",
+      "classes": [
+        "snowman made of real snow"
+      ],
+      "description": "snowman made of real snow",
+      "role": "representation_query",
+      "requested_at_utc": "2026-12-04T19:04:06.374804+00:00",
+      "status": "ok",
+      "box_count": 1,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "snowman made of real snow",
+          "count": 1
+        }
+      ],
+      "client_request_seconds": 2.0834537921473384,
+      "response_file": "forms-snow-real-snow/vlm-4b.response.json",
+      "error": null,
+      "http_status": null,
+      "error_response_file": null
+    },
+    {
+      "case_id": "forms-snow-printed-cup",
+      "image_id": "snowman-fence-valerio",
+      "model": "vlm-4b",
+      "classes": [
+        "snowman illustration printed on a cup"
+      ],
+      "description": "snowman illustration printed on a cup",
+      "role": "representation_query",
+      "requested_at_utc": "2026-12-04T19:04:09.576853+00:00",
+      "status": "ok",
+      "box_count": 0,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "snowman illustration printed on a cup",
+          "count": 0
+        }
+      ],
+      "client_request_seconds": 2.7156109577044845,
+      "response_file": "forms-snow-printed-cup/vlm-4b.response.json",
+      "error": null,
+      "http_status": null,
+      "error_response_file": null
+    },
+    {
+      "case_id": "forms-snow-inflatable",
+      "image_id": "snowman-fence-valerio",
+      "model": "vlm-4b",
+      "classes": [
+        "inflatable snowman"
+      ],
+      "description": "inflatable snowman",
+      "role": "representation_query",
+      "requested_at_utc": "2026-12-04T19:04:12.777864+00:00",
+      "status": "ok",
+      "box_count": 0,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "inflatable snowman",
+          "count": 0
+        }
+      ],
+      "client_request_seconds": 1.972772791981697,
+      "response_file": "forms-snow-inflatable/vlm-4b.response.json",
+      "error": null,
+      "http_status": null,
+      "error_response_file": null
+    },
+    {
+      "case_id": "forms-cup-broad",
+      "image_id": "satya-snowman-cup",
+      "model": "vlm-4b",
+      "classes": [
+        "snowman"
+      ],
+      "description": "snowman",
+      "role": "representation_query",
+      "requested_at_utc": "2026-12-04T19:04:15.978635+00:00",
+      "status": "ok",
+      "box_count": 1,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "snowman",
+          "count": 1
+        }
+      ],
+      "client_request_seconds": 2.3477604161016643,
+      "response_file": "forms-cup-broad/vlm-4b.response.json",
+      "error": null,
+      "http_status": null,
+      "error_response_file": null
+    },
+    {
+      "case_id": "forms-cup-real-snow",
+      "image_id": "satya-snowman-cup",
+      "model": "vlm-4b",
+      "classes": [
+        "snowman made of real snow"
+      ],
+      "description": "snowman made of real snow",
+      "role": "representation_query",
+      "requested_at_utc": "2026-12-04T19:04:19.183676+00:00",
+      "status": "ok",
+      "box_count": 0,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "snowman made of real snow",
+          "count": 0
+        }
+      ],
+      "client_request_seconds": 1.8168792501091957,
+      "response_file": "forms-cup-real-snow/vlm-4b.response.json",
+      "error": null,
+      "http_status": null,
+      "error_response_file": null
+    },
+    {
+      "case_id": "forms-cup-printed-cup",
+      "image_id": "satya-snowman-cup",
+      "model": "vlm-4b",
+      "classes": [
+        "snowman illustration printed on a cup"
+      ],
+      "description": "snowman illustration printed on a cup",
+      "role": "representation_query",
+      "requested_at_utc": "2026-12-04T19:04:22.388749+00:00",
+      "status": "ok",
+      "box_count": 1,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "snowman illustration printed on a cup",
+          "count": 1
+        }
+      ],
+      "client_request_seconds": 2.1404301254078746,
+      "response_file": "forms-cup-printed-cup/vlm-4b.response.json",
+      "error": null,
+      "http_status": null,
+      "error_response_file": null
+    },
+    {
+      "case_id": "forms-cup-inflatable",
+      "image_id": "satya-snowman-cup",
+      "model": "vlm-4b",
+      "classes": [
+        "inflatable snowman"
+      ],
+      "description": "inflatable snowman",
+      "role": "representation_query",
+      "requested_at_utc": "2026-12-04T19:04:25.593780+00:00",
+      "status": "ok",
+      "box_count": 0,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "inflatable snowman",
+          "count": 0
+        }
+      ],
+      "client_request_seconds": 2.04716429207474,
+      "response_file": "forms-cup-inflatable/vlm-4b.response.json",
+      "error": null,
+      "http_status": null,
+      "error_response_file": null
+    },
+    {
+      "case_id": "forms-inflatable-broad",
+      "image_id": "satya-christmas-display",
+      "model": "vlm-4b",
+      "classes": [
+        "snowman"
+      ],
+      "description": "snowman",
+      "role": "representation_query",
+      "requested_at_utc": "2026-12-04T19:04:28.798802+00:00",
+      "status": "ok",
+      "box_count": 1,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "snowman",
+          "count": 1
+        }
+      ],
+      "client_request_seconds": 2.263057041913271,
+      "response_file": "forms-inflatable-broad/vlm-4b.response.json",
+      "error": null,
+      "http_status": null,
+      "error_response_file": null
+    },
+    {
+      "case_id": "forms-inflatable-real-snow",
+      "image_id": "satya-christmas-display",
+      "model": "vlm-4b",
+      "classes": [
+        "snowman made of real snow"
+      ],
+      "description": "snowman made of real snow",
+      "role": "representation_query",
+      "requested_at_utc": "2026-12-04T19:04:32.003897+00:00",
+      "status": "ok",
+      "box_count": 0,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "snowman made of real snow",
+          "count": 0
+        }
+      ],
+      "client_request_seconds": 1.0138925416395068,
+      "response_file": "forms-inflatable-real-snow/vlm-4b.response.json",
+      "error": null,
+      "http_status": null,
+      "error_response_file": null
+    },
+    {
+      "case_id": "forms-inflatable-printed-cup",
+      "image_id": "satya-christmas-display",
+      "model": "vlm-4b",
+      "classes": [
+        "snowman illustration printed on a cup"
+      ],
+      "description": "snowman illustration printed on a cup",
+      "role": "representation_query",
+      "requested_at_utc": "2026-12-04T19:04:35.208949+00:00",
+      "status": "ok",
+      "box_count": 0,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "snowman illustration printed on a cup",
+          "count": 0
+        }
+      ],
+      "client_request_seconds": 1.3877270417287946,
+      "response_file": "forms-inflatable-printed-cup/vlm-4b.response.json",
+      "error": null,
+      "http_status": null,
+      "error_response_file": null
+    },
+    {
+      "case_id": "forms-inflatable-inflatable",
+      "image_id": "satya-christmas-display",
+      "model": "vlm-4b",
+      "classes": [
+        "inflatable snowman"
+      ],
+      "description": "inflatable snowman",
+      "role": "representation_query",
+      "requested_at_utc": "2026-12-04T19:04:38.413969+00:00",
+      "status": "ok",
+      "box_count": 1,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "inflatable snowman",
+          "count": 1
+        }
+      ],
+      "client_request_seconds": 1.827663708012551,
+      "response_file": "forms-inflatable-inflatable/vlm-4b.response.json",
+      "error": null,
+      "http_status": null,
+      "error_response_file": null
+    },
+    {
+      "case_id": "forms-lighted-broad",
+      "image_id": "satya-lighted-snowmen",
+      "model": "vlm-4b",
+      "classes": [
+        "snowman"
+      ],
+      "description": "snowman",
+      "role": "representation_query",
+      "requested_at_utc": "2026-12-04T19:04:41.619009+00:00",
+      "status": "ok",
+      "box_count": 4,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "snowman",
+          "count": 4
+        }
+      ],
+      "client_request_seconds": 1.947110541164875,
+      "response_file": "forms-lighted-broad/vlm-4b.response.json",
+      "error": null,
+      "http_status": null,
+      "error_response_file": null
+    },
+    {
+      "case_id": "forms-lighted-real-snow",
+      "image_id": "satya-lighted-snowmen",
+      "model": "vlm-4b",
+      "classes": [
+        "snowman made of real snow"
+      ],
+      "description": "snowman made of real snow",
+      "role": "representation_query",
+      "requested_at_utc": "2026-12-04T19:04:44.824055+00:00",
+      "status": "ok",
+      "box_count": 0,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "snowman made of real snow",
+          "count": 0
+        }
+      ],
+      "client_request_seconds": 1.4653357081115246,
+      "response_file": "forms-lighted-real-snow/vlm-4b.response.json",
+      "error": null,
+      "http_status": null,
+      "error_response_file": null
+    },
+    {
+      "case_id": "forms-lighted-printed-cup",
+      "image_id": "satya-lighted-snowmen",
+      "model": "vlm-4b",
+      "classes": [
+        "snowman illustration printed on a cup"
+      ],
+      "description": "snowman illustration printed on a cup",
+      "role": "representation_query",
+      "requested_at_utc": "2026-12-04T19:04:48.026366+00:00",
+      "status": "ok",
+      "box_count": 0,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "snowman illustration printed on a cup",
+          "count": 0
+        }
+      ],
+      "client_request_seconds": 1.5379314157180488,
+      "response_file": "forms-lighted-printed-cup/vlm-4b.response.json",
+      "error": null,
+      "http_status": null,
+      "error_response_file": null
+    },
+    {
+      "case_id": "forms-lighted-inflatable",
+      "image_id": "satya-lighted-snowmen",
+      "model": "vlm-4b",
+      "classes": [
+        "inflatable snowman"
+      ],
+      "description": "inflatable snowman",
+      "role": "representation_query",
+      "requested_at_utc": "2026-12-04T19:04:51.231411+00:00",
+      "status": "ok",
+      "box_count": 4,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "inflatable snowman",
+          "count": 4
+        }
+      ],
+      "client_request_seconds": 1.9053712501190603,
+      "response_file": "forms-lighted-inflatable/vlm-4b.response.json",
+      "error": null,
+      "http_status": null,
+      "error_response_file": null
+    },
+    {
+      "case_id": "forms-lighted-odd-one-out",
+      "image_id": "satya-lighted-snowmen",
+      "model": "vlm-4b",
+      "classes": [
+        "snowman that is the odd one out"
+      ],
+      "description": "snowman that is the odd one out",
+      "role": "underspecified_selection",
+      "requested_at_utc": "2026-12-04T19:04:54.436495+00:00",
+      "status": "ok",
+      "box_count": 1,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "snowman that is the odd one out",
+          "count": 1
+        }
+      ],
+      "client_request_seconds": 1.732880791183561,
+      "response_file": "forms-lighted-odd-one-out/vlm-4b.response.json",
+      "error": null,
+      "http_status": null,
+      "error_response_file": null
+    },
+    {
+      "case_id": "forms-lighted-black-top-hat",
+      "image_id": "satya-lighted-snowmen",
+      "model": "vlm-4b",
+      "classes": [
+        "snowman wearing a black top hat rather than a red Santa hat"
+      ],
+      "description": "snowman wearing a black top hat rather than a red Santa hat",
+      "role": "explicit_attribute_selection",
+      "requested_at_utc": "2026-12-04T19:04:57.641516+00:00",
+      "status": "ok",
+      "box_count": 1,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "snowman wearing a black top hat rather than a red Santa hat",
+          "count": 1
+        }
+      ],
+      "client_request_seconds": 1.5493046250194311,
+      "response_file": "forms-lighted-black-top-hat/vlm-4b.response.json",
+      "error": null,
+      "http_status": null,
+      "error_response_file": null
+    },
+    {
+      "case_id": "lights-different-from-others",
+      "image_id": "ai-mixed-lights",
+      "model": "vlm-4b",
+      "classes": [
+        "Christmas light bulbs that look different from the others"
+      ],
+      "description": "Christmas light bulbs that look different from the others",
+      "role": "underspecified_selection",
+      "requested_at_utc": "2026-12-04T19:05:00.846586+00:00",
+      "status": "ok",
+      "box_count": 2,
+      "class_counts": [
+        {
+          "index": 0,
+          "name": "Christmas light bulbs that look different from the others",
+          "count": 2
+        }
+      ],
+      "client_request_seconds": 1.7782685002312064,
+      "response_file": "lights-different-from-others/vlm-4b.response.json",
+      "error": null,
+      "http_status": null,
+      "error_response_file": null
+    }
+  ]
+}

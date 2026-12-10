@@ -1,0 +1,441 @@
+[
+  {
+    "id": "forms-lighted-inflatable",
+    "case_id": "forms-lighted-inflatable",
+    "image_id": "satya-lighted-snowmen",
+    "figure_number": 8,
+    "file": "examples/forms-lighted-inflatable.jpg",
+    "sha256": "b11dda2c74f654c3c626f01dda5ca23439209c1d9b263883af20f17acaa42bde",
+    "dimensions": {
+      "width": 1156,
+      "height": 1152
+    },
+    "caption": "Actual VLM1 4B results for the requested classes 'inflatable snowman'. VLM1 4B returned 4 detections.",
+    "alt": "Four illuminated snowman decorations stand on gravel outside a home. Three wear red Santa-style hats and the rightmost wears a tall black top hat; their bodies show a lattice structure and visible support bases. Actual detections for requested classes 'inflatable snowman'. VLM1 4B returned 4 detections.",
+    "creditMarkdown": "Photo: Satya Mallick. Provided by the photographer for this tutorial. Modified by LearnOpenCV: EXIF orientation normalized where present; upload re-encoded as RGB JPEG at quality 95; the full source image resized without cropping; actual model-returned boxes, class names, zero-based API class indices added, with consistent colors per class and numbered detection markers on sparse views; a single model view composed with the model name, detection counts, the exact class descriptions and a source credit; panel encoded as JPEG at quality 95.",
+    "articleCreditMarkdown": "Photo: Satya Mallick. Provided by the photographer for this tutorial. Modified by LearnOpenCV: orientation normalized where needed, re-encoded, resized without cropping, with actual model predictions and labels added.",
+    "built_at_utc": "2026-12-04T19:36:33.949228+00:00",
+    "source_file": "images/satya-lighted-snowmen.jpg",
+    "source_sha256": "fd9868fbfb7b8fe9e3b9954d5da372b9e8f78b40e58e261fa88694e885cecbe2",
+    "source_dimensions_after_orientation": {
+      "width": 1280,
+      "height": 960
+    },
+    "source_url": null,
+    "creator": "Satya Mallick",
+    "creator_profile_url": null,
+    "license_name": "Photograph supplied by its photographer, Satya Mallick, for this tutorial",
+    "license_url": null,
+    "uploaded_file": "results/selected-4b/forms-lighted-inflatable/input.upload.jpg",
+    "uploaded_sha256": "21cf535a478c4ebde1cd6ecbcdd7c0d903ebd1dd13fa6e73cbb224e5204a2622",
+    "uploaded_dimensions": {
+      "width": 1280,
+      "height": 960
+    },
+    "batch_summaries": [
+      {
+        "file": "results/selected-4b/all-summary.json",
+        "sha256": "f794d0a872e1158546b9ca3549468758475f3ec196816f007c536054490d3d7e",
+        "successful_responses": 49,
+        "failed_attempts": 0
+      }
+    ],
+    "prompt": "inflatable snowman",
+    "classes": [
+      "inflatable snowman"
+    ],
+    "class_legend": [
+      {
+        "index": 0,
+        "name": "inflatable snowman",
+        "color": "#ffcc33"
+      }
+    ],
+    "modifications": "Modified by LearnOpenCV: EXIF orientation normalized where present; upload re-encoded as RGB JPEG at quality 95; the full source image resized without cropping; actual model-returned boxes, class names, zero-based API class indices added, with consistent colors per class and numbered detection markers on sparse views; a single model view composed with the model name, detection counts, the exact class descriptions and a source credit; panel encoded as JPEG at quality 95.",
+    "models": {
+      "vlm-4b": {
+        "prompt": "inflatable snowman",
+        "classes": [
+          "inflatable snowman"
+        ],
+        "detection_count": 4,
+        "class_counts": [
+          {
+            "index": 0,
+            "name": "inflatable snowman",
+            "count": 4
+          }
+        ],
+        "detections": [
+          {
+            "name": "inflatable snowman",
+            "class": 0,
+            "box": {
+              "x1": 784.65606,
+              "y1": 68.0495,
+              "x2": 947.54471,
+              "y2": 512.95436
+            }
+          },
+          {
+            "name": "inflatable snowman",
+            "class": 0,
+            "box": {
+              "x1": 542.60386,
+              "y1": 155.29274,
+              "x2": 727.51197,
+              "y2": 516.52193
+            }
+          },
+          {
+            "name": "inflatable snowman",
+            "class": 0,
+            "box": {
+              "x1": 403.10085,
+              "y1": 219.70726,
+              "x2": 569.25436,
+              "y2": 522.53212
+            }
+          },
+          {
+            "name": "inflatable snowman",
+            "class": 0,
+            "box": {
+              "x1": 285.2627,
+              "y1": 300.58656,
+              "x2": 458.52108,
+              "y2": 524.12386
+            }
+          }
+        ],
+        "response_file": "results/selected-4b/forms-lighted-inflatable/vlm-4b.response.json",
+        "response_sha256": "64edb8a2a156cee50006c4e0dea1de546f796f208817e1d4fce38e0bb3b5eef3",
+        "run_metadata_file": "results/selected-4b/forms-lighted-inflatable/vlm-4b.run.json",
+        "run_metadata_sha256": "32e42126900515688b3cbb32a9760180da95963ad8f13a540a33f69dc380bb80",
+        "summary_file": "results/selected-4b/all-summary.json",
+        "summary_sha256": "f794d0a872e1158546b9ca3549468758475f3ec196816f007c536054490d3d7e",
+        "upload_changes": "EXIF orientation normalized; no resizing; RGB JPEG quality 95",
+        "upload_preprocessing": {
+          "source_size": [
+            1280,
+            960
+          ],
+          "oriented_size": [
+            1280,
+            960
+          ],
+          "uploaded_size": [
+            1280,
+            960
+          ],
+          "maximum_uploaded_side": 2048,
+          "resized": false,
+          "resize_filter": null
+        },
+        "requested_at_utc": "2026-12-04T19:04:51.231411+00:00",
+        "client_request_seconds": 1.9053712501190603
+      }
+    },
+    "layout": {
+      "vlm-4b": {
+        "photo_origin": [
+          28,
+          247
+        ],
+        "photo_dimensions": {
+          "width": 1100,
+          "height": 825
+        },
+        "coordinate_scale": {
+          "x": 0.859375,
+          "y": 0.859375
+        },
+        "box_stroke_pixels": 5,
+        "small_target_box_stroke_pixels": 2,
+        "small_target_threshold_pixels": 35,
+        "detection_number_badges": true,
+        "numbering": "One-based order in the saved response; not a confidence or manual label.",
+        "class_indices": "Zero-based indices and exact names from the saved API response."
+      }
+    },
+    "cropped": false,
+    "is_generated": false,
+    "source_kind": "user-provided-photograph",
+    "generation_evidence_file": null,
+    "visual_inspection_completed": true,
+    "visual_inspection_utc": "2026-12-04T19:09:44.217717+00:00",
+    "visual_inspection_notes": "Visually verified all four frame/lattice decorations receive inflatable-snowman boxes. This is a material/construction false match and is intentionally preserved. Source credit and exact query are visible."
+  },
+  {
+    "id": "vague-best-dressed-question",
+    "case_id": "vague-best-dressed-question",
+    "image_id": "ai-mixed-sweaters",
+    "figure_number": 15,
+    "file": "examples/vague-best-dressed-question.jpg",
+    "sha256": "0015a5471cee59dfa60acd7eb7394e92f66c61033583119f0eb9b4c4908d39c1",
+    "dimensions": {
+      "width": 1156,
+      "height": 974
+    },
+    "caption": "Actual VLM1 4B results for the requested classes 'Who is best dressed for Christmas?'. VLM1 4B returned 1 detection.",
+    "alt": "Five adults stand in a row. From the viewer’s left: mustard cable-knit, grey turtleneck, a red-and-green Christmas sweater with reindeer and trees, navy-and-white stripes, and camel argyle. Only the middle person wears Christmas motifs. Actual detections for requested classes 'Who is best dressed for Christmas?'. VLM1 4B returned 1 detection.",
+    "creditMarkdown": "AI-generated input created for LearnOpenCV using OpenAI image generation on December 2, 2026. Modified by LearnOpenCV: EXIF orientation normalized where present; upload re-encoded as RGB JPEG at quality 95; the full source image resized without cropping; actual model-returned boxes, class names, zero-based API class indices added, with consistent colors per class and numbered detection markers on sparse views; a single model view composed with the model name, detection counts, the exact class descriptions and a source credit; panel encoded as JPEG at quality 95.",
+    "articleCreditMarkdown": "AI-generated input created for LearnOpenCV using OpenAI image generation on December 2, 2026. Modified by LearnOpenCV: orientation normalized where needed, re-encoded, resized without cropping, with actual model predictions and labels added.",
+    "built_at_utc": "2026-12-04T19:36:33.949228+00:00",
+    "source_file": "images/ai-mixed-sweaters.png",
+    "source_sha256": "be22e5fbae28c5f5eccc605d74c40160435465dad94e572618458b344cc1b41b",
+    "source_dimensions_after_orientation": {
+      "width": 1672,
+      "height": 941
+    },
+    "source_url": null,
+    "creator": "LearnOpenCV using OpenAI image generation",
+    "creator_profile_url": null,
+    "license_name": "AI-generated for this tutorial; no stock-photo license asserted",
+    "license_url": null,
+    "uploaded_file": "results/selected-4b/vague-best-dressed-question/input.upload.jpg",
+    "uploaded_sha256": "17704464734e1d3fc2fd691c4a6356cc1c3c9158cf0b8432e4ccfebb6f6dff36",
+    "uploaded_dimensions": {
+      "width": 1672,
+      "height": 941
+    },
+    "batch_summaries": [
+      {
+        "file": "results/selected-4b/all-summary.json",
+        "sha256": "f794d0a872e1158546b9ca3549468758475f3ec196816f007c536054490d3d7e",
+        "successful_responses": 49,
+        "failed_attempts": 0
+      }
+    ],
+    "prompt": "Who is best dressed for Christmas?",
+    "classes": [
+      "Who is best dressed for Christmas?"
+    ],
+    "class_legend": [
+      {
+        "index": 0,
+        "name": "Who is best dressed for Christmas?",
+        "color": "#ffcc33"
+      }
+    ],
+    "modifications": "Modified by LearnOpenCV: EXIF orientation normalized where present; upload re-encoded as RGB JPEG at quality 95; the full source image resized without cropping; actual model-returned boxes, class names, zero-based API class indices added, with consistent colors per class and numbered detection markers on sparse views; a single model view composed with the model name, detection counts, the exact class descriptions and a source credit; panel encoded as JPEG at quality 95.",
+    "models": {
+      "vlm-4b": {
+        "prompt": "Who is best dressed for Christmas?",
+        "classes": [
+          "Who is best dressed for Christmas?"
+        ],
+        "detection_count": 1,
+        "class_counts": [
+          {
+            "index": 0,
+            "name": "Who is best dressed for Christmas?",
+            "count": 1
+          }
+        ],
+        "detections": [
+          {
+            "name": "Who is best dressed for Christmas?",
+            "class": 0,
+            "box": {
+              "x1": 639.35803,
+              "y1": 314.52539,
+              "x2": 1018.11687,
+              "y2": 783.61071
+            }
+          }
+        ],
+        "response_file": "results/selected-4b/vague-best-dressed-question/vlm-4b.response.json",
+        "response_sha256": "decef09f60cb6157fbed3b469ade3e81c1b774a0bc263457efc57425fe0eed35",
+        "run_metadata_file": "results/selected-4b/vague-best-dressed-question/vlm-4b.run.json",
+        "run_metadata_sha256": "791b1071fd0f5ed1f65528c3d9c25210c18ddc2bb9f57b06b333d54aaa2b2d05",
+        "summary_file": "results/selected-4b/all-summary.json",
+        "summary_sha256": "f794d0a872e1158546b9ca3549468758475f3ec196816f007c536054490d3d7e",
+        "upload_changes": "EXIF orientation normalized; no resizing; RGB JPEG quality 95",
+        "upload_preprocessing": {
+          "source_size": [
+            1672,
+            941
+          ],
+          "oriented_size": [
+            1672,
+            941
+          ],
+          "uploaded_size": [
+            1672,
+            941
+          ],
+          "maximum_uploaded_side": 2048,
+          "resized": false,
+          "resize_filter": null
+        },
+        "requested_at_utc": "2026-12-04T19:32:53.369772+00:00",
+        "client_request_seconds": 1.46023750025779
+      }
+    },
+    "layout": {
+      "vlm-4b": {
+        "photo_origin": [
+          28,
+          247
+        ],
+        "photo_dimensions": {
+          "width": 1100,
+          "height": 619
+        },
+        "coordinate_scale": {
+          "x": 0.6578947368421053,
+          "y": 0.6578108395324124
+        },
+        "box_stroke_pixels": 5,
+        "small_target_box_stroke_pixels": 2,
+        "small_target_threshold_pixels": 35,
+        "detection_number_badges": true,
+        "numbering": "One-based order in the saved response; not a confidence or manual label.",
+        "class_indices": "Zero-based indices and exact names from the saved API response."
+      }
+    },
+    "cropped": false,
+    "is_generated": true,
+    "source_kind": "synthetic",
+    "generation_evidence_file": "sources/generated-prompts.json",
+    "visual_inspection_completed": true,
+    "visual_inspection_notes": "Inspected against original input, raw response and exact question; all returned boxes shown, including empty response. Extent limitations retained in prose."
+  },
+  {
+    "id": "vague-hot-chocolate-question",
+    "case_id": "vague-hot-chocolate-question",
+    "image_id": "satya-snowman-cup",
+    "figure_number": 17,
+    "file": "examples/vague-hot-chocolate-question.jpg",
+    "sha256": "b2a1214de1fc806b8199ac3e4a23b70ba13d3ee08341eb62e49c71dc4bae0182",
+    "dimensions": {
+      "width": 1156,
+      "height": 1794
+    },
+    "caption": "Actual VLM1 4B results for the requested classes 'What could I drink hot chocolate from?'. VLM1 4B returned 1 detection.",
+    "alt": "A hand holds a white cup printed with a smiling snowman wearing a red hat and green scarf against a blue snowflake background, with a leafy plant behind it. Actual detections for requested classes 'What could I drink hot chocolate from?'. VLM1 4B returned 1 detection.",
+    "creditMarkdown": "Photo: Satya Mallick. Provided by the photographer for this tutorial. Modified by LearnOpenCV: EXIF orientation normalized where present; source image reduced from 2880 x 3840 to 1536 x 2048 using Pillow LANCZOS before inference, preserving the full image; upload re-encoded as RGB JPEG at quality 95; the full source image resized without cropping; actual model-returned boxes, class names, zero-based API class indices added, with consistent colors per class and numbered detection markers on sparse views; a single model view composed with the model name, detection counts, the exact class descriptions and a source credit; panel encoded as JPEG at quality 95.",
+    "articleCreditMarkdown": "Photo: Satya Mallick. Provided by the photographer for this tutorial. Modified by LearnOpenCV: orientation normalized where needed, re-encoded, resized to 1536 × 2048 before inference and resized without cropping, with actual model predictions and labels added.",
+    "built_at_utc": "2026-12-04T19:36:33.949228+00:00",
+    "source_file": "images/satya-snowman-cup.jpg",
+    "source_sha256": "715ffc1c506737a9f791e0d844e3c0ac307c9d2a95c8e9da824577238af0ba74",
+    "source_dimensions_after_orientation": {
+      "width": 2880,
+      "height": 3840
+    },
+    "source_url": null,
+    "creator": "Satya Mallick",
+    "creator_profile_url": null,
+    "license_name": "Photograph supplied by its photographer, Satya Mallick, for this tutorial",
+    "license_url": null,
+    "uploaded_file": "results/selected-4b/vague-hot-chocolate-question/input.upload.jpg",
+    "uploaded_sha256": "b5138195f1a2da7e22b420472bf1039d7c26b6f14b95bd1f048366c8cc37745e",
+    "uploaded_dimensions": {
+      "width": 1536,
+      "height": 2048
+    },
+    "batch_summaries": [
+      {
+        "file": "results/selected-4b/all-summary.json",
+        "sha256": "f794d0a872e1158546b9ca3549468758475f3ec196816f007c536054490d3d7e",
+        "successful_responses": 49,
+        "failed_attempts": 0
+      }
+    ],
+    "prompt": "What could I drink hot chocolate from?",
+    "classes": [
+      "What could I drink hot chocolate from?"
+    ],
+    "class_legend": [
+      {
+        "index": 0,
+        "name": "What could I drink hot chocolate from?",
+        "color": "#ffcc33"
+      }
+    ],
+    "modifications": "Modified by LearnOpenCV: EXIF orientation normalized where present; source image reduced from 2880 x 3840 to 1536 x 2048 using Pillow LANCZOS before inference, preserving the full image; upload re-encoded as RGB JPEG at quality 95; the full source image resized without cropping; actual model-returned boxes, class names, zero-based API class indices added, with consistent colors per class and numbered detection markers on sparse views; a single model view composed with the model name, detection counts, the exact class descriptions and a source credit; panel encoded as JPEG at quality 95.",
+    "models": {
+      "vlm-4b": {
+        "prompt": "What could I drink hot chocolate from?",
+        "classes": [
+          "What could I drink hot chocolate from?"
+        ],
+        "detection_count": 1,
+        "class_counts": [
+          {
+            "index": 0,
+            "name": "What could I drink hot chocolate from?",
+            "count": 1
+          }
+        ],
+        "detections": [
+          {
+            "name": "What could I drink hot chocolate from?",
+            "class": 0,
+            "box": {
+              "x1": 301.72652,
+              "y1": 568.33483,
+              "x2": 1226.86036,
+              "y2": 1546.87753
+            }
+          }
+        ],
+        "response_file": "results/selected-4b/vague-hot-chocolate-question/vlm-4b.response.json",
+        "response_sha256": "3367e0244ddb3ba917e81b35c2576840fb54fe37770e436e1bd770106e4e95b1",
+        "run_metadata_file": "results/selected-4b/vague-hot-chocolate-question/vlm-4b.run.json",
+        "run_metadata_sha256": "1e441cb4976e1e3e7543f171a0f8f532ef608a87079980ea56e8263264f4f796",
+        "summary_file": "results/selected-4b/all-summary.json",
+        "summary_sha256": "f794d0a872e1158546b9ca3549468758475f3ec196816f007c536054490d3d7e",
+        "upload_changes": "EXIF orientation normalized; downscaled from 2880x3840 to 1536x2048; RGB JPEG quality 95",
+        "upload_preprocessing": {
+          "source_size": [
+            2880,
+            3840
+          ],
+          "oriented_size": [
+            2880,
+            3840
+          ],
+          "uploaded_size": [
+            1536,
+            2048
+          ],
+          "maximum_uploaded_side": 2048,
+          "resized": true,
+          "resize_filter": "Pillow LANCZOS"
+        },
+        "requested_at_utc": "2026-12-04T19:33:12.595628+00:00",
+        "client_request_seconds": 1.8527345419861376
+      }
+    },
+    "layout": {
+      "vlm-4b": {
+        "photo_origin": [
+          28,
+          247
+        ],
+        "photo_dimensions": {
+          "width": 1100,
+          "height": 1467
+        },
+        "coordinate_scale": {
+          "x": 0.7161458333333334,
+          "y": 0.71630859375
+        },
+        "box_stroke_pixels": 5,
+        "small_target_box_stroke_pixels": 2,
+        "small_target_threshold_pixels": 35,
+        "detection_number_badges": true,
+        "numbering": "One-based order in the saved response; not a confidence or manual label.",
+        "class_indices": "Zero-based indices and exact names from the saved API response."
+      }
+    },
+    "cropped": false,
+    "is_generated": false,
+    "source_kind": "user-provided-photograph",
+    "generation_evidence_file": null,
+    "visual_inspection_completed": true,
+    "visual_inspection_notes": "Inspected against original input, raw response and exact question; all returned boxes shown, including empty response. Extent limitations retained in prose."
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "case_id": "tree-mickey-ornament",
+  "image_id": "satya-tree-closeup",
+  "model": "vlm-4b",
+  "classes": [
+    "Mickey Mouse ornament"
+  ],
+  "description": "Mickey Mouse ornament",
+  "role": "specific_character_selection",
+  "requested_at_utc": "2026-12-02T22:45:09.072812+00:00",
+  "status": "ok",
+  "box_count": 1,
+  "class_counts": [
+    {
+      "index": 0,
+      "name": "Mickey Mouse ornament",
+      "count": 1
+    }
+  ],
+  "client_request_seconds": 1.05293674999848,
+  "response_file": "tree-mickey-ornament/vlm-4b.response.json",
+  "overlay_file": "tree-mickey-ornament/vlm-4b.annotated.jpg",
+  "error": null,
+  "http_status": null,
+  "error_response_file": null,
+  "endpoint": "https://api.ultralytics.com/v1/predict",
+  "source_filename": "satya-tree-closeup.png",
+  "source_sha256": "ebc267e75ea0a8ffa79516107101139981c556f6b834d9dfcfc213a5d5ac1480",
+  "uploaded_sha256": "3904972499b344caf13657d3c92f9d9f7a1253252a941d62417bc4ae3ff7c7d2",
+  "source_size": [
+    748,
+    997
+  ],
+  "oriented_size": [
+    748,
+    997
+  ],
+  "uploaded_size": [
+    748,
+    997
+  ],
+  "maximum_uploaded_side": 2048,
+  "resized": false,
+  "resize_filter": null,
+  "upload_changes": "EXIF orientation normalized; no resizing; RGB JPEG quality 95"
+}

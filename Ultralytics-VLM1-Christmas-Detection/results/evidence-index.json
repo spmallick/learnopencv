@@ -1,0 +1,848 @@
+{
+  "model": "vlm-4b",
+  "records": [
+    {
+      "case_id": "elf-bathroom",
+      "image_id": "elf-bathroom",
+      "classes": [
+        "elf figurine sitting on a toilet seat"
+      ],
+      "source_file": "images/elf-bathroom.jpg",
+      "source_sha256": "dc359723c6382e7e7c7fcee1074b2f506d338b25e4a33259c3e91c18604a8395",
+      "response_file": "results/selected-4b/elf-bathroom/vlm-4b.response.json",
+      "response_sha256": "e1fd408eef59725068e36d438d7d656dd4fb90850b6907aa92f23563088710c9",
+      "run_metadata_file": "results/selected-4b/elf-bathroom/vlm-4b.run.json",
+      "run_metadata_sha256": "b23b33831581d89d9b62a43ee1a7eac3c643780454800dc02c7d0eee8d3467fc",
+      "uploaded_file": "results/selected-4b/elf-bathroom/input.upload.jpg",
+      "uploaded_sha256": "c3aa1bcbfc01a8ed3ccc6b92d54694b63c9cdd50450db806d8db0e71933e631a",
+      "requested_at_utc": "2026-12-02T19:40:38.783913+00:00",
+      "box_count": 1
+    },
+    {
+      "case_id": "elf-shoe-train",
+      "image_id": "elf-shoe-train",
+      "classes": [
+        "elf figurine sitting in a shoe"
+      ],
+      "source_file": "images/elf-shoe-train.jpg",
+      "source_sha256": "916060ca0fc2f43d9d5dae3af1dc1f44495e07678f618b494cbbaccfc681c225",
+      "response_file": "results/selected-4b/elf-shoe-train/vlm-4b.response.json",
+      "response_sha256": "ee610ec64877aebf8485efb5f3ec3a0f7f373913ad182f630bf5d395123fa1ec",
+      "run_metadata_file": "results/selected-4b/elf-shoe-train/vlm-4b.run.json",
+      "run_metadata_sha256": "123f0e5acd328700b440e46a530ca31f5a33a0e180836487637f50d34c1efd09",
+      "uploaded_file": "results/selected-4b/elf-shoe-train/input.upload.jpg",
+      "uploaded_sha256": "1ed3abeeb3f44d2c3cbe18d1bae4b169d13b54ceb652ddcc2d662b321d108f5a",
+      "requested_at_utc": "2026-12-02T19:40:32.378352+00:00",
+      "box_count": 1
+    },
+    {
+      "case_id": "forms-cup-broad",
+      "image_id": "satya-snowman-cup",
+      "classes": [
+        "snowman"
+      ],
+      "source_file": "images/satya-snowman-cup.jpg",
+      "source_sha256": "715ffc1c506737a9f791e0d844e3c0ac307c9d2a95c8e9da824577238af0ba74",
+      "response_file": "results/selected-4b/forms-cup-broad/vlm-4b.response.json",
+      "response_sha256": "e5b578ac9d7e9fc38085faa62338e1b1cf1411babb58fd087de647dc2087d40c",
+      "run_metadata_file": "results/selected-4b/forms-cup-broad/vlm-4b.run.json",
+      "run_metadata_sha256": "e3914e0d4407cc5a77c9da268811ddb4cf365f14d427c44373a52b70e8cbab12",
+      "uploaded_file": "results/selected-4b/forms-cup-broad/input.upload.jpg",
+      "uploaded_sha256": "b5138195f1a2da7e22b420472bf1039d7c26b6f14b95bd1f048366c8cc37745e",
+      "requested_at_utc": "2026-12-04T19:04:15.978635+00:00",
+      "box_count": 1
+    },
+    {
+      "case_id": "forms-cup-inflatable",
+      "image_id": "satya-snowman-cup",
+      "classes": [
+        "inflatable snowman"
+      ],
+      "source_file": "images/satya-snowman-cup.jpg",
+      "source_sha256": "715ffc1c506737a9f791e0d844e3c0ac307c9d2a95c8e9da824577238af0ba74",
+      "response_file": "results/selected-4b/forms-cup-inflatable/vlm-4b.response.json",
+      "response_sha256": "8735512a69e684841866fc4e2e7090a7b9e45e872c16367ce4f86e77191107f4",
+      "run_metadata_file": "results/selected-4b/forms-cup-inflatable/vlm-4b.run.json",
+      "run_metadata_sha256": "7143e25cbb989d15702bdf843ea5c296b21b13f07835b5caf4e591d52fda849a",
+      "uploaded_file": "results/selected-4b/forms-cup-inflatable/input.upload.jpg",
+      "uploaded_sha256": "b5138195f1a2da7e22b420472bf1039d7c26b6f14b95bd1f048366c8cc37745e",
+      "requested_at_utc": "2026-12-04T19:04:25.593780+00:00",
+      "box_count": 0
+    },
+    {
+      "case_id": "forms-cup-printed-cup",
+      "image_id": "satya-snowman-cup",
+      "classes": [
+        "snowman illustration printed on a cup"
+      ],
+      "source_file": "images/satya-snowman-cup.jpg",
+      "source_sha256": "715ffc1c506737a9f791e0d844e3c0ac307c9d2a95c8e9da824577238af0ba74",
+      "response_file": "results/selected-4b/forms-cup-printed-cup/vlm-4b.response.json",
+      "response_sha256": "dbc07ef83ea34b42a98e98e6fa0ebe09a7339bbf4db671a64a663a8652f3b3f9",
+      "run_metadata_file": "results/selected-4b/forms-cup-printed-cup/vlm-4b.run.json",
+      "run_metadata_sha256": "e16a9f0f2e86012b6ce565282a069356c20923e166abe94be902fb35ee803ecc",
+      "uploaded_file": "results/selected-4b/forms-cup-printed-cup/input.upload.jpg",
+      "uploaded_sha256": "b5138195f1a2da7e22b420472bf1039d7c26b6f14b95bd1f048366c8cc37745e",
+      "requested_at_utc": "2026-12-04T19:04:22.388749+00:00",
+      "box_count": 1
+    },
+    {
+      "case_id": "forms-cup-real-snow",
+      "image_id": "satya-snowman-cup",
+      "classes": [
+        "snowman made of real snow"
+      ],
+      "source_file": "images/satya-snowman-cup.jpg",
+      "source_sha256": "715ffc1c506737a9f791e0d844e3c0ac307c9d2a95c8e9da824577238af0ba74",
+      "response_file": "results/selected-4b/forms-cup-real-snow/vlm-4b.response.json",
+      "response_sha256": "e1a52ce0e426ccd32db56a24152eee23450d6ac9753fd97d5791bcf7a311b5f5",
+      "run_metadata_file": "results/selected-4b/forms-cup-real-snow/vlm-4b.run.json",
+      "run_metadata_sha256": "6c6e8b6584ac2ae964e71851d2a26a05231e83a05669b2b91e3b4e71c175ff3d",
+      "uploaded_file": "results/selected-4b/forms-cup-real-snow/input.upload.jpg",
+      "uploaded_sha256": "b5138195f1a2da7e22b420472bf1039d7c26b6f14b95bd1f048366c8cc37745e",
+      "requested_at_utc": "2026-12-04T19:04:19.183676+00:00",
+      "box_count": 0
+    },
+    {
+      "case_id": "forms-inflatable-broad",
+      "image_id": "satya-christmas-display",
+      "classes": [
+        "snowman"
+      ],
+      "source_file": "images/satya-christmas-display.png",
+      "source_sha256": "582d0666518ebecca1b69ae6e61868b82943820b51abb532c66ea3e38eaf741b",
+      "response_file": "results/selected-4b/forms-inflatable-broad/vlm-4b.response.json",
+      "response_sha256": "a50e8906dc983b7feebc4bc130bdbcef624600934704aca872bd3406e41aecc3",
+      "run_metadata_file": "results/selected-4b/forms-inflatable-broad/vlm-4b.run.json",
+      "run_metadata_sha256": "8deb9def8455a39bff957cdfbd038af5eded8811eecdad0c36612fafd5a7e018",
+      "uploaded_file": "results/selected-4b/forms-inflatable-broad/input.upload.jpg",
+      "uploaded_sha256": "9e74c5836c0f9c709f32ce94d742773d2c60382442d29b3e4b4f97e5647d09b3",
+      "requested_at_utc": "2026-12-04T19:04:28.798802+00:00",
+      "box_count": 1
+    },
+    {
+      "case_id": "forms-inflatable-inflatable",
+      "image_id": "satya-christmas-display",
+      "classes": [
+        "inflatable snowman"
+      ],
+      "source_file": "images/satya-christmas-display.png",
+      "source_sha256": "582d0666518ebecca1b69ae6e61868b82943820b51abb532c66ea3e38eaf741b",
+      "response_file": "results/selected-4b/forms-inflatable-inflatable/vlm-4b.response.json",
+      "response_sha256": "9b62ee3f11dc8944e1ebb3cdac75b8a55a0471d35734f79ebbab69d91bd77d56",
+      "run_metadata_file": "results/selected-4b/forms-inflatable-inflatable/vlm-4b.run.json",
+      "run_metadata_sha256": "bb1285667ab0e3e21c5344bfc16d3d217caaf6168011d80598517f53c0d2f63f",
+      "uploaded_file": "results/selected-4b/forms-inflatable-inflatable/input.upload.jpg",
+      "uploaded_sha256": "9e74c5836c0f9c709f32ce94d742773d2c60382442d29b3e4b4f97e5647d09b3",
+      "requested_at_utc": "2026-12-04T19:04:38.413969+00:00",
+      "box_count": 1
+    },
+    {
+      "case_id": "forms-inflatable-printed-cup",
+      "image_id": "satya-christmas-display",
+      "classes": [
+        "snowman illustration printed on a cup"
+      ],
+      "source_file": "images/satya-christmas-display.png",
+      "source_sha256": "582d0666518ebecca1b69ae6e61868b82943820b51abb532c66ea3e38eaf741b",
+      "response_file": "results/selected-4b/forms-inflatable-printed-cup/vlm-4b.response.json",
+      "response_sha256": "275083bb06c621a0111a7fbb5642c743d9be7ebf337f1bcea7f291e7d4ceffd1",
+      "run_metadata_file": "results/selected-4b/forms-inflatable-printed-cup/vlm-4b.run.json",
+      "run_metadata_sha256": "c78e37888a1448f6c4082de88fd2a501201403b0a4e3358207d56ec24bebf0f2",
+      "uploaded_file": "results/selected-4b/forms-inflatable-printed-cup/input.upload.jpg",
+      "uploaded_sha256": "9e74c5836c0f9c709f32ce94d742773d2c60382442d29b3e4b4f97e5647d09b3",
+      "requested_at_utc": "2026-12-04T19:04:35.208949+00:00",
+      "box_count": 0
+    },
+    {
+      "case_id": "forms-inflatable-real-snow",
+      "image_id": "satya-christmas-display",
+      "classes": [
+        "snowman made of real snow"
+      ],
+      "source_file": "images/satya-christmas-display.png",
+      "source_sha256": "582d0666518ebecca1b69ae6e61868b82943820b51abb532c66ea3e38eaf741b",
+      "response_file": "results/selected-4b/forms-inflatable-real-snow/vlm-4b.response.json",
+      "response_sha256": "d839ccbc8569258ce72fd7b47fc080808e2b4c16338e0fd81e0118faeed322b0",
+      "run_metadata_file": "results/selected-4b/forms-inflatable-real-snow/vlm-4b.run.json",
+      "run_metadata_sha256": "a356e26fd3fe4bb85d0cd96c1bffb0ea5b3e3df07b64e029821bfc4970843e03",
+      "uploaded_file": "results/selected-4b/forms-inflatable-real-snow/input.upload.jpg",
+      "uploaded_sha256": "9e74c5836c0f9c709f32ce94d742773d2c60382442d29b3e4b4f97e5647d09b3",
+      "requested_at_utc": "2026-12-04T19:04:32.003897+00:00",
+      "box_count": 0
+    },
+    {
+      "case_id": "forms-lighted-black-top-hat",
+      "image_id": "satya-lighted-snowmen",
+      "classes": [
+        "snowman wearing a black top hat rather than a red Santa hat"
+      ],
+      "source_file": "images/satya-lighted-snowmen.jpg",
+      "source_sha256": "fd9868fbfb7b8fe9e3b9954d5da372b9e8f78b40e58e261fa88694e885cecbe2",
+      "response_file": "results/selected-4b/forms-lighted-black-top-hat/vlm-4b.response.json",
+      "response_sha256": "30cd9d8d5e4b2002ef67e19b1b276b6ce0f492a71cb9dd5acc0b19503b39e25e",
+      "run_metadata_file": "results/selected-4b/forms-lighted-black-top-hat/vlm-4b.run.json",
+      "run_metadata_sha256": "e08e66f5d40e6b0bc774ebe413c44db0ffe23c6dc0a79218f65cf280817f9086",
+      "uploaded_file": "results/selected-4b/forms-lighted-black-top-hat/input.upload.jpg",
+      "uploaded_sha256": "21cf535a478c4ebde1cd6ecbcdd7c0d903ebd1dd13fa6e73cbb224e5204a2622",
+      "requested_at_utc": "2026-12-04T19:04:57.641516+00:00",
+      "box_count": 1
+    },
+    {
+      "case_id": "forms-lighted-broad",
+      "image_id": "satya-lighted-snowmen",
+      "classes": [
+        "snowman"
+      ],
+      "source_file": "images/satya-lighted-snowmen.jpg",
+      "source_sha256": "fd9868fbfb7b8fe9e3b9954d5da372b9e8f78b40e58e261fa88694e885cecbe2",
+      "response_file": "results/selected-4b/forms-lighted-broad/vlm-4b.response.json",
+      "response_sha256": "2f90e4b2450de419568a374761c8e1b8312a6dcd2092b4d59da869a5759b9ad8",
+      "run_metadata_file": "results/selected-4b/forms-lighted-broad/vlm-4b.run.json",
+      "run_metadata_sha256": "2c615fff3754fc11cbb7f19e7fe104c0c4ba24d3d5aab156e8d033245752338b",
+      "uploaded_file": "results/selected-4b/forms-lighted-broad/input.upload.jpg",
+      "uploaded_sha256": "21cf535a478c4ebde1cd6ecbcdd7c0d903ebd1dd13fa6e73cbb224e5204a2622",
+      "requested_at_utc": "2026-12-04T19:04:41.619009+00:00",
+      "box_count": 4
+    },
+    {
+      "case_id": "forms-lighted-inflatable",
+      "image_id": "satya-lighted-snowmen",
+      "classes": [
+        "inflatable snowman"
+      ],
+      "source_file": "images/satya-lighted-snowmen.jpg",
+      "source_sha256": "fd9868fbfb7b8fe9e3b9954d5da372b9e8f78b40e58e261fa88694e885cecbe2",
+      "response_file": "results/selected-4b/forms-lighted-inflatable/vlm-4b.response.json",
+      "response_sha256": "64edb8a2a156cee50006c4e0dea1de546f796f208817e1d4fce38e0bb3b5eef3",
+      "run_metadata_file": "results/selected-4b/forms-lighted-inflatable/vlm-4b.run.json",
+      "run_metadata_sha256": "32e42126900515688b3cbb32a9760180da95963ad8f13a540a33f69dc380bb80",
+      "uploaded_file": "results/selected-4b/forms-lighted-inflatable/input.upload.jpg",
+      "uploaded_sha256": "21cf535a478c4ebde1cd6ecbcdd7c0d903ebd1dd13fa6e73cbb224e5204a2622",
+      "requested_at_utc": "2026-12-04T19:04:51.231411+00:00",
+      "box_count": 4
+    },
+    {
+      "case_id": "forms-lighted-odd-one-out",
+      "image_id": "satya-lighted-snowmen",
+      "classes": [
+        "snowman that is the odd one out"
+      ],
+      "source_file": "images/satya-lighted-snowmen.jpg",
+      "source_sha256": "fd9868fbfb7b8fe9e3b9954d5da372b9e8f78b40e58e261fa88694e885cecbe2",
+      "response_file": "results/selected-4b/forms-lighted-odd-one-out/vlm-4b.response.json",
+      "response_sha256": "e50644e8876b7138399c22941c3e94cde9d0f728eeb61522254e99ca4bd06a56",
+      "run_metadata_file": "results/selected-4b/forms-lighted-odd-one-out/vlm-4b.run.json",
+      "run_metadata_sha256": "f62d4cb7c71fe48d42439b68d0aacd3d68095b986048ada416e2fdffb780641e",
+      "uploaded_file": "results/selected-4b/forms-lighted-odd-one-out/input.upload.jpg",
+      "uploaded_sha256": "21cf535a478c4ebde1cd6ecbcdd7c0d903ebd1dd13fa6e73cbb224e5204a2622",
+      "requested_at_utc": "2026-12-04T19:04:54.436495+00:00",
+      "box_count": 1
+    },
+    {
+      "case_id": "forms-lighted-printed-cup",
+      "image_id": "satya-lighted-snowmen",
+      "classes": [
+        "snowman illustration printed on a cup"
+      ],
+      "source_file": "images/satya-lighted-snowmen.jpg",
+      "source_sha256": "fd9868fbfb7b8fe9e3b9954d5da372b9e8f78b40e58e261fa88694e885cecbe2",
+      "response_file": "results/selected-4b/forms-lighted-printed-cup/vlm-4b.response.json",
+      "response_sha256": "31a65ec2935c835df40a9a1adce53f87fa82bf22801b84585408c4599383ef32",
+      "run_metadata_file": "results/selected-4b/forms-lighted-printed-cup/vlm-4b.run.json",
+      "run_metadata_sha256": "ab3e8a2930289a958bad51d7dfaf049d5ad2abfd906625a66a72f975a8ed2d6c",
+      "uploaded_file": "results/selected-4b/forms-lighted-printed-cup/input.upload.jpg",
+      "uploaded_sha256": "21cf535a478c4ebde1cd6ecbcdd7c0d903ebd1dd13fa6e73cbb224e5204a2622",
+      "requested_at_utc": "2026-12-04T19:04:48.026366+00:00",
+      "box_count": 0
+    },
+    {
+      "case_id": "forms-lighted-real-snow",
+      "image_id": "satya-lighted-snowmen",
+      "classes": [
+        "snowman made of real snow"
+      ],
+      "source_file": "images/satya-lighted-snowmen.jpg",
+      "source_sha256": "fd9868fbfb7b8fe9e3b9954d5da372b9e8f78b40e58e261fa88694e885cecbe2",
+      "response_file": "results/selected-4b/forms-lighted-real-snow/vlm-4b.response.json",
+      "response_sha256": "538eee445ea40a0f6d97652ab446248b501668deeeece6cfe73012ffb72e893f",
+      "run_metadata_file": "results/selected-4b/forms-lighted-real-snow/vlm-4b.run.json",
+      "run_metadata_sha256": "64b8e3dbd984c8c45974e3b7ebdd7fcee594044385a1d7416fd0483c3af8cffb",
+      "uploaded_file": "results/selected-4b/forms-lighted-real-snow/input.upload.jpg",
+      "uploaded_sha256": "21cf535a478c4ebde1cd6ecbcdd7c0d903ebd1dd13fa6e73cbb224e5204a2622",
+      "requested_at_utc": "2026-12-04T19:04:44.824055+00:00",
+      "box_count": 0
+    },
+    {
+      "case_id": "forms-snow-broad",
+      "image_id": "snowman-fence-valerio",
+      "classes": [
+        "snowman"
+      ],
+      "source_file": "images/snowman-fence-valerio.jpg",
+      "source_sha256": "e251c7818cff876753dc342dc30d7749cb6da12b1e3f6f53f23a9f041c2859f5",
+      "response_file": "results/selected-4b/forms-snow-broad/vlm-4b.response.json",
+      "response_sha256": "322050d0e6b53fcbaf09aaff4907b3b9e1da9d2a40c85075863b84cf514f3f02",
+      "run_metadata_file": "results/selected-4b/forms-snow-broad/vlm-4b.run.json",
+      "run_metadata_sha256": "e4fb2774e7aa657411a54b0eff2c25b30dea817efd4c0c35a46054132b4c3aad",
+      "uploaded_file": "results/selected-4b/forms-snow-broad/input.upload.jpg",
+      "uploaded_sha256": "be8e63d15b126c11eb2f8aaab630b3abe33d346955f928d49d29d6f2832ad9b1",
+      "requested_at_utc": "2026-12-04T19:04:02.790816+00:00",
+      "box_count": 1
+    },
+    {
+      "case_id": "forms-snow-inflatable",
+      "image_id": "snowman-fence-valerio",
+      "classes": [
+        "inflatable snowman"
+      ],
+      "source_file": "images/snowman-fence-valerio.jpg",
+      "source_sha256": "e251c7818cff876753dc342dc30d7749cb6da12b1e3f6f53f23a9f041c2859f5",
+      "response_file": "results/selected-4b/forms-snow-inflatable/vlm-4b.response.json",
+      "response_sha256": "a5586d12f9615778b0ddf88a94eb0e67806075a0304269c7ecfcb1eb7771d23b",
+      "run_metadata_file": "results/selected-4b/forms-snow-inflatable/vlm-4b.run.json",
+      "run_metadata_sha256": "5997fff6fb06cb7ca50b523b87f2087a761938171fb56c61d81aeaa3572a548f",
+      "uploaded_file": "results/selected-4b/forms-snow-inflatable/input.upload.jpg",
+      "uploaded_sha256": "be8e63d15b126c11eb2f8aaab630b3abe33d346955f928d49d29d6f2832ad9b1",
+      "requested_at_utc": "2026-12-04T19:04:12.777864+00:00",
+      "box_count": 0
+    },
+    {
+      "case_id": "forms-snow-printed-cup",
+      "image_id": "snowman-fence-valerio",
+      "classes": [
+        "snowman illustration printed on a cup"
+      ],
+      "source_file": "images/snowman-fence-valerio.jpg",
+      "source_sha256": "e251c7818cff876753dc342dc30d7749cb6da12b1e3f6f53f23a9f041c2859f5",
+      "response_file": "results/selected-4b/forms-snow-printed-cup/vlm-4b.response.json",
+      "response_sha256": "7dc9e92f95acfaca0c73e94cd1e1405ad25f7478bb423b29a2c92c8902454fd0",
+      "run_metadata_file": "results/selected-4b/forms-snow-printed-cup/vlm-4b.run.json",
+      "run_metadata_sha256": "cc5567cc28e290be09c4d2389e10132f9aee95b412836b92c00099542a4e405a",
+      "uploaded_file": "results/selected-4b/forms-snow-printed-cup/input.upload.jpg",
+      "uploaded_sha256": "be8e63d15b126c11eb2f8aaab630b3abe33d346955f928d49d29d6f2832ad9b1",
+      "requested_at_utc": "2026-12-04T19:04:09.576853+00:00",
+      "box_count": 0
+    },
+    {
+      "case_id": "forms-snow-real-snow",
+      "image_id": "snowman-fence-valerio",
+      "classes": [
+        "snowman made of real snow"
+      ],
+      "source_file": "images/snowman-fence-valerio.jpg",
+      "source_sha256": "e251c7818cff876753dc342dc30d7749cb6da12b1e3f6f53f23a9f041c2859f5",
+      "response_file": "results/selected-4b/forms-snow-real-snow/vlm-4b.response.json",
+      "response_sha256": "ec1e60470aeccd29fd5f1338a74e9aa44d8611fafda870aabbfd23781529da3a",
+      "run_metadata_file": "results/selected-4b/forms-snow-real-snow/vlm-4b.run.json",
+      "run_metadata_sha256": "d5204cd85133e6b700fac0768c12c9181e5ceb13b1fe2a13376b9526eed6e249",
+      "uploaded_file": "results/selected-4b/forms-snow-real-snow/input.upload.jpg",
+      "uploaded_sha256": "be8e63d15b126c11eb2f8aaab630b3abe33d346955f928d49d29d6f2832ad9b1",
+      "requested_at_utc": "2026-12-04T19:04:06.374804+00:00",
+      "box_count": 1
+    },
+    {
+      "case_id": "lights-all-bulbs",
+      "image_id": "ai-mixed-lights",
+      "classes": [
+        "Christmas light bulb"
+      ],
+      "source_file": "images/ai-mixed-lights.png",
+      "source_sha256": "c5609e50c544f42b8a9ccc547ebe3c716e960373716d4314589651e7864f0e93",
+      "response_file": "results/selected-4b/lights-all-bulbs/vlm-4b.response.json",
+      "response_sha256": "ce0a0e08bfcfcfec3747d51d59e07a7327d45dd07b306553bd548da6e602c940",
+      "run_metadata_file": "results/selected-4b/lights-all-bulbs/vlm-4b.run.json",
+      "run_metadata_sha256": "3131269366e4c1275926331b95a7cb2d4b926ee33013b511b2b0448e427e2bc0",
+      "uploaded_file": "results/selected-4b/lights-all-bulbs/input.upload.jpg",
+      "uploaded_sha256": "fd8dc86da76efbe8ebd0796a2d2ac6660bdc4aeb2d5ace4250acd0762d6acf91",
+      "requested_at_utc": "2026-12-02T22:44:49.854527+00:00",
+      "box_count": 12
+    },
+    {
+      "case_id": "lights-different-from-others",
+      "image_id": "ai-mixed-lights",
+      "classes": [
+        "Christmas light bulbs that look different from the others"
+      ],
+      "source_file": "images/ai-mixed-lights.png",
+      "source_sha256": "c5609e50c544f42b8a9ccc547ebe3c716e960373716d4314589651e7864f0e93",
+      "response_file": "results/selected-4b/lights-different-from-others/vlm-4b.response.json",
+      "response_sha256": "2b5a7d1087a4adf7c5511cbf06178166a73c3e751a78030bd9f766d0d9ff104a",
+      "run_metadata_file": "results/selected-4b/lights-different-from-others/vlm-4b.run.json",
+      "run_metadata_sha256": "69128965f633aa3bbe7215b4fd299e6456e39c7e1e3238bcf7ea4be566a564ec",
+      "uploaded_file": "results/selected-4b/lights-different-from-others/input.upload.jpg",
+      "uploaded_sha256": "fd8dc86da76efbe8ebd0796a2d2ac6660bdc4aeb2d5ace4250acd0762d6acf91",
+      "requested_at_utc": "2026-12-04T19:05:00.846586+00:00",
+      "box_count": 2
+    },
+    {
+      "case_id": "lights-unlit-bulbs",
+      "image_id": "ai-mixed-lights",
+      "classes": [
+        "unlit Christmas light bulb"
+      ],
+      "source_file": "images/ai-mixed-lights.png",
+      "source_sha256": "c5609e50c544f42b8a9ccc547ebe3c716e960373716d4314589651e7864f0e93",
+      "response_file": "results/selected-4b/lights-unlit-bulbs/vlm-4b.response.json",
+      "response_sha256": "1a5d96fe3315b0bebfe690bf1df1078f4dbb36379af3fa656de44546c4600b6a",
+      "run_metadata_file": "results/selected-4b/lights-unlit-bulbs/vlm-4b.run.json",
+      "run_metadata_sha256": "79e1c8416a9efda2ddcb170e6aed6b5a68cfc169e10dedc14124123e99b1b441",
+      "uploaded_file": "results/selected-4b/lights-unlit-bulbs/input.upload.jpg",
+      "uploaded_sha256": "fd8dc86da76efbe8ebd0796a2d2ac6660bdc4aeb2d5ace4250acd0762d6acf91",
+      "requested_at_utc": "2026-12-02T22:44:56.255607+00:00",
+      "box_count": 2
+    },
+    {
+      "case_id": "ornament-broken-red",
+      "image_id": "ornament-broken-red",
+      "classes": [
+        "broken Christmas ornament"
+      ],
+      "source_file": "images/ornament-broken-red.jpg",
+      "source_sha256": "9de4374b3c95428b368171590d7cd25eee8edcfe0282081ee9c919cfe146bff2",
+      "response_file": "results/selected-4b/ornament-broken-red/vlm-4b.response.json",
+      "response_sha256": "3bcf25a4753c94d591da57a70406bfef135e7b3163fd09c1b7d4f4a0461ea6fb",
+      "run_metadata_file": "results/selected-4b/ornament-broken-red/vlm-4b.run.json",
+      "run_metadata_sha256": "ba12760cec7d57543b81703df354f05a2e1a3e08f05e71ecec5d33322750201e",
+      "uploaded_file": "results/selected-4b/ornament-broken-red/input.upload.jpg",
+      "uploaded_sha256": "2a949d524a6f481c3ddaf1df875a423d44f1b6106913438d324758ea7a0e2525",
+      "requested_at_utc": "2026-12-02T19:40:45.417584+00:00",
+      "box_count": 1
+    },
+    {
+      "case_id": "santa-hat-selfie",
+      "image_id": "satya-santa-hat-selfie",
+      "classes": [
+        "person wearing a Santa hat",
+        "Santa hat",
+        "eyeglasses"
+      ],
+      "source_file": "images/satya-santa-hat-selfie.png",
+      "source_sha256": "7e6a352395fc6d58d54e6a8cbfc00956b89b5a0a948875e59d67819254df21b2",
+      "response_file": "results/selected-4b/santa-hat-selfie/vlm-4b.response.json",
+      "response_sha256": "4fd8aeb38c057e0a2c1bba6fb2731f343e35bf4445cf3de9e70fcfeb526f5458",
+      "run_metadata_file": "results/selected-4b/santa-hat-selfie/vlm-4b.run.json",
+      "run_metadata_sha256": "8f6da6f9d657d836164af83d3adbee9cbffe83237857447ae47ec8aa2673b522",
+      "uploaded_file": "results/selected-4b/santa-hat-selfie/input.upload.jpg",
+      "uploaded_sha256": "6a400385fdf19efb898b86d5d58b39e49692fc3b481bca98523a2f49d9ca47dc",
+      "requested_at_utc": "2026-12-02T22:44:24.231841+00:00",
+      "box_count": 3
+    },
+    {
+      "case_id": "santa-scene-details",
+      "image_id": "satya-santa-scene",
+      "classes": [
+        "Santa Claus",
+        "Santa hat",
+        "illuminated palm tree",
+        "star-shaped decoration"
+      ],
+      "source_file": "images/satya-santa-scene.png",
+      "source_sha256": "c9e03b60012f33826298b7a7100dca400c1832d99b9eadbce72d985e770110f7",
+      "response_file": "results/selected-4b/santa-scene-details/vlm-4b.response.json",
+      "response_sha256": "32e785e0f141627e7fc9a45eeeb0fea7c87dc2827a14b30d0744a12b613d681f",
+      "run_metadata_file": "results/selected-4b/santa-scene-details/vlm-4b.run.json",
+      "run_metadata_sha256": "d805d9d2534335c64022967af2776906ac394e558b49bd6149b29f81c6dd763e",
+      "uploaded_file": "results/selected-4b/santa-scene-details/input.upload.jpg",
+      "uploaded_sha256": "44942c4e9b0669954df9e7894cf97332397b8da2881bbddb537f656aaec51f0e",
+      "requested_at_utc": "2026-12-02T22:44:17.823834+00:00",
+      "box_count": 32
+    },
+    {
+      "case_id": "snowman-objects",
+      "image_id": "satya-christmas-display",
+      "classes": [
+        "snowman",
+        "Santa Claus",
+        "reindeer"
+      ],
+      "source_file": "images/satya-christmas-display.png",
+      "source_sha256": "582d0666518ebecca1b69ae6e61868b82943820b51abb532c66ea3e38eaf741b",
+      "response_file": "results/selected-4b/snowman-objects/vlm-4b.response.json",
+      "response_sha256": "93d80ab47797ff872b6be6b4fd60584b9f5f57a64a2e680c3881e76c896f5674",
+      "run_metadata_file": "results/selected-4b/snowman-objects/vlm-4b.run.json",
+      "run_metadata_sha256": "bcc5aef4309bc32351affb88679fa3477093a4860c329aa5ec0b0501404bd561",
+      "uploaded_file": "results/selected-4b/snowman-objects/input.upload.jpg",
+      "uploaded_sha256": "9e74c5836c0f9c709f32ce94d742773d2c60382442d29b3e4b4f97e5647d09b3",
+      "requested_at_utc": "2026-12-02T22:44:05.005436+00:00",
+      "box_count": 4
+    },
+    {
+      "case_id": "snowman-spatial-relations",
+      "image_id": "satya-christmas-display",
+      "classes": [
+        "snowman to the right of Santa Claus",
+        "reindeer to the left of Santa Claus"
+      ],
+      "source_file": "images/satya-christmas-display.png",
+      "source_sha256": "582d0666518ebecca1b69ae6e61868b82943820b51abb532c66ea3e38eaf741b",
+      "response_file": "results/selected-4b/snowman-spatial-relations/vlm-4b.response.json",
+      "response_sha256": "d8d7023b891472f8477e98b58a1544fc5767834c2a6af874e944c069e6170045",
+      "run_metadata_file": "results/selected-4b/snowman-spatial-relations/vlm-4b.run.json",
+      "run_metadata_sha256": "0a51f6a571aa07a1423953f2b2ebb3d9b8ffa0f34371c00393431cedfe369134",
+      "uploaded_file": "results/selected-4b/snowman-spatial-relations/input.upload.jpg",
+      "uploaded_sha256": "9e74c5836c0f9c709f32ce94d742773d2c60382442d29b3e4b4f97e5647d09b3",
+      "requested_at_utc": "2026-12-02T22:44:11.415414+00:00",
+      "box_count": 2
+    },
+    {
+      "case_id": "sweater-christmas-person",
+      "image_id": "ai-mixed-sweaters",
+      "classes": [
+        "person wearing a Christmas sweater"
+      ],
+      "source_file": "images/ai-mixed-sweaters.png",
+      "source_sha256": "be22e5fbae28c5f5eccc605d74c40160435465dad94e572618458b344cc1b41b",
+      "response_file": "results/selected-4b/sweater-christmas-person/vlm-4b.response.json",
+      "response_sha256": "c5242556b70150fa49cf9535f45b4498bd00e4753abceb16b5acec23d96298ae",
+      "run_metadata_file": "results/selected-4b/sweater-christmas-person/vlm-4b.run.json",
+      "run_metadata_sha256": "984bfeccce982edac6ed1934a7520759991c044c2007eea4d503d04dbf9333eb",
+      "uploaded_file": "results/selected-4b/sweater-christmas-person/input.upload.jpg",
+      "uploaded_sha256": "17704464734e1d3fc2fd691c4a6356cc1c3c9158cf0b8432e4ccfebb6f6dff36",
+      "requested_at_utc": "2026-12-02T22:44:37.047142+00:00",
+      "box_count": 1
+    },
+    {
+      "case_id": "sweater-odd-one-out",
+      "image_id": "ai-mixed-sweaters",
+      "classes": [
+        "person wearing the sweater that is the odd one out"
+      ],
+      "source_file": "images/ai-mixed-sweaters.png",
+      "source_sha256": "be22e5fbae28c5f5eccc605d74c40160435465dad94e572618458b344cc1b41b",
+      "response_file": "results/selected-4b/sweater-odd-one-out/vlm-4b.response.json",
+      "response_sha256": "c7dd3c6633e769f86a8aebc68162e16f6ac8aa098b48cde8a9ed24b2046ff423",
+      "run_metadata_file": "results/selected-4b/sweater-odd-one-out/vlm-4b.run.json",
+      "run_metadata_sha256": "c86d656cf20fe4ea15785cea14e3cf0836b0d85400d89bd0d1cc49d0350674a0",
+      "uploaded_file": "results/selected-4b/sweater-odd-one-out/input.upload.jpg",
+      "uploaded_sha256": "17704464734e1d3fc2fd691c4a6356cc1c3c9158cf0b8432e4ccfebb6f6dff36",
+      "requested_at_utc": "2026-12-04T19:19:36.076583+00:00",
+      "box_count": 1
+    },
+    {
+      "case_id": "sweater-right-neighbor",
+      "image_id": "ai-mixed-sweaters",
+      "classes": [
+        "person standing immediately to the viewer's right of the person wearing a Christmas sweater"
+      ],
+      "source_file": "images/ai-mixed-sweaters.png",
+      "source_sha256": "be22e5fbae28c5f5eccc605d74c40160435465dad94e572618458b344cc1b41b",
+      "response_file": "results/selected-4b/sweater-right-neighbor/vlm-4b.response.json",
+      "response_sha256": "c8b0adfa3dacb4ad26370a90c029987b878de97cb08005701d39852d311c53da",
+      "run_metadata_file": "results/selected-4b/sweater-right-neighbor/vlm-4b.run.json",
+      "run_metadata_sha256": "b3a34b4c0385dc75619e19f9c8b0d3820de5685360a598f93e5dda1e30838195",
+      "uploaded_file": "results/selected-4b/sweater-right-neighbor/input.upload.jpg",
+      "uploaded_sha256": "17704464734e1d3fc2fd691c4a6356cc1c3c9158cf0b8432e4ccfebb6f6dff36",
+      "requested_at_utc": "2026-12-02T22:44:43.449292+00:00",
+      "box_count": 1
+    },
+    {
+      "case_id": "tree-mickey-ornament",
+      "image_id": "satya-tree-closeup",
+      "classes": [
+        "Mickey Mouse ornament"
+      ],
+      "source_file": "images/satya-tree-closeup.png",
+      "source_sha256": "ebc267e75ea0a8ffa79516107101139981c556f6b834d9dfcfc213a5d5ac1480",
+      "response_file": "results/selected-4b/tree-mickey-ornament/vlm-4b.response.json",
+      "response_sha256": "759b7e9fe9137a83258ebb38aaf50622651234d41ee1a3ec7f18af73728d072b",
+      "run_metadata_file": "results/selected-4b/tree-mickey-ornament/vlm-4b.run.json",
+      "run_metadata_sha256": "5e85efb0a97461bf97fb538efff217c51af643ef509be1ed828598370f8ff955",
+      "uploaded_file": "results/selected-4b/tree-mickey-ornament/input.upload.jpg",
+      "uploaded_sha256": "3904972499b344caf13657d3c92f9d9f7a1253252a941d62417bc4ae3ff7c7d2",
+      "requested_at_utc": "2026-12-02T22:45:09.072812+00:00",
+      "box_count": 1
+    },
+    {
+      "case_id": "tree-ornaments-broad",
+      "image_id": "satya-tree-closeup",
+      "classes": [
+        "Christmas ornament"
+      ],
+      "source_file": "images/satya-tree-closeup.png",
+      "source_sha256": "ebc267e75ea0a8ffa79516107101139981c556f6b834d9dfcfc213a5d5ac1480",
+      "response_file": "results/selected-4b/tree-ornaments-broad/vlm-4b.response.json",
+      "response_sha256": "f89251aeccb5fe135b4174d71590148ade9b37ea0c6de750a266d7ee6d47cc09",
+      "run_metadata_file": "results/selected-4b/tree-ornaments-broad/vlm-4b.run.json",
+      "run_metadata_sha256": "71e8414a31f38db1485b3cec538ac087db9d15124f6bb7419d822343e750ff0c",
+      "uploaded_file": "results/selected-4b/tree-ornaments-broad/input.upload.jpg",
+      "uploaded_sha256": "3904972499b344caf13657d3c92f9d9f7a1253252a941d62417bc4ae3ff7c7d2",
+      "requested_at_utc": "2026-12-02T22:45:02.662784+00:00",
+      "box_count": 15
+    },
+    {
+      "case_id": "tree-spatial-relations",
+      "image_id": "satya-christmas-tree",
+      "classes": [
+        "star at the top of the Christmas tree",
+        "reindeer decoration in front of the Christmas tree",
+        "gift underneath the Christmas tree"
+      ],
+      "source_file": "images/satya-christmas-tree.png",
+      "source_sha256": "e0d294b1f17ee340ec0dd8f821b2b5541bdfcf274e4209a02b4b2f8cf1b8064d",
+      "response_file": "results/selected-4b/tree-spatial-relations/vlm-4b.response.json",
+      "response_sha256": "392b5187f59fc5f82f9443a7a17cb94a5193d9b29b71dcc9245b534b1ee6e21b",
+      "run_metadata_file": "results/selected-4b/tree-spatial-relations/vlm-4b.run.json",
+      "run_metadata_sha256": "5c312bea704206dca3aeb5abff358f4ad38acad275937f497d3c29f23e9b08ca",
+      "uploaded_file": "results/selected-4b/tree-spatial-relations/input.upload.jpg",
+      "uploaded_sha256": "ef947212e760a44c7e23506978744e77ff7412793ccc7bcc16e79b92671d8e55",
+      "requested_at_utc": "2026-12-02T22:44:30.637176+00:00",
+      "box_count": 4
+    },
+    {
+      "case_id": "vague-best-dressed-description",
+      "image_id": "ai-mixed-sweaters",
+      "classes": [
+        "person best dressed for Christmas"
+      ],
+      "source_file": "images/ai-mixed-sweaters.png",
+      "source_sha256": "be22e5fbae28c5f5eccc605d74c40160435465dad94e572618458b344cc1b41b",
+      "response_file": "results/selected-4b/vague-best-dressed-description/vlm-4b.response.json",
+      "response_sha256": "df1814ff975a7089f48351f682737231cfcda48ea99a7d2c621025f6c83dd24e",
+      "run_metadata_file": "results/selected-4b/vague-best-dressed-description/vlm-4b.run.json",
+      "run_metadata_sha256": "ca20ef4a84d2039993b469eee2c1328fc63919e6ac4035864efeb60c6184a8ef",
+      "uploaded_file": "results/selected-4b/vague-best-dressed-description/input.upload.jpg",
+      "uploaded_sha256": "17704464734e1d3fc2fd691c4a6356cc1c3c9158cf0b8432e4ccfebb6f6dff36",
+      "requested_at_utc": "2026-12-04T19:32:56.574887+00:00",
+      "box_count": 1
+    },
+    {
+      "case_id": "vague-best-dressed-question",
+      "image_id": "ai-mixed-sweaters",
+      "classes": [
+        "Who is best dressed for Christmas?"
+      ],
+      "source_file": "images/ai-mixed-sweaters.png",
+      "source_sha256": "be22e5fbae28c5f5eccc605d74c40160435465dad94e572618458b344cc1b41b",
+      "response_file": "results/selected-4b/vague-best-dressed-question/vlm-4b.response.json",
+      "response_sha256": "decef09f60cb6157fbed3b469ade3e81c1b774a0bc263457efc57425fe0eed35",
+      "run_metadata_file": "results/selected-4b/vague-best-dressed-question/vlm-4b.run.json",
+      "run_metadata_sha256": "791b1071fd0f5ed1f65528c3d9c25210c18ddc2bb9f57b06b333d54aaa2b2d05",
+      "uploaded_file": "results/selected-4b/vague-best-dressed-question/input.upload.jpg",
+      "uploaded_sha256": "17704464734e1d3fc2fd691c4a6356cc1c3c9158cf0b8432e4ccfebb6f6dff36",
+      "requested_at_utc": "2026-12-04T19:32:53.369772+00:00",
+      "box_count": 1
+    },
+    {
+      "case_id": "vague-hot-chocolate-description",
+      "image_id": "satya-snowman-cup",
+      "classes": [
+        "object I could drink hot chocolate from"
+      ],
+      "source_file": "images/satya-snowman-cup.jpg",
+      "source_sha256": "715ffc1c506737a9f791e0d844e3c0ac307c9d2a95c8e9da824577238af0ba74",
+      "response_file": "results/selected-4b/vague-hot-chocolate-description/vlm-4b.response.json",
+      "response_sha256": "b75fe78aecf97ed0e74cf4c50d95b9d30fff811dd0d10308a1209a23c6d5dbcb",
+      "run_metadata_file": "results/selected-4b/vague-hot-chocolate-description/vlm-4b.run.json",
+      "run_metadata_sha256": "e7f3ad7c8775f344398d9a311664e3d1e57bbdb7c527883863ed7765e53a3965",
+      "uploaded_file": "results/selected-4b/vague-hot-chocolate-description/input.upload.jpg",
+      "uploaded_sha256": "b5138195f1a2da7e22b420472bf1039d7c26b6f14b95bd1f048366c8cc37745e",
+      "requested_at_utc": "2026-12-04T19:33:15.800391+00:00",
+      "box_count": 1
+    },
+    {
+      "case_id": "vague-hot-chocolate-question",
+      "image_id": "satya-snowman-cup",
+      "classes": [
+        "What could I drink hot chocolate from?"
+      ],
+      "source_file": "images/satya-snowman-cup.jpg",
+      "source_sha256": "715ffc1c506737a9f791e0d844e3c0ac307c9d2a95c8e9da824577238af0ba74",
+      "response_file": "results/selected-4b/vague-hot-chocolate-question/vlm-4b.response.json",
+      "response_sha256": "3367e0244ddb3ba917e81b35c2576840fb54fe37770e436e1bd770106e4e95b1",
+      "run_metadata_file": "results/selected-4b/vague-hot-chocolate-question/vlm-4b.run.json",
+      "run_metadata_sha256": "1e441cb4976e1e3e7543f171a0f8f532ef608a87079980ea56e8263264f4f796",
+      "uploaded_file": "results/selected-4b/vague-hot-chocolate-question/input.upload.jpg",
+      "uploaded_sha256": "b5138195f1a2da7e22b420472bf1039d7c26b6f14b95bd1f048366c8cc37745e",
+      "requested_at_utc": "2026-12-04T19:33:12.595628+00:00",
+      "box_count": 1
+    },
+    {
+      "case_id": "vague-needs-replacing-description",
+      "image_id": "ornament-broken-red",
+      "classes": [
+        "decoration that needs replacing"
+      ],
+      "source_file": "images/ornament-broken-red.jpg",
+      "source_sha256": "9de4374b3c95428b368171590d7cd25eee8edcfe0282081ee9c919cfe146bff2",
+      "response_file": "results/selected-4b/vague-needs-replacing-description/vlm-4b.response.json",
+      "response_sha256": "e71e6a51595ca377dc786e6140a11b0de575dfe6bad50976c748c77e67cdbd2e",
+      "run_metadata_file": "results/selected-4b/vague-needs-replacing-description/vlm-4b.run.json",
+      "run_metadata_sha256": "113a3372ba756902c7017b217bd1549dd4c16345f7add7749d78d37bf4de5507",
+      "uploaded_file": "results/selected-4b/vague-needs-replacing-description/input.upload.jpg",
+      "uploaded_sha256": "fd1201d4755efedcfd0316e4cb999d959597b70bc71ebaf3423bc3afeb0d39bd",
+      "requested_at_utc": "2026-12-04T19:33:35.000085+00:00",
+      "box_count": 0
+    },
+    {
+      "case_id": "vague-needs-replacing-explicit-control",
+      "image_id": "ornament-broken-red",
+      "classes": [
+        "broken Christmas ornament"
+      ],
+      "source_file": "images/ornament-broken-red.jpg",
+      "source_sha256": "9de4374b3c95428b368171590d7cd25eee8edcfe0282081ee9c919cfe146bff2",
+      "response_file": "results/selected-4b/vague-needs-replacing-explicit-control/vlm-4b.response.json",
+      "response_sha256": "2bfc8e28fe4e544ee08dd61fab4e30c98f0954e12b5f079daa45f8298c52a86d",
+      "run_metadata_file": "results/selected-4b/vague-needs-replacing-explicit-control/vlm-4b.run.json",
+      "run_metadata_sha256": "c50ce585a2a8f3ff2ab1a54c24de5159acf7d7738827409afe02af6c5703e7f6",
+      "uploaded_file": "results/selected-4b/vague-needs-replacing-explicit-control/input.upload.jpg",
+      "uploaded_sha256": "fd1201d4755efedcfd0316e4cb999d959597b70bc71ebaf3423bc3afeb0d39bd",
+      "requested_at_utc": "2026-12-04T19:34:50.615633+00:00",
+      "box_count": 1
+    },
+    {
+      "case_id": "vague-needs-replacing-question",
+      "image_id": "ornament-broken-red",
+      "classes": [
+        "Which decoration needs replacing?"
+      ],
+      "source_file": "images/ornament-broken-red.jpg",
+      "source_sha256": "9de4374b3c95428b368171590d7cd25eee8edcfe0282081ee9c919cfe146bff2",
+      "response_file": "results/selected-4b/vague-needs-replacing-question/vlm-4b.response.json",
+      "response_sha256": "642a35e2a3012c669ee9dac9914b721d46ffecbc4962734fef4ac80177609494",
+      "run_metadata_file": "results/selected-4b/vague-needs-replacing-question/vlm-4b.run.json",
+      "run_metadata_sha256": "c86a3e18fa2e625ca3bb28bc4fc402c9c1bd0ce055dc7972ca8e659bbd90551b",
+      "uploaded_file": "results/selected-4b/vague-needs-replacing-question/input.upload.jpg",
+      "uploaded_sha256": "fd1201d4755efedcfd0316e4cb999d959597b70bc71ebaf3423bc3afeb0d39bd",
+      "requested_at_utc": "2026-12-04T19:33:31.799109+00:00",
+      "box_count": 0
+    },
+    {
+      "case_id": "vague-party-ready-description",
+      "image_id": "ai-mixed-sweaters",
+      "classes": [
+        "person who looks ready for a Christmas party"
+      ],
+      "source_file": "images/ai-mixed-sweaters.png",
+      "source_sha256": "be22e5fbae28c5f5eccc605d74c40160435465dad94e572618458b344cc1b41b",
+      "response_file": "results/selected-4b/vague-party-ready-description/vlm-4b.response.json",
+      "response_sha256": "64fc466bf838ea8b42e2b3e0c0b0d3d72eb42232fa90d85e64ff02a4cbb7d9ec",
+      "run_metadata_file": "results/selected-4b/vague-party-ready-description/vlm-4b.run.json",
+      "run_metadata_sha256": "e360f56b9fa31f264b1179e225d0022f9fcd1d9b5fe3b8092e7b2c752d47070c",
+      "uploaded_file": "results/selected-4b/vague-party-ready-description/input.upload.jpg",
+      "uploaded_sha256": "17704464734e1d3fc2fd691c4a6356cc1c3c9158cf0b8432e4ccfebb6f6dff36",
+      "requested_at_utc": "2026-12-04T19:33:02.980464+00:00",
+      "box_count": 5
+    },
+    {
+      "case_id": "vague-party-ready-question",
+      "image_id": "ai-mixed-sweaters",
+      "classes": [
+        "Who looks ready for a Christmas party?"
+      ],
+      "source_file": "images/ai-mixed-sweaters.png",
+      "source_sha256": "be22e5fbae28c5f5eccc605d74c40160435465dad94e572618458b344cc1b41b",
+      "response_file": "results/selected-4b/vague-party-ready-question/vlm-4b.response.json",
+      "response_sha256": "f2193ec3e07fcec07a74db665e06075903c96c4fd13af161c8f9c1d56a5f8778",
+      "run_metadata_file": "results/selected-4b/vague-party-ready-question/vlm-4b.run.json",
+      "run_metadata_sha256": "bccd227d34b82a7fdeea715f6793ec2c6544d9115c7f983ddb8a06fb546eb6be",
+      "uploaded_file": "results/selected-4b/vague-party-ready-question/input.upload.jpg",
+      "uploaded_sha256": "17704464734e1d3fc2fd691c4a6356cc1c3c9158cf0b8432e4ccfebb6f6dff36",
+      "requested_at_utc": "2026-12-04T19:32:59.779888+00:00",
+      "box_count": 5
+    },
+    {
+      "case_id": "vague-tree-topper-description",
+      "image_id": "satya-christmas-tree",
+      "classes": [
+        "decoration that could go on top of a Christmas tree"
+      ],
+      "source_file": "images/satya-christmas-tree.png",
+      "source_sha256": "e0d294b1f17ee340ec0dd8f821b2b5541bdfcf274e4209a02b4b2f8cf1b8064d",
+      "response_file": "results/selected-4b/vague-tree-topper-description/vlm-4b.response.json",
+      "response_sha256": "68e2e90cc04671c7c7146254ff524873620c4d39683bc1968088744df49d0dfb",
+      "run_metadata_file": "results/selected-4b/vague-tree-topper-description/vlm-4b.run.json",
+      "run_metadata_sha256": "10d25b9161429061fc2f8be30b7f985151bdc8ba7313c15e1edcc2c0e411ec97",
+      "uploaded_file": "results/selected-4b/vague-tree-topper-description/input.upload.jpg",
+      "uploaded_sha256": "ef947212e760a44c7e23506978744e77ff7412793ccc7bcc16e79b92671d8e55",
+      "requested_at_utc": "2026-12-04T19:33:28.597650+00:00",
+      "box_count": 1
+    },
+    {
+      "case_id": "vague-tree-topper-question",
+      "image_id": "satya-christmas-tree",
+      "classes": [
+        "What could go on top of the Christmas tree?"
+      ],
+      "source_file": "images/satya-christmas-tree.png",
+      "source_sha256": "e0d294b1f17ee340ec0dd8f821b2b5541bdfcf274e4209a02b4b2f8cf1b8064d",
+      "response_file": "results/selected-4b/vague-tree-topper-question/vlm-4b.response.json",
+      "response_sha256": "b71e13a852144f9337ad0eab5f41ef77bd9c3bcdb00c6f055565f294e362fa6d",
+      "run_metadata_file": "results/selected-4b/vague-tree-topper-question/vlm-4b.run.json",
+      "run_metadata_sha256": "1057d18f3a4e52b865ba7f004610d0dd047efd3eb6004e32e2f8c16201fdd003",
+      "uploaded_file": "results/selected-4b/vague-tree-topper-question/input.upload.jpg",
+      "uploaded_sha256": "ef947212e760a44c7e23506978744e77ff7412793ccc7bcc16e79b92671d8e55",
+      "requested_at_utc": "2026-12-04T19:33:25.396971+00:00",
+      "box_count": 1
+    },
+    {
+      "case_id": "vague-unusual-seat-description",
+      "image_id": "elf-bathroom",
+      "classes": [
+        "character that has found an unusual seat"
+      ],
+      "source_file": "images/elf-bathroom.jpg",
+      "source_sha256": "dc359723c6382e7e7c7fcee1074b2f506d338b25e4a33259c3e91c18604a8395",
+      "response_file": "results/selected-4b/vague-unusual-seat-description/vlm-4b.response.json",
+      "response_sha256": "2b187a9e9c6bee5baa641bf547105fefe417afcb7b09993b7c28c2d203993c16",
+      "run_metadata_file": "results/selected-4b/vague-unusual-seat-description/vlm-4b.run.json",
+      "run_metadata_sha256": "130cccd1666ef93c8882da03bb48c96b8d7682b1b38b3a8b25371f21c41ee344",
+      "uploaded_file": "results/selected-4b/vague-unusual-seat-description/input.upload.jpg",
+      "uploaded_sha256": "79cea931273410e7684a8580af2999c8a502059b9311daf5b6a7ef1ebbb2beb6",
+      "requested_at_utc": "2026-12-04T19:33:09.390533+00:00",
+      "box_count": 1
+    },
+    {
+      "case_id": "vague-unusual-seat-question",
+      "image_id": "elf-bathroom",
+      "classes": [
+        "Who has found an unusual seat?"
+      ],
+      "source_file": "images/elf-bathroom.jpg",
+      "source_sha256": "dc359723c6382e7e7c7fcee1074b2f506d338b25e4a33259c3e91c18604a8395",
+      "response_file": "results/selected-4b/vague-unusual-seat-question/vlm-4b.response.json",
+      "response_sha256": "95962fa00771d04f04aea9b17f6e3f0739530d4b120eb89497b286535471b503",
+      "run_metadata_file": "results/selected-4b/vague-unusual-seat-question/vlm-4b.run.json",
+      "run_metadata_sha256": "6cc04cffaf019ae61c2a1f567aa2e044d3824fe1e0f9b621a8093764dc209a3e",
+      "uploaded_file": "results/selected-4b/vague-unusual-seat-question/input.upload.jpg",
+      "uploaded_sha256": "79cea931273410e7684a8580af2999c8a502059b9311daf5b6a7ef1ebbb2beb6",
+      "requested_at_utc": "2026-12-04T19:33:06.185491+00:00",
+      "box_count": 1
+    },
+    {
+      "case_id": "vague-warm-head-description",
+      "image_id": "satya-santa-hat-selfie",
+      "classes": [
+        "item I could wear to keep my head warm"
+      ],
+      "source_file": "images/satya-santa-hat-selfie.png",
+      "source_sha256": "7e6a352395fc6d58d54e6a8cbfc00956b89b5a0a948875e59d67819254df21b2",
+      "response_file": "results/selected-4b/vague-warm-head-description/vlm-4b.response.json",
+      "response_sha256": "9270844661b0bb667714607a9bdf901d5dcbe0261185bc07e16a2f639f15cd45",
+      "run_metadata_file": "results/selected-4b/vague-warm-head-description/vlm-4b.run.json",
+      "run_metadata_sha256": "1bacf4a8f43da8f98301c96da7c19ff5e181820b3856f1e8007b4cc42bd80ce2",
+      "uploaded_file": "results/selected-4b/vague-warm-head-description/input.upload.jpg",
+      "uploaded_sha256": "6a400385fdf19efb898b86d5d58b39e49692fc3b481bca98523a2f49d9ca47dc",
+      "requested_at_utc": "2026-12-04T19:33:22.197290+00:00",
+      "box_count": 1
+    },
+    {
+      "case_id": "vague-warm-head-question",
+      "image_id": "satya-santa-hat-selfie",
+      "classes": [
+        "What could I wear to keep my head warm?"
+      ],
+      "source_file": "images/satya-santa-hat-selfie.png",
+      "source_sha256": "7e6a352395fc6d58d54e6a8cbfc00956b89b5a0a948875e59d67819254df21b2",
+      "response_file": "results/selected-4b/vague-warm-head-question/vlm-4b.response.json",
+      "response_sha256": "b7588c80c65176502bca60c4aa86ff02d4a1b36ca43a7fdfa417bb721327e2a9",
+      "run_metadata_file": "results/selected-4b/vague-warm-head-question/vlm-4b.run.json",
+      "run_metadata_sha256": "bac893e204a6929bfb25602792a17670af75f7cf2a2bc5190c901c5bd30756f2",
+      "uploaded_file": "results/selected-4b/vague-warm-head-question/input.upload.jpg",
+      "uploaded_sha256": "6a400385fdf19efb898b86d5d58b39e49692fc3b481bca98523a2f49d9ca47dc",
+      "requested_at_utc": "2026-12-04T19:33:18.998857+00:00",
+      "box_count": 1
+    }
+  ]
+}
