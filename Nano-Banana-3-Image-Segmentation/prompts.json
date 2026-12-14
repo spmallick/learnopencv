@@ -1,0 +1,297 @@
+{
+  "binary": {
+    "image": "jaipur.jpg",
+    "mode": "binary",
+    "classes": [
+      "person"
+    ],
+    "prompt": "Generate a binary segmentation mask of all people visible in this photograph. Include their clothing, shoes, and worn helmets. Exclude bags, vehicles and everything behind the people. Mark only visible pixels. Fill every person solid white RGB(255,255,255) and everything else pure black RGB(0,0,0). Match the original canvas exactly. No outlines, shading, text or legend."
+  },
+  "semantic": {
+    "image": "jaipur.jpg",
+    "mode": "semantic",
+    "classes": [
+      "person",
+      "two-wheeler",
+      "rickshaw",
+      "road"
+    ],
+    "prompt": "[TASK: SEMANTIC_SEGMENTATION] Return only a flat semantic segmentation map exactly aligned to this photo. People including their clothing, shoes and helmets are red RGB(255,0,0). Two-wheelers (motorcycles and scooters) are cyan RGB(0,255,255). Three-wheeled auto rickshaws including the roofs are yellow RGB(255,255,0). Visible road surface is blue RGB(0,0,255). Everything else including bags is black RGB(0,0,0). Visible pixels only. No outlines, labels or shading.",
+    "palette": [
+      [
+        255,
+        0,
+        0
+      ],
+      [
+        0,
+        255,
+        255
+      ],
+      [
+        255,
+        255,
+        0
+      ],
+      [
+        0,
+        0,
+        255
+      ]
+    ]
+  },
+  "instances": {
+    "image": "jaipur.jpg",
+    "mode": "instances",
+    "classes": [
+      "person"
+    ],
+    "prompt": "[TASK: INSTANCE_SEGMENTATION] Segment every visible person individually, including passengers, riders and partially occluded people. Give each person a different bright solid color. Use the same color for all visible portions of one individual, including clothing, shoes and worn helmets. Exclude bags. Everything else solid black. Return only the aligned flat segmentation map with no text, gradients or outlines."
+  },
+  "bicycle": {
+    "image": "bicycle.png",
+    "mode": "alpha",
+    "classes": [
+      "bicycle"
+    ],
+    "prompt": "Isolate the bicycle from this photo onto a transparent background. Keep the full original canvas size and keep the object at its exact original pixel position. Do not change, retouch or redraw the object."
+  },
+  "referring": {
+    "image": "jaipur.jpg",
+    "mode": "object",
+    "classes": [
+      "bag"
+    ],
+    "prompt": "Generate a binary segmentation mask of only the red and blue bag held by the passenger sitting behind the motorcyclist in the red shirt. Include only the visible bag. Solid white for the bag, pure black for everything else. Match the input frame. No other colors or text."
+  },
+  "reasoning": {
+    "image": "jaipur.jpg",
+    "mode": "object",
+    "classes": [
+      "person"
+    ],
+    "prompt": "Answer with an aligned binary segmentation mask. Which person controls the direction of the large three-wheeled vehicle on the right? Fill only the visible pixels of that person including clothing in solid white. Make every other pixel pure black. No labels or outlines."
+  },
+  "guided": {
+    "image": "jaipur.jpg",
+    "mode": "guided",
+    "classes": [
+      "person",
+      "bag"
+    ],
+    "prompt": "[TASK: INSTANCE_SEGMENTATION] Return an aligned mask only. Coordinates range from 0 to 1000. Fill the visible person at point [y,x]=[489,286] in solid cyan RGB(0,255,255), including clothing, shoes and helmet. Fill the visible bag inside the box [ymin,xmin,ymax,xmax]=[511,342,680,455] in solid red RGB(255,0,0). Fill everything else pure black. No marks, gradients or labels.",
+    "palette": [
+      [
+        0,
+        255,
+        255
+      ],
+      [
+        255,
+        0,
+        0
+      ]
+    ]
+  },
+  "visible": {
+    "image": "ring.png",
+    "mode": "object",
+    "classes": [
+      "ring"
+    ],
+    "prompt": "Generate a binary segmentation mask for only the visible orange portions of the ring. Leave the occluding blue bar black. Use solid white for the target and pure black everywhere else. Preserve the exact canvas, scale and location. No text or outlines."
+  },
+  "amodal": {
+    "image": "ring.png",
+    "mode": "object",
+    "classes": [
+      "ring"
+    ],
+    "prompt": "Generate a binary segmentation mask for the entire orange ring including its hidden parts behind the blue bar. Reconstruct both circular boundaries and keep the central hole black. Use solid white for the target and pure black everywhere else. Preserve the exact canvas, scale and location. No text or outlines."
+  },
+  "parts": {
+    "image": "bicycle.png",
+    "mode": "semantic",
+    "classes": [
+      "tire",
+      "saddle",
+      "handlebar"
+    ],
+    "prompt": "Segment the bicycle parts. Both black rubber tires in solid red, the saddle in solid green, the handlebars including grips in solid blue. Everything else pure black. Return only an aligned semantic mask. No labels or shading.",
+    "palette": [
+      [
+        255,
+        0,
+        0
+      ],
+      [
+        0,
+        255,
+        0
+      ],
+      [
+        0,
+        0,
+        255
+      ]
+    ]
+  },
+  "absent": {
+    "image": "jaipur.jpg",
+    "mode": "binary",
+    "classes": [
+      "giraffe"
+    ],
+    "prompt": "Segment all visible giraffes in white on black. If there is no giraffe in the picture, return a completely black image of the same shape. No text."
+  },
+  "dense": {
+    "image": "counters.png",
+    "mode": "instances",
+    "classes": [
+      "counter"
+    ],
+    "prompt": "Generate a flat instance segmentation map. Fill every individual orange disk with its own unique, distinct bright solid color. Never reuse a color. Fill everything else with solid black. Preserve the exact image dimensions and shapes. No labels, outlines or shading.",
+    "discovery": {
+      "minimum": 0.002,
+      "separation": 16
+    }
+  },
+  "binary2": {
+    "image": "jaipur.jpg",
+    "mode": "binary",
+    "classes": [
+      "person"
+    ],
+    "prompt": "Generate a binary segmentation mask of all people visible in this photograph. Include their clothing, shoes, and worn helmets. Exclude bags, vehicles and everything behind the people. Mark only visible pixels. Fill every person solid white RGB(255,255,255) and everything else pure black RGB(0,0,0). Match the original canvas exactly. No outlines, shading, text or legend."
+  },
+  "binary3": {
+    "image": "jaipur.jpg",
+    "mode": "binary",
+    "classes": [
+      "person"
+    ],
+    "prompt": "Generate a binary segmentation mask of all people visible in this photograph. Include their clothing, shoes, and worn helmets. Exclude bags, vehicles and everything behind the people. Mark only visible pixels. Fill every person solid white RGB(255,255,255) and everything else pure black RGB(0,0,0). Match the original canvas exactly. No outlines, shading, text or legend."
+  },
+  "semantic2": {
+    "image": "jaipur.jpg",
+    "mode": "semantic",
+    "classes": [
+      "person",
+      "two-wheeler",
+      "rickshaw",
+      "road"
+    ],
+    "prompt": "[TASK: SEMANTIC_SEGMENTATION] Return only a flat semantic segmentation map exactly aligned to this photo. People including their clothing, shoes and helmets are red RGB(255,0,0). Two-wheelers (motorcycles and scooters) are cyan RGB(0,255,255). Three-wheeled auto rickshaws including the roofs are yellow RGB(255,255,0). Visible road surface is blue RGB(0,0,255). Everything else including bags is black RGB(0,0,0). Visible pixels only. No outlines, labels or shading.",
+    "palette": [
+      [
+        255,
+        0,
+        0
+      ],
+      [
+        0,
+        255,
+        255
+      ],
+      [
+        255,
+        255,
+        0
+      ],
+      [
+        0,
+        0,
+        255
+      ]
+    ]
+  },
+  "semantic3": {
+    "image": "jaipur.jpg",
+    "mode": "semantic",
+    "classes": [
+      "person",
+      "two-wheeler",
+      "rickshaw",
+      "road"
+    ],
+    "prompt": "[TASK: SEMANTIC_SEGMENTATION] Return only a flat semantic segmentation map exactly aligned to this photo. People including their clothing, shoes and helmets are red RGB(255,0,0). Two-wheelers (motorcycles and scooters) are cyan RGB(0,255,255). Three-wheeled auto rickshaws including the roofs are yellow RGB(255,255,0). Visible road surface is blue RGB(0,0,255). Everything else including bags is black RGB(0,0,0). Visible pixels only. No outlines, labels or shading.",
+    "palette": [
+      [
+        255,
+        0,
+        0
+      ],
+      [
+        0,
+        255,
+        255
+      ],
+      [
+        255,
+        255,
+        0
+      ],
+      [
+        0,
+        0,
+        255
+      ]
+    ]
+  },
+  "logs": {
+    "image": "logs.png",
+    "mode": "instances",
+    "classes": [
+      "log end"
+    ],
+    "prompt": "Generate a flat instance segmentation map of the flat sawn end face of each individual log in this woodpile. Give each physical object its own unique, bright, solid RGB color. Never reuse a color on different objects. If an object is partly hidden, use the SAME color on all visible pieces of that object, even when those pieces are disconnected. Label only visible pixels. Keep any foreground barrier completely black. Also use pure black for the sides of logs, surrounding bark, gaps, twigs and other objects. Match the input frame exactly. No text, shading, outlines or legend.",
+    "discovery": {
+      "minimum": 0.0006,
+      "separation": 24
+    }
+  },
+  "logs_split": {
+    "image": "logs_split.png",
+    "mode": "instances",
+    "classes": [
+      "log end"
+    ],
+    "prompt": "Generate a flat instance segmentation map of the flat sawn end face of each individual log in this woodpile. Give each physical object its own unique, bright, solid RGB color. Never reuse a color on different objects. If an object is partly hidden, use the SAME color on all visible pieces of that object, even when those pieces are disconnected. Label only visible pixels. Keep any foreground barrier completely black. Also use pure black for the sides of logs, surrounding bark, gaps, twigs and other objects. Match the input frame exactly. No text, shading, outlines or legend.",
+    "discovery": {
+      "minimum": 0.0006,
+      "separation": 24
+    }
+  },
+  "forest": {
+    "image": "forest.png",
+    "mode": "instances",
+    "classes": [
+      "tree trunk"
+    ],
+    "prompt": "Generate a flat instance segmentation map of the individual standing tree trunks in this forest. Give each physical object its own unique, bright, solid RGB color. Never reuse a color on different objects. If an object is partly hidden, use the SAME color on all visible pieces of that object, even when those pieces are disconnected. Label only visible pixels. Keep any foreground barrier completely black. Also use pure black for branches, leaves, fallen wood, ground, gaps and other objects. Match the input frame exactly. No text, shading, outlines or legend.",
+    "discovery": {
+      "minimum": 0.0006,
+      "separation": 24
+    }
+  },
+  "forest_split": {
+    "image": "forest_split.png",
+    "mode": "instances",
+    "classes": [
+      "tree trunk"
+    ],
+    "prompt": "Generate a flat instance segmentation map of the individual standing tree trunks in this forest. Give each physical object its own unique, bright, solid RGB color. Never reuse a color on different objects. If an object is partly hidden, use the SAME color on all visible pieces of that object, even when those pieces are disconnected. Label only visible pixels. Keep any foreground barrier completely black. Also use pure black for branches, leaves, fallen wood, ground, gaps and other objects. Match the input frame exactly. No text, shading, outlines or legend.",
+    "discovery": {
+      "minimum": 0.0006,
+      "separation": 24
+    }
+  },
+  "hair": {
+    "image": "hair.png",
+    "mode": "alpha",
+    "classes": [
+      "woman"
+    ],
+    "prompt": "Isolate the woman from this photo onto a transparent background. Keep the full original canvas size and keep the object at its exact original pixel position. Do not change, retouch or redraw the object."
+  }
+}

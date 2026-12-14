@@ -1,0 +1,11 @@
+# Tested notebook environment, Python 3.12
+numpy==2.3.5
+opencv-python-headless==5.0.0.93
+pycocotools==2.0.11
+Pillow==11.3.0
+matplotlib==3.10.9
+requests==2.34.2
+ipykernel==7.2.0
+nbclient==0.10.4
+nbformat==5.10.4
+jupyterlab>=4.4,<5

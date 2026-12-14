@@ -1,0 +1,59 @@
+{
+  "model": "gemini-nano-banana-3",
+  "revision": "2026-05-20",
+  "utc": "2026-12-13T00:19:06.827412+00:00",
+  "input": "logs.png",
+  "input_sha256": "65a1c303b71ea2ae3be17e2de03962e0a46e0a782c2d30bce991c143a9420752",
+  "png_sha256": "aa1d4776d548a1035c4f477956dc6e4bb967a5618c57eb18a42009eef49a470e",
+  "shape": [
+    864,
+    1152,
+    3
+  ],
+  "task": "logs",
+  "spec": {
+    "image": "logs.png",
+    "mode": "instances",
+    "classes": [
+      "log end"
+    ],
+    "prompt": "Generate a flat instance segmentation map of the flat sawn end face of each individual log in this woodpile. Give each physical object its own unique, bright, solid RGB color. Never reuse a color on different objects. If an object is partly hidden, use the SAME color on all visible pieces of that object, even when those pieces are disconnected. Label only visible pixels. Keep any foreground barrier completely black. Also use pure black for the sides of logs, surrounding bark, gaps, twigs and other objects. Match the input frame exactly. No text, shading, outlines or legend.",
+    "discovery": {
+      "minimum": 0.0006,
+      "separation": 24
+    }
+  },
+  "usage": {
+    "total_tokens": 16296,
+    "total_input_tokens": 1238,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 118
+      },
+      {
+        "modality": "image",
+        "tokens": 1120
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1398,
+    "output_tokens_by_modality": [
+      {
+        "modality": "image",
+        "tokens": 1120
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 13660,
+    "initial_input_tokens": 1238
+  },
+  "response_format": {
+    "type": "image",
+    "mime_type": "image/png",
+    "image_size": "1K"
+  },
+  "generation_config": {
+    "thinking_level": "high"
+  }
+}
