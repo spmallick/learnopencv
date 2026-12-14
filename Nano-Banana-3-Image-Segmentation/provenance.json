@@ -1,0 +1,336 @@
+{
+  "checked": "2026-12-12",
+  "credits": "CREDITS.md",
+  "source_records": {
+    "jaipur.jpg": {
+      "creator": "Wolfgang Sauber",
+      "title": "Jaipur - Verkehr 2.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Jaipur_-_Verkehr_2.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Jaipur_-_Verkehr_2.jpg",
+      "sha256": "8d3fd64126718b6529db466274a1eff44664d3b3ed27e19a92618aa572f3f4b1",
+      "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "evidence": "Commons file page identifies the author, original dimensions of 3312 by 2284 and CC BY-SA 4.0. Original sourced from the existing credited LearnOpenCV collection and rechecked against the canonical page on 2026-12-12.",
+      "changes": "Resize, center crop to 1152 x 768, strip metadata, JPEG quality 94. Generated masks and annotations. All adaptations CC BY-SA 4.0."
+    },
+    "bicycle.png": {
+      "creator": "Robert Bye",
+      "title": "Gray fixie bike leaning on black wall",
+      "source": "https://unsplash.com/photos/gray-fixie-bike-leaning-on-black-wall-tG36rvCeqng",
+      "licence": "https://unsplash.com/license",
+      "sha256": "a03d8a299c2b8ca05c5bdcfa107d019742084790f932d67c06900406e8251b96",
+      "evidence": "Canonical item names Robert Bye and states Free to use under the Unsplash License. Source collection match verified December 10 and canonical item and licence rechecked December 12, 2026.",
+      "changes": "Pillow RGB LANCZOS to 1024 x 683. Saved RGBA extraction, fresh part masks and derivatives."
+    },
+    "ring.png": {
+      "creator": "LearnOpenCV",
+      "source": "controls.py, ring()",
+      "evidence": "Original analytical raster and pixel-center reference."
+    },
+    "counters.png": {
+      "creator": "LearnOpenCV",
+      "source": "controls.py, counters()",
+      "evidence": "Original analytical raster and center references."
+    },
+    "logs.png": {
+      "creator": "Profpcde",
+      "title": "Stack of spruce logs near Wernigerode, Germany – front view A",
+      "source": "https://commons.wikimedia.org/wiki/File:Stack_of_spruce_logs_near_Wernigerode,_Germany_%E2%80%93_front_view_A.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Stack_of_spruce_logs_near_Wernigerode%2C_Germany_%E2%80%93_front_view_A.jpg",
+      "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrieved": "2026-12-12",
+      "sha256": "8f125c137d8422278daeae51ec72560278da4c82b5dfa5bbd8638f91961b6008",
+      "evidence": "Wikimedia Commons lists Profpcde, own work, CC0 1.0. Original 4032 × 3024, photographed May 21, 2023.",
+      "changes": "Resized to 1060 × 795 RGB PNG with Lanczos, removed metadata. Two blue strips added in logs_split.png. Paired test points and results added to the figures.",
+      "resized_sha256": "65a1c303b71ea2ae3be17e2de03962e0a46e0a782c2d30bce991c143a9420752"
+    },
+    "forest.png": {
+      "creator": "Wilfredo Rodríguez (Wilfredor)",
+      "title": "Conifer plantation in autumn, Quebec City",
+      "source": "https://commons.wikimedia.org/wiki/File:Conifer_plantation_in_autumn,_Quebec_City.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Conifer_plantation_in_autumn%2C_Quebec_City.jpg",
+      "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrieved": "2026-12-12",
+      "sha256": "444d5a822b784ae54349f49e83c89534ad3715432cc2ce3dd61825318b3259eb",
+      "evidence": "Wikimedia Commons names Wilfredo Rodríguez, own work, CC0 1.0. Original 8150 × 5433, photographed October 8, 2022.",
+      "changes": "Resized to 1200 × 800 RGB PNG with Lanczos, removed metadata. One blue strip added in forest_split.png. Test points and results added to the figures.",
+      "resized_sha256": "f3185f0a7c5561975d9ea4d1e9cdb39792bf86d67479d1cb9a6fa327b5a8306c"
+    },
+    "logs_split.png": {
+      "source": "logs.png",
+      "creator": "Profpcde",
+      "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "84907879d1b1056b38865a46198d8fb66729e66bc678bcd5f29b701bf95800ca",
+      "changes": "LearnOpenCV added opaque RGB (23, 110, 188) bands using rows in probes.json. No test marks were given to the model."
+    },
+    "forest_split.png": {
+      "source": "forest.png",
+      "creator": "Wilfredo Rodríguez (Wilfredor)",
+      "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sha256": "3509ad17baf167f9a8ac5b9c1a2f124ff38c4f610a8ac5bcd0c11e12394e041f",
+      "changes": "LearnOpenCV added opaque RGB (23, 110, 188) bands using rows in probes.json. No test marks were given to the model."
+    },
+    "hair.png": {
+      "creator": "Ayo Ogunseinde",
+      "title": "Woman wearing yellow halter top whipping hair",
+      "source": "https://unsplash.com/photos/woman-wearing-yellow-halter-top-whipping-hair-MLDQVQL_4_0",
+      "licence": "https://unsplash.com/license",
+      "sha256": "3fd23075cc98d4b5d9a10bf5a27eecb2ac2408297ef5da2ca48a52986b3b57de",
+      "resized_sha256": "3114333a6e80112acd0f764510bcae08aed3ddf5021cf3e0cb4fd1045bcbe9e8",
+      "source_file": "hair_01.jpg",
+      "retrieved": "2026-12-10",
+      "checked": "2026-12-12",
+      "evidence": "Canonical Unsplash page names Ayo Ogunseinde and displays the Unsplash License. The archived source JPEG matches the hash in the LearnOpenCV comparison ledger, which records a full-frame visual match against the canonical image.",
+      "changes": "Recreated the team's 866 × 1024 RGB input using its documented Pillow Lanczos resize of the 2178 × 2576 JPEG. Stripped metadata. Displayed the returned matte, composited the RGBA pixels, highlighted the detail area and enlarged matching crops."
+    }
+  },
+  "model_outputs": {
+    "binary": {
+      "file": "raw/binary.jpg",
+      "sha256": "dd8d653ce08ffac2ee221d176007b14f2a4c8d991be77ca750a3a912fe37332c",
+      "source": "jaipur.jpg",
+      "prompt_key": "binary",
+      "provider": "Google Nano Banana 3",
+      "obtained": "2026-12-12",
+      "route": "Gemini Images, full-size JPEG, fresh chat",
+      "source_file": "Gemini_Generated_Image_s62c3ks62c3ks62c.jpeg",
+      "changes": "Renamed only"
+    },
+    "semantic": {
+      "file": "raw/semantic.jpg",
+      "sha256": "e3a4bacf224810b994f1472c5be12208fd307ed1ec8987e275c7172df3df9038",
+      "source": "jaipur.jpg",
+      "prompt_key": "semantic",
+      "provider": "Google Nano Banana 3",
+      "obtained": "2026-12-12",
+      "route": "Gemini Images, full-size JPEG, fresh chat",
+      "source_file": "Gemini_Generated_Image_mkbj6cmkbj6cmkbj.jpeg",
+      "changes": "Renamed only"
+    },
+    "instances": {
+      "file": "raw/instances.jpg",
+      "sha256": "24fd5b285bd63540d904f2f24e9f4c46360147ac3de52103eecdb44b9f912d8e",
+      "source": "jaipur.jpg",
+      "prompt_key": "instances",
+      "provider": "Google Nano Banana 3",
+      "obtained": "2026-12-12",
+      "route": "Gemini Images, full-size JPEG, fresh chat",
+      "source_file": "Gemini_Generated_Image_362ecw362ecw362e.jpeg",
+      "changes": "Renamed only"
+    },
+    "bicycle": {
+      "file": "raw/bicycle.png",
+      "sha256": "983f8a1fc645405c4785c4d808d3ba75ee7e296b231d34d767396b6766ba77c1",
+      "source": "bicycle.png",
+      "prompt_key": "bicycle",
+      "provider": "Google Nano Banana 3",
+      "obtained": "2026-12-12",
+      "route": "LearnOpenCV saved Interactions API result, December 2026, 1K transparent PNG",
+      "source_file": "cut_thin_01_0.png",
+      "changes": "Renamed only"
+    },
+    "referring": {
+      "file": "raw/referring.jpg",
+      "sha256": "a0621f6b7b3a94758839d9042776482eb83dfd8ccd23b28fe125fb6ebb42ed69",
+      "source": "jaipur.jpg",
+      "prompt_key": "referring",
+      "provider": "Google Nano Banana 3",
+      "obtained": "2026-12-12",
+      "route": "Gemini Images, full-size JPEG, fresh chat",
+      "source_file": "Gemini_Generated_Image_cnia9ecnia9ecnia.jpeg",
+      "changes": "Renamed only"
+    },
+    "reasoning": {
+      "file": "raw/reasoning.jpg",
+      "sha256": "75aea01028f391abd4eb8ae525f994a224633a73bd431049fdc9c30813467ac3",
+      "source": "jaipur.jpg",
+      "prompt_key": "reasoning",
+      "provider": "Google Nano Banana 3",
+      "obtained": "2026-12-12",
+      "route": "Gemini Images, full-size JPEG, fresh chat",
+      "source_file": "Gemini_Generated_Image_jtemq6jtemq6jtem.jpeg",
+      "changes": "Renamed only"
+    },
+    "guided": {
+      "file": "raw/guided.jpg",
+      "sha256": "5e3cae7c038d655d6ae1824742cd09798f3adca803d776a6da9c2102fdda68dc",
+      "source": "jaipur.jpg",
+      "prompt_key": "guided",
+      "provider": "Google Nano Banana 3",
+      "obtained": "2026-12-12",
+      "route": "Gemini Images, full-size JPEG, fresh chat",
+      "source_file": "Gemini_Generated_Image_pl8hrmpl8hrmpl8h.jpeg",
+      "changes": "Renamed only"
+    },
+    "visible": {
+      "file": "raw/visible.jpg",
+      "sha256": "7d777a087c46b46a3e4f3f8ec9695154ab53afd2ed7d9cac4f12f61740a8c383",
+      "source": "ring.png",
+      "prompt_key": "visible",
+      "provider": "Google Nano Banana 3",
+      "obtained": "2026-12-12",
+      "route": "Gemini Images, full-size JPEG, fresh chat",
+      "source_file": "Gemini_Generated_Image_xlz98sxlz98sxlz9.jpeg",
+      "changes": "Renamed only"
+    },
+    "amodal": {
+      "file": "raw/amodal.jpg",
+      "sha256": "27c388c19d13844e4cbb6fd402572850a74e742f68cdc0c9cc8222a63ae94cee",
+      "source": "ring.png",
+      "prompt_key": "amodal",
+      "provider": "Google Nano Banana 3",
+      "obtained": "2026-12-12",
+      "route": "Gemini Images, full-size JPEG, fresh chat",
+      "source_file": "Gemini_Generated_Image_et3cthet3cthet3c.jpeg",
+      "changes": "Renamed only"
+    },
+    "parts": {
+      "file": "raw/parts.jpg",
+      "sha256": "b79f14b0451bca3bf9dfd2992bcd565e50addb203665d84a8a791d1186ae26c5",
+      "source": "bicycle.png",
+      "prompt_key": "parts",
+      "provider": "Google Nano Banana 3",
+      "obtained": "2026-12-12",
+      "route": "Gemini Images, full-size JPEG, fresh chat",
+      "source_file": "Gemini_Generated_Image_8uiual8uiual8uiu.jpeg",
+      "changes": "Renamed only"
+    },
+    "absent": {
+      "file": "raw/absent.jpg",
+      "sha256": "f099ebb9bd8bf7b6903eaf7aeebcca5652d1b7679f562214f88790744d6672f6",
+      "source": "jaipur.jpg",
+      "prompt_key": "absent",
+      "provider": "Google Nano Banana 3",
+      "obtained": "2026-12-12",
+      "route": "Gemini Images, full-size JPEG, fresh chat",
+      "source_file": "Gemini_Generated_Image_12jjc512jjc512jj.jpeg",
+      "changes": "Renamed only"
+    },
+    "dense": {
+      "file": "raw/dense.jpg",
+      "sha256": "040af7fc29eb068a07fba3fc403ad2aff6d0c8f084e56c8741efc403d6d75b53",
+      "source": "counters.png",
+      "prompt_key": "dense",
+      "provider": "Google Nano Banana 3",
+      "obtained": "2026-12-12",
+      "route": "Gemini Images, full-size JPEG, fresh chat",
+      "source_file": "Gemini_Generated_Image_f15yy0f15yy0f15y.jpeg",
+      "changes": "Renamed only"
+    },
+    "binary2": {
+      "file": "raw/binary2.jpg",
+      "sha256": "79b9edba4a55c1a8216386df10d47b5ad7dfdac693a661c6f77243b02626978b",
+      "source": "jaipur.jpg",
+      "prompt_key": "binary2",
+      "provider": "Google Nano Banana 3",
+      "obtained": "2026-12-12",
+      "route": "Gemini Images, full-size JPEG, fresh chat",
+      "source_file": "Gemini_Generated_Image_huxv4ghuxv4ghuxv.jpeg",
+      "changes": "Renamed only"
+    },
+    "binary3": {
+      "file": "raw/binary3.jpg",
+      "sha256": "99bc1cc1371b9fc74c071ed4e9be5eb3c618cf5edc25c3c624bb6cfd7ebe1e3d",
+      "source": "jaipur.jpg",
+      "prompt_key": "binary3",
+      "provider": "Google Nano Banana 3",
+      "obtained": "2026-12-12",
+      "route": "Gemini Images, full-size JPEG, fresh chat",
+      "source_file": "Gemini_Generated_Image_5lr88d5lr88d5lr8.jpeg",
+      "changes": "Renamed only"
+    },
+    "semantic2": {
+      "file": "raw/semantic2.jpg",
+      "sha256": "967e73ce3d47f45b2e25defa6a0b01d68a262a639d6f7a4c63a05cb9476337de",
+      "source": "jaipur.jpg",
+      "prompt_key": "semantic2",
+      "provider": "Google Nano Banana 3",
+      "obtained": "2026-12-12",
+      "route": "Gemini Images, full-size JPEG, fresh chat",
+      "source_file": "Gemini_Generated_Image_epaqd0epaqd0epaq.jpeg",
+      "changes": "Renamed only"
+    },
+    "semantic3": {
+      "file": "raw/semantic3.jpg",
+      "sha256": "914335fec04b6194ee43166d14b6e388b29d2bd078c2ad5f9c88d0570e62f3ca",
+      "source": "jaipur.jpg",
+      "prompt_key": "semantic3",
+      "provider": "Google Nano Banana 3",
+      "obtained": "2026-12-12",
+      "route": "Gemini Images, full-size JPEG, fresh chat",
+      "source_file": "Gemini_Generated_Image_hihiy6hihiy6hihi.jpeg",
+      "changes": "Renamed only"
+    },
+    "logs": {
+      "file": "raw/logs.png",
+      "sha256": "aa1d4776d548a1035c4f477956dc6e4bb967a5618c57eb18a42009eef49a470e",
+      "source": "logs.png",
+      "prompt_key": "logs",
+      "provider": "gemini-nano-banana-3",
+      "obtained": "2026-12-12",
+      "utc": "2026-12-13T00:19:06.827412+00:00",
+      "route": "Gemini Interactions API in Jupyter, 1K PNG, high thinking, one request for each condition",
+      "record": "raw/logs.json",
+      "changes": "Unmodified response PNG. Thresholds and probes apply only to analysis."
+    },
+    "logs_split": {
+      "file": "raw/logs_split.png",
+      "sha256": "08a6a042aa92de3fe9bde5a7f610d77871cb18506005110b6c56ddb6bf926f1c",
+      "source": "logs_split.png",
+      "prompt_key": "logs_split",
+      "provider": "gemini-nano-banana-3",
+      "obtained": "2026-12-12",
+      "utc": "2026-12-13T00:19:51.155070+00:00",
+      "route": "Gemini Interactions API in Jupyter, 1K PNG, high thinking, one request for each condition",
+      "record": "raw/logs_split.json",
+      "changes": "Unmodified response PNG. Thresholds and probes apply only to analysis."
+    },
+    "forest": {
+      "file": "raw/forest.png",
+      "sha256": "1f64b068ed3f19a6971bb14fb94c8f9f116b9274b462eaaa5e5d192dc6b76ca3",
+      "source": "forest.png",
+      "prompt_key": "forest",
+      "provider": "gemini-nano-banana-3",
+      "obtained": "2026-12-12",
+      "utc": "2026-12-13T00:20:20.227042+00:00",
+      "route": "Gemini Interactions API in Jupyter, 1K PNG, high thinking, one request for each condition",
+      "record": "raw/forest.json",
+      "changes": "Unmodified response PNG. Thresholds and probes apply only to analysis."
+    },
+    "forest_split": {
+      "file": "raw/forest_split.png",
+      "sha256": "0c7214087871fd802ab1165479519e8b5b7a4f134e087accb8c1eb926a441f36",
+      "source": "forest_split.png",
+      "prompt_key": "forest_split",
+      "provider": "gemini-nano-banana-3",
+      "obtained": "2026-12-12",
+      "utc": "2026-12-13T00:21:01.632252+00:00",
+      "route": "Gemini Interactions API in Jupyter, 1K PNG, high thinking, one request for each condition",
+      "record": "raw/forest_split.json",
+      "changes": "Unmodified response PNG. Thresholds and probes apply only to analysis."
+    },
+    "hair": {
+      "file": "raw/hair.png",
+      "sha256": "1d5a4be4a74497227da1c168c6f41aaf24544d8d746b21d266df5f0e62fc75d5",
+      "source": "hair.png",
+      "prompt_key": "hair",
+      "provider": "Google Nano Banana 3",
+      "obtained": "2026-12-12 from the LearnOpenCV comparison archive",
+      "source_file": "cut_hair_01_0.png",
+      "route": "Saved Gemini Interactions API transparent 1K PNG, December 2026. The team notebook sent text then image without an explicit thinking level. The optional client uses high thinking and image then text.",
+      "changes": "Renamed only. The notebook analyzes the native alpha channel before any resizing."
+    }
+  },
+  "api_comparison": {
+    "file": "api-example/referring.png",
+    "metadata": "api-example/referring.json",
+    "sha256": "9fbab9612ca7d4dd7577bb8c49d048873ca84272802db400b2dc54db662bc89d",
+    "source": "jaipur.jpg",
+    "prompt_key": "referring",
+    "provider": "gemini-nano-banana-3",
+    "obtained": "2026-12-12",
+    "utc": "2026-12-13T00:13:54.259600+00:00",
+    "route": "Gemini Interactions API, 1K PNG, high thinking, one request from Jupyter",
+    "changes": "Original PNG bytes. The notebook thresholds and aligns the mask and shows enlarged crops of the photograph and both predictions.",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/"
+  }
+}
