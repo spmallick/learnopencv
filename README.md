@@ -30,6 +30,7 @@ This repository contains code for Computer Vision, Deep learning, and AI researc
 
 | Blog Post | Code|
 | ------------- |:-------------|
+| [RF-DETR Keypoint vs YOLO26 Pose: An Independent Test](https://learnopencv.com/rf-detr-keypoint-vs-yolo26-pose/) | [Code](https://github.com/spmallick/learnopencv/tree/master/RF-DETR-Keypoint-vs-YOLO26-Pose) |
 | [Image Segmentation with Nano Banana 3](https://learnopencv.com/nano-banana-3-image-segmentation/) | [Code](https://github.com/spmallick/learnopencv/tree/master/Nano-Banana-3-Image-Segmentation) |
 | [Ultralytics VLM1 4B: Six Christmas Object Detection Tests](https://learnopencv.com/ultralytics-vlm1-4b-christmas-object-detection/) | [Code](https://github.com/spmallick/learnopencv/tree/master/Ultralytics-VLM1-Christmas-Detection) |
 | [Ultralytics VLM vs YOLOE: Zero-Shot Detection Tested on Indian Roads](https://learnopencv.com/ultralytics-vlm-vs-yoloe-indian-roads/) | [Code](https://github.com/spmallick/learnopencv/tree/master/Ultralytics-VLM-vs-YOLOE-Indian-Roads) |
