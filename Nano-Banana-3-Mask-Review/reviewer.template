@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review the woodpile · LearnOpenCV</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f7;color:#142a39;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1250px;margin:auto;padding:2.4% 3%}header,.row,nav,footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header{justify-content:space-between}h1{font-size:clamp(24px,3.1vw,36px);letter-spacing:-.04em;line-height:1.1;margin:8px 0}
+p{margin:8px 0 16px}small,footer{color:#486173;font-size:14px}button,input{font:inherit}button{font-size:14px;font-weight:600;cursor:pointer;border-radius:6px;border:1px solid #c3d2d7;color:#17384b;padding:9px 12px;background:white}
+button:hover{border-color:#127e72}button[aria-pressed=true]{color:white;background:#153c51;border-color:#153c51}button:disabled{opacity:.5;cursor:default}
+nav{margin:16px 0}nav button{min-width:44px}nav button[data-state=accept]{box-shadow:inset 0 -4px #18ac88}nav button[data-state=flag]{box-shadow:inset 0 -4px #ff976f}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 306px;gap:20px;margin-top:12px}canvas{display:block;background:#193744;width:100%;border-radius:6px}
+aside{background:white;border:1px solid #dce4e6;padding:20px;border-radius:9px}
+h2{margin:0;font-size:21px}strong{display:block;font-variant-numeric:tabular-nums;font-size:27px;letter-spacing:-.03em}
+label{display:block;font-size:14px;margin-top:10px}input{max-width:100%;vertical-align:middle}input[type=text]{display:block;border:1px solid #bcced3;border-radius:4px;width:100%;font-size:15px;padding:8px}#tools{margin:12px 0 3px}
+.action{background:#006c60;color:white;border-color:#006c60}#note{font-size:14px;min-height:46px;color:#8c3804;margin-bottom:2px}#summary{margin-bottom:6px}hr{border:0;border-top:1px solid #dbe5e8;margin:14px 0}
+footer{margin-top:16px;display:block}a{color:#006b63}#caption{font-size:14px;margin:9px 0}#save{margin-top:10px}
+@media(max-width:840px){.layout{grid-template-columns:1fr;gap:10px}nav{gap:5px}button{padding:8px}nav button{min-width:32px}aside{padding:15px}#note{min-height:1em}}
+</style></head><body><main>
+<header><div><small>LearnOpenCV &nbsp; / &nbsp; Instance segmentation</small><h1>Which pieces belong to this log?</h1></div><span id="summary" aria-live="polite"></span></header>
+<p>Choose a log. Compare the four rules, then inspect the edge in <b>Two points</b>. The dots mark two pieces of the same log. The outline encloses the entire selected mask.</p>
+<nav id="numbers" aria-label="Log number"></nav>
+<div class="row" id="rules"><button data-mode="raw">All pixels with this ID</button><button data-mode="largest">Largest piece</button><button data-mode="minimum">At least 100 px</button><button data-mode="pair">Two points</button></div>
+<div class="layout"><section>
+<canvas width="1060" height="795" id="frame" aria-label="Selected mask on the original scene"></canvas>
+<div id="caption"></div>
+<div class="row"><button id="zoom">Zoom to target</button><button id="bare">Hide overlay</button><label style="margin:0">Opacity <input id="opacity" type="range" min="5" max="95" value="56"></label></div>
+</section><aside>
+<h2 id="target"></h2><small id="label"></small>
+<strong id="area"></strong><div id="box"></div><div id="hits"></div><hr>
+<b>Review the two pieces</b>
+<div class="row" id="tools"><button data-tool="view">Inspect</button><button data-tool="add">Add</button><button data-tool="erase">Erase</button></div>
+<label>Brush radius <input type="range" id="radius" min="1" max="12" value="3"> <span id="size">3</span> px</label>
+<div class="row"><button id="undo">Undo</button><button id="reset">Reset mask</button></div>
+<label>Review note<input id="memo" type="text" maxlength="200" placeholder="e.g. Check bark at right edge"></label>
+<p role="status" id="note"></p>
+<div class="row"><button class="action" id="accept">Accept</button><button id="flag">Flag</button><button id="clear">Clear decision</button></div>
+<button id="save">Save decisions ↓</button>
+</aside></div>
+<footer>Only the two-point mask and your brush edits can be accepted. Comparison views are read-only. Changes clear the current approval. Save your decisions before closing. In the notebook, select the downloaded JSON file to export accepted targets. The photo is only partly labeled. This page runs offline.
+<p>@CREDIT@ <a href="@SOURCE@">Source</a> · <a href="@LICENSE@">CC0 1.0</a></p></footer>
+</main><script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id), W=data.w,H=data.h,c=el('frame'),ctx=c.getContext('2d'),im=new Image();
+const layer=document.createElement('canvas');layer.width=W;layer.height=H;const g=layer.getContext('2d');
+let i=3,mode='raw',tool='view',zoom=false,bare=false,stroke=false,last=null,view=[0,0,W,H],undo=[],loaded=false;
+const rows=data.targets.map((t,j)=>({log:j+1,status:'pending',note:'',diff:new Set()}));
+const base=(q,k)=>{const a=new Uint8Array(W*H),r=data.targets[q].masks[k];for(let j=0;j<r.length;j+=2)a.fill(1,r[j],r[j+1]);return a};
+function pixels(q,k){let a=base(q,k);if(k==='pair')for(let n of rows[q].diff)a[n]^=1;return a}
+function stats(a){let x0=W,x1=-1,y0=H,y1=-1,n=0,bar=false;for(let j=0;j<a.length;j++){if(!a[j])continue;let x=j%W,y=Math.floor(j/W);n++;x0=Math.min(x,x0);x1=Math.max(x,x1);y0=Math.min(y,y0);y1=Math.max(y,y1);if((y>=data.bars[0][0]&&y<data.bars[0][1])||(y>=data.bars[1][0]&&y<data.bars[1][1]))bar=true}
+return {area:n,bbox:n?[x0,y0,x1-x0+1,y1-y0+1]:[0,0,0,0],bar}}
+function paint(){if(!loaded)return;let t=data.targets[i],row=rows[i],a=pixels(i,mode),s=stats(a),[x,y,w,h]=s.bbox;
+let v=zoom?crop(t.box):[0,0,W,H];view=v;ctx.imageSmoothingEnabled=false;ctx.drawImage(im,...v,0,0,W,H);
+let hits=t.points.filter(([u,b])=>a[b*W+u]).length,others=data.marks.filter(([u,b],j)=>i!==j&&a[b*W+u]).length;
+if(!bare){
+let px=g.createImageData(W,H);for(let j=0;j<a.length;j++)if(a[j]){let n=j*4;px.data[n]=34;px.data[n+1]=255;px.data[n+2]=196;px.data[n+3]=255}
+g.putImageData(px,0,0);ctx.globalAlpha=Number(el('opacity').value)/100;ctx.drawImage(layer,...v,0,0,W,H);ctx.globalAlpha=1;
+ctx.save();ctx.scale(W/v[2],H/v[3]);ctx.translate(-v[0],-v[1]);let d=v[2]/W;
+if(w){ctx.strokeStyle='#122333';ctx.lineWidth=6*d;ctx.strokeRect(x,y,w,h);ctx.strokeStyle='#72ffde';ctx.lineWidth=3*d;ctx.strokeRect(x,y,w,h)}
+for(let [u,b] of t.points){ctx.beginPath();ctx.arc(u+.5,b+.5,7*d,0,2*Math.PI);ctx.fillStyle='#ffe241';ctx.fill();ctx.lineWidth=3*d;ctx.strokeStyle='#102537';ctx.stroke()}
+if(mode==='raw'){let r=pixels(i,'raw'),cut=pixels(i,'minimum');ctx.strokeStyle='#ff995b';ctx.lineWidth=2*d;for(let j=0;j<r.length;j++)if(r[j]&&!cut[j]){ctx.beginPath();ctx.arc(j%W+.5,Math.floor(j/W)+.5,6*d,0,2*Math.PI);ctx.stroke()}}
+ctx.restore()}
+el('area').textContent=s.area.toLocaleString('en-US')+' pixels';el('hits').textContent=hits+'/2 target points · '+others+' other marks';
+el('box').textContent='Box '+w+' × '+h+' at ('+x+', '+y+')';el('target').textContent='Log '+(i+1)+' · '+row.status;el('label').textContent='Decoded ID '+t.label+' · '+t.n+' original components';
+el('caption').textContent=bare?'Input photograph with the two artificial strips.':({raw:'Orange circles mark pixels in components smaller than 100 pixels. They are guides, not mask pixels.',minimum:'Each retained component contains at least 100 pixels.',largest:'Only the single largest component is shown.',pair:'Two selected components with your edits. Check the outline and the gap.'})[mode];
+let msg=mode!=='pair'?'Select Two points to edit or decide.':hits!==2?'Restore both target points.':others?'Remove the other marked log.':s.bar?'Remove pixels on the blue strips.':'';
+el('note').textContent=msg||('Changed pixels: '+row.diff.size);el('accept').disabled=!!msg;el('flag').disabled=mode!=='pair';
+el('summary').textContent=rows.filter(r=>r.status==='accept').length+' accepted · '+rows.filter(r=>r.status==='flag').length+' flagged · '+rows.filter(r=>r.status==='pending').length+' pending';
+el('zoom').textContent=zoom?'Full photo':'Zoom to target';el('bare').textContent=bare?'Show overlay':'Hide overlay';
+for(let b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',mode===b.dataset.mode);
+for(let b of document.querySelectorAll('[data-tool]')){b.setAttribute('aria-pressed',tool===b.dataset.tool);b.disabled=mode!=='pair'||bare}
+for(let b of el('numbers').children){b.setAttribute('aria-pressed',Number(b.value)===i);b.dataset.state=rows[b.value].status}
+el('undo').disabled=mode!=='pair'||!undo.length;el('reset').disabled=mode!=='pair'||!row.diff.size;
+c.style.touchAction=tool==='view'?'auto':'none';c.style.cursor=tool==='view'?'default':'crosshair'}
+function crop([x,y,w,h]){let a=Math.min(W,Math.ceil(Math.max(w+42,(h+42)*4/3)/4)*4),b=a*3/4;return [Math.round(Math.max(0,Math.min(W-a,x+w/2-a/2))),Math.round(Math.max(0,Math.min(H-b,y+h/2-b/2))),a,b]}
+for(let j=0;j<rows.length;j++){let b=document.createElement('button');b.textContent=j+1;b.value=j;b.setAttribute('aria-label','Log '+(j+1));b.onclick=()=>{i=j;undo=[];tool='view';el('memo').value=rows[i].note;paint()};el('numbers').append(b)}
+for(let b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{mode=b.dataset.mode;tool='view';zoom=false;bare=false;paint()};
+for(let b of document.querySelectorAll('[data-tool]'))b.onclick=()=>{tool=b.dataset.tool;paint()};
+el('memo').oninput=()=>rows[i].note=el('memo').value;
+el('zoom').onclick=()=>{zoom=!zoom;paint()};el('bare').onclick=()=>{bare=!bare;tool='view';paint()};
+el('radius').oninput=()=>el('size').textContent=el('radius').value;el('opacity').oninput=paint;
+function change(s){rows[i].status=s;paint()}
+el('accept').onclick=()=>change('accept');el('flag').onclick=()=>change('flag');el('clear').onclick=()=>change('pending');
+el('undo').onclick=()=>{rows[i].diff=undo.pop();change('pending')};el('reset').onclick=()=>{undo.push(rows[i].diff);rows[i].diff=new Set();change('pending')};
+function dab(e){if(!stroke)return;let b=c.getBoundingClientRect(),x=Math.floor(view[0]+(e.clientX-b.left)*view[2]/b.width),y=Math.floor(view[1]+(e.clientY-b.top)*view[3]/b.height),r=Number(el('radius').value);
+let mask=base(i,'pair'),[u,v]=last||[x,y],steps=Math.max(1,Math.ceil(Math.hypot(x-u,y-v)));
+for(let k=1;k<=steps;k++){let cx=Math.round(u+(x-u)*k/steps),cy=Math.round(v+(y-v)*k/steps);
+for(let a=Math.max(0,cy-r);a<=Math.min(H-1,cy+r);a++)for(let d=Math.max(0,cx-r);d<=Math.min(W-1,cx+r);d++)if((a-cy)**2+(d-cx)**2<=r*r){let n=a*W+d;if(mask[n]!==Number(tool==='add'))rows[i].diff.add(n);else rows[i].diff.delete(n)}}
+last=[x,y];change('pending')}
+c.onpointerdown=e=>{if(tool==='view'||bare||mode!=='pair'||!e.isPrimary)return;c.setPointerCapture(e.pointerId);undo.push(new Set(rows[i].diff));if(undo.length>30)undo.shift();last=null;stroke=true;dab(e)};
+c.onpointermove=e=>{if(e.isPrimary)dab(e)};c.onpointerup=c.onpointercancel=c.onlostpointercapture=()=>{stroke=false};
+el('save').onclick=()=>{let decisions=rows.map((r,j)=>({log:j+1,status:r.status,note:r.note,toggle:[...r.diff].sort((a,b)=>a-b),...stats(pixels(j,'pair'))}));
+let url=URL.createObjectURL(new Blob([JSON.stringify({version:1,key:data.key,decisions},null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=url;a.download='decisions.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000)};
+im.onload=()=>{loaded=true;paint()};im.src='data:image/png;base64,'+data.image;
+</script></body></html>

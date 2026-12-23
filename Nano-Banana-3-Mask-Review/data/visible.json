@@ -1,0 +1,8 @@
+{
+  "image": "ring.png",
+  "mode": "object",
+  "classes": [
+    "ring"
+  ],
+  "prompt": "Generate a binary segmentation mask for only the visible orange portions of the ring. Leave the occluding blue bar black. Use solid white for the target and pure black everywhere else. Preserve the exact canvas, scale and location. No text or outlines."
+}

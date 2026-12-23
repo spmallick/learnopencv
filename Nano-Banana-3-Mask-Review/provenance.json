@@ -1,0 +1,175 @@
+{
+  "checked": "2026-12-12",
+  "part_1": "https://learnopencv.com/nano-banana-3-image-segmentation/",
+  "sources": {
+    "jaipur.jpg": {
+      "creator": "Wolfgang Sauber",
+      "title": "Jaipur - Verkehr 2.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Jaipur_-_Verkehr_2.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Jaipur_-_Verkehr_2.jpg",
+      "sha256": "8d3fd64126718b6529db466274a1eff44664d3b3ed27e19a92618aa572f3f4b1",
+      "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "evidence": "Commons file page identifies the author, original dimensions of 3312 by 2284 and CC BY-SA 4.0. Original sourced from the existing credited LearnOpenCV collection and rechecked against the canonical page on 2026-12-12.",
+      "changes": "Resize, center crop to 1152 x 768, strip metadata, JPEG quality 94. Generated masks and annotations. All adaptations CC BY-SA 4.0.",
+      "retrieved": "2026-12-12"
+    },
+    "bicycle.png": {
+      "creator": "Robert Bye",
+      "title": "Gray fixie bike leaning on black wall",
+      "source": "https://unsplash.com/photos/gray-fixie-bike-leaning-on-black-wall-tG36rvCeqng",
+      "licence": "https://unsplash.com/license",
+      "sha256": "a03d8a299c2b8ca05c5bdcfa107d019742084790f932d67c06900406e8251b96",
+      "evidence": "Canonical item names Robert Bye and states Free to use under the Unsplash License. Source collection match verified December 10 and canonical item and licence rechecked December 12, 2026.",
+      "changes": "Pillow RGB LANCZOS to 1024 x 683. Saved RGBA extraction, fresh part masks and derivatives.",
+      "retrieved": "2026-12-12"
+    },
+    "hair.png": {
+      "creator": "Ayo Ogunseinde",
+      "title": "Woman wearing yellow halter top whipping hair",
+      "source": "https://unsplash.com/photos/woman-wearing-yellow-halter-top-whipping-hair-MLDQVQL_4_0",
+      "licence": "https://unsplash.com/license",
+      "sha256": "3fd23075cc98d4b5d9a10bf5a27eecb2ac2408297ef5da2ca48a52986b3b57de",
+      "resized_sha256": "3114333a6e80112acd0f764510bcae08aed3ddf5021cf3e0cb4fd1045bcbe9e8",
+      "source_file": "hair_01.jpg",
+      "retrieved": "2026-12-10",
+      "checked": "2026-12-12",
+      "evidence": "Canonical Unsplash page names Ayo Ogunseinde and displays the Unsplash License. The archived source JPEG matches the hash in the LearnOpenCV comparison ledger, which records a full-frame visual match against the canonical image.",
+      "changes": "Recreated the team's 866 × 1024 RGB input using its documented Pillow Lanczos resize of the 2178 × 2576 JPEG. Stripped metadata. Displayed the returned matte, composited the RGBA pixels, highlighted the detail area and enlarged matching crops."
+    },
+    "logs_split.png": {
+      "creator": "Profpcde",
+      "title": "Stack of spruce logs near Wernigerode, Germany – front view A",
+      "source": "https://commons.wikimedia.org/wiki/File:Stack_of_spruce_logs_near_Wernigerode,_Germany_%E2%80%93_front_view_A.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Stack_of_spruce_logs_near_Wernigerode%2C_Germany_%E2%80%93_front_view_A.jpg",
+      "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrieved": "2026-12-12",
+      "sha256": "8f125c137d8422278daeae51ec72560278da4c82b5dfa5bbd8638f91961b6008",
+      "evidence": "Wikimedia Commons lists Profpcde, own work, CC0 1.0. Original 4032 × 3024, photographed May 21, 2023.",
+      "changes": "Resized to 1060 × 795 RGB PNG with Lanczos, removed metadata. Two blue strips added in logs_split.png. Paired test points and results added to the figures.",
+      "resized_sha256": "65a1c303b71ea2ae3be17e2de03962e0a46e0a782c2d30bce991c143a9420752"
+    },
+    "counters.png": {
+      "creator": "LearnOpenCV",
+      "source": "controls.py, counters()",
+      "evidence": "Original analytical raster and center references.",
+      "retrieved": "2026-12-12"
+    },
+    "ring.png": {
+      "creator": "LearnOpenCV",
+      "source": "controls.py, ring()",
+      "evidence": "Original analytical raster and pixel-center reference.",
+      "retrieved": "2026-12-12"
+    }
+  },
+  "responses": {
+    "instances": {
+      "file": "raw/instances.jpg",
+      "sha256": "24fd5b285bd63540d904f2f24e9f4c46360147ac3de52103eecdb44b9f912d8e",
+      "source": "jaipur.jpg",
+      "prompt_key": "instances",
+      "provider": "Google Nano Banana 3",
+      "obtained": "2026-12-12",
+      "route": "Gemini Images, full-size JPEG, fresh chat",
+      "source_file": "Gemini_Generated_Image_362ecw362ecw362e.jpeg",
+      "changes": "Renamed only",
+      "part1_file": "raw/instances.jpg"
+    },
+    "referring": {
+      "file": "raw/referring.png",
+      "sha256": "9fbab9612ca7d4dd7577bb8c49d048873ca84272802db400b2dc54db662bc89d",
+      "source": "jaipur.jpg",
+      "prompt_key": "referring",
+      "provider": "gemini-nano-banana-3",
+      "obtained": "2026-12-12",
+      "utc": "2026-12-13T00:13:54.259600+00:00",
+      "route": "Gemini Interactions API, 1K PNG, high thinking, one request from Jupyter",
+      "changes": "Original PNG bytes. The notebook thresholds and aligns the mask and shows enlarged crops of the photograph and both predictions.",
+      "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "part1_file": "api-example/referring.png",
+      "record": "raw/referring.json"
+    },
+    "bicycle": {
+      "file": "raw/bicycle.png",
+      "sha256": "983f8a1fc645405c4785c4d808d3ba75ee7e296b231d34d767396b6766ba77c1",
+      "source": "bicycle.png",
+      "prompt_key": "bicycle",
+      "provider": "Google Nano Banana 3",
+      "obtained": "2026-12-12",
+      "route": "LearnOpenCV saved Interactions API result, December 2026, 1K transparent PNG",
+      "source_file": "cut_thin_01_0.png",
+      "changes": "Renamed only",
+      "part1_file": "raw/bicycle.png"
+    },
+    "hair": {
+      "file": "raw/hair.png",
+      "sha256": "1d5a4be4a74497227da1c168c6f41aaf24544d8d746b21d266df5f0e62fc75d5",
+      "source": "hair.png",
+      "prompt_key": "hair",
+      "provider": "Google Nano Banana 3",
+      "obtained": "2026-12-12 from the LearnOpenCV comparison archive",
+      "source_file": "cut_hair_01_0.png",
+      "route": "Saved Gemini Interactions API transparent 1K PNG, December 2026. The team notebook sent text then image without an explicit thinking level. The optional client uses high thinking and image then text.",
+      "changes": "Renamed only. The notebook analyzes the native alpha channel before any resizing.",
+      "part1_file": "raw/hair.png"
+    },
+    "logs_split": {
+      "file": "data/response.png",
+      "sha256": "08a6a042aa92de3fe9bde5a7f610d77871cb18506005110b6c56ddb6bf926f1c",
+      "source": "logs_split.png",
+      "prompt_key": "logs_split",
+      "provider": "gemini-nano-banana-3",
+      "obtained": "2026-12-12",
+      "utc": "2026-12-13T00:19:51.155070+00:00",
+      "route": "Gemini Interactions API in Jupyter, 1K PNG, high thinking, one request for each condition",
+      "changes": "Unmodified response PNG. Thresholds and probes apply only to analysis.",
+      "part1_file": "raw/logs_split.png",
+      "record": "data/run.json"
+    },
+    "dense": {
+      "file": "raw/dense.jpg",
+      "sha256": "040af7fc29eb068a07fba3fc403ad2aff6d0c8f084e56c8741efc403d6d75b53",
+      "source": "counters.png",
+      "prompt_key": "dense",
+      "provider": "Google Nano Banana 3",
+      "obtained": "2026-12-12",
+      "route": "Gemini Images, full-size JPEG, fresh chat",
+      "source_file": "Gemini_Generated_Image_f15yy0f15yy0f15y.jpeg",
+      "changes": "Renamed only",
+      "part1_file": "raw/dense.jpg"
+    },
+    "visible": {
+      "file": "data/visible.jpg",
+      "sha256": "7d777a087c46b46a3e4f3f8ec9695154ab53afd2ed7d9cac4f12f61740a8c383",
+      "source": "ring.png",
+      "prompt_key": "visible",
+      "provider": "Google Nano Banana 3",
+      "obtained": "2026-12-12",
+      "route": "Gemini Images, full-size JPEG, fresh chat",
+      "source_file": "Gemini_Generated_Image_xlz98sxlz98sxlz9.jpeg",
+      "changes": "Renamed only",
+      "part1_file": "raw/visible.jpg"
+    }
+  },
+  "credit": "CREDITS.md",
+  "probes": "Part 1 woodpile points were chosen before inference.",
+  "inputs": {
+    "batch.json": "f85cb62dd57d1d45bcbb624dda882ff011bf08d8194f070001209b0776d47fbd",
+    "data/bicycle.png": "e45517d973a18bf4408cc64d417f1ef1568d67381f840ca59e62ea26d5e80426",
+    "data/counters.png": "6a482ad9da54cb7799fcd6254ef144ad38bea51961cdb29c5554fa3cdd58eb6f",
+    "data/hair.png": "3114333a6e80112acd0f764510bcae08aed3ddf5021cf3e0cb4fd1045bcbe9e8",
+    "data/jaipur.jpg": "277694e0760bdc9a52380ab4fc60bbb52abc01a33bcbbbed0b19670c5e0a1acc",
+    "data/logs_split.png": "84907879d1b1056b38865a46198d8fb66729e66bc678bcd5f29b701bf95800ca",
+    "data/points.json": "85fcaad2cb9729835aa2e715bcf9f2243e691eaba313a8ab30a8bfe7caa0026c",
+    "data/response.png": "08a6a042aa92de3fe9bde5a7f610d77871cb18506005110b6c56ddb6bf926f1c",
+    "data/ring.png": "dfa0dd039b80a7ce88bf0acda14e47fb613466f909e9e83fe3c3e3ab5487359f",
+    "data/run.json": "14795cd45c0cffd4cd7ce6bb6bb056713da369d274178c85ae6292cd3f5faa34",
+    "data/visible.jpg": "7d777a087c46b46a3e4f3f8ec9695154ab53afd2ed7d9cac4f12f61740a8c383",
+    "data/visible.json": "9f051325957c67ea9828615d08200991918e494a80d0d4296837ca91ad963f40",
+    "raw/bicycle.png": "983f8a1fc645405c4785c4d808d3ba75ee7e296b231d34d767396b6766ba77c1",
+    "raw/dense.jpg": "040af7fc29eb068a07fba3fc403ad2aff6d0c8f084e56c8741efc403d6d75b53",
+    "raw/hair.png": "1d5a4be4a74497227da1c168c6f41aaf24544d8d746b21d266df5f0e62fc75d5",
+    "raw/instances.jpg": "24fd5b285bd63540d904f2f24e9f4c46360147ac3de52103eecdb44b9f912d8e",
+    "raw/referring.json": "0c78520aa849cd068095cab7f12383a02f485cb97de9a970acfdd5fce66dbc74",
+    "raw/referring.png": "9fbab9612ca7d4dd7577bb8c49d048873ca84272802db400b2dc54db662bc89d"
+  }
+}

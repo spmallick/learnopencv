@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review automatic annotations · LearnOpenCV</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:20px;width:min(100%,1320px);font:16px/1.5 system-ui;color:#152f42;background:#fafbf9}
+header,.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}header{border-bottom:2px solid #0d7864;padding-bottom:14px;margin-bottom:18px}h1{font-size:clamp(22px,3vw,32px);letter-spacing:-.04em;margin:0}h2{font-size:21px;margin:10px 0}main{display:grid;grid-template-columns:minmax(0,1fr) 295px;gap:22px}section,aside{min-width:0}select,button,input{font:inherit;max-width:100%}button,select{background:white;color:#17354b;border:1px solid #b9c8ca;border-radius:6px;padding:8px;cursor:pointer}button[aria-pressed=true],button.primary{background:#066756;color:white}button:disabled{opacity:.45}button:hover{border-color:#00665b}#frame{overflow:auto;max-height:74vh;background:#102539;margin:12px 0}canvas{display:block;width:100%;cursor:crosshair;touch-action:none}#credit,.note{font-size:13px;color:#4d6272;overflow-wrap:anywhere}#jobs{font-size:14px;margin:8px 0}a{color:#076a5a}#counts{color:#046959}#detail{font-variant-numeric:tabular-nums}#choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}#object,#photo{width:100%}aside{background:#eef4f1;padding:16px;border-radius:8px}label{display:inline-block;margin:6px 0}#note{width:100%;padding:7px}#warning{color:#934010}p{margin:10px 0}hr{border:0;border-top:1px solid #ccdadb;margin:16px 0}
+@media(max-width:820px){main{display:block}aside{margin-top:12px}body{padding:12px}button{padding:7px}#frame{max-height:56vh}}
+</style>
+<header><h1>Review automatic annotations</h1><span id="counts"></span><button id="save" class="primary">Save decisions</button></header>
+<main><section>
+<select id="photo" aria-label="Image"></select><div id="jobs"></div>
+<div class="bar"><div><button data-tool="view">View</button> <button data-tool="add">Add</button> <button data-tool="erase">Erase</button> <button id="undo">Undo</button></div><div><label><input type="checkbox" id="show" checked> Mask</label> <button id="zoom">Zoom 2×</button></div></div>
+<div id="frame"><canvas id="canvas"></canvas></div><div id="credit"></div></section>
+<aside><div class="bar"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+<h2 id="name"></h2><select id="object" aria-label="Proposal"></select><p id="detail"></p><p id="warning"></p>
+<label>Brush radius <input id="radius" type="range" min="1" max="22" value="5"></label>
+<div id="choices"><button data-state="accept">Accept</button><button data-state="flag">Flag</button><button data-state="reject">Reject</button><button data-state="pending">Pending</button></div>
+<label for="note">Review note</label><input id="note" maxlength="500">
+<hr><p class="note">Compare the mask with the photo. The box follows your edits. A brush stroke resets approval. Use the scrollbars when zoomed. Undo reverts the last stroke on this proposal.</p>
+<p class="note">Save before closing. This page starts fresh each time. The notebook imports accepted masks only and keeps them separate from complete labels. Check for missing objects too.</p>
+</aside></main>
+<script>
+const data=/*DATA*/, $=id=>document.getElementById(id), canvas=$('canvas'), ctx=canvas.getContext('2d');
+const rows=data.rows, pictures=data.images, edits=rows.map(r=>({id:r.id,status:'pending',note:'',changed:new Set(),area:r.area}));
+let current=-1, mask, source, mode='view', stroke=null, last=null, undo=[], zoom=false, ticket=0;
+const tools=[...document.querySelectorAll('[data-tool]')], states=[...document.querySelectorAll('[data-state]')];
+function tool(m){mode=m;for(const b of tools)b.setAttribute('aria-pressed',b.dataset.tool===mode)}
+function count(){$('counts').textContent=edits.filter(e=>e.status!=='pending').length+' of '+rows.length+' reviewed · '+edits.filter(e=>e.status==='accept').length+' accepted'}
+function state(value){
+ if(current<0)return; const e=edits[current]; e.status=value; count();
+ for(const b of states)b.setAttribute('aria-pressed',b.dataset.state===value);
+ $('object').selectedOptions[0].textContent='#'+e.id+' · '+rows[current].category+' · '+value;
+}
+function draw(){
+ if(!source)return;ctx.drawImage(source,0,0);if(current<0)return;
+ const w=canvas.width,h=canvas.height, pixels=ctx.getImageData(0,0,w,h), a=pixels.data;
+ let x0=w,y0=h,x1=-1,y1=-1,n=0;const show=$('show').checked;
+ for(let i=0;i<mask.length;i++)if(mask[i]){
+   const x=i%w,y=Math.floor(i/w);x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);n++;
+   if(show){a[i*4]*=.37;a[i*4+1]=a[i*4+1]*.37+151;a[i*4+2]=a[i*4+2]*.37+124}
+ }
+ if(show&&n){ctx.putImageData(pixels,0,0);ctx.lineWidth=3;ctx.strokeStyle='#ffda46';ctx.strokeRect(x0,y0,x1-x0+1,y1-y0+1)}
+ edits[current].area=n;$('detail').textContent=n.toLocaleString('en-US')+' pixels · '+(n?(x1-x0+1)+' × '+(y1-y0+1)+' box':'empty mask');
+ states[0].disabled=!n;$('undo').disabled=!undo.length;
+}
+function link(label,url){const a=document.createElement('a');a.textContent=label;if(/^https?:\/\//i.test(url)){a.href=url;a.target='_blank';a.rel='noopener'}return a}
+function choose(imageId,k){
+ const img=pictures[imageId], credit=img.credit, t=++ticket;
+ source=null;current=k;stroke=null;undo=[];tool('view');$('show').checked=true;
+ $('photo').value=String(imageId);$('object').replaceChildren();
+ rows.forEach((r,i)=>{if(r.image_id===imageId)$('object').add(new Option('#'+r.id+' · '+r.category+' · '+edits[i].status,i))});
+ $('jobs').textContent=data.jobs.filter(j=>j.image_id===imageId).map(j=>j.category+' · '+j.count+(j.count?'':' (check empty response)')).join('    /    ');
+ $('credit').replaceChildren(link(credit.creator,credit.source),' · ',link(credit.license,credit.url),' · '+credit.changes);
+ canvas.width=img.width;canvas.height=img.height;canvas.style.width='100%';zoom=false;$('zoom').textContent='Zoom 2×';
+ for(const b of [...states,...tools,$('object'),$('note'),$('undo')])b.disabled=k<0;
+ $('prev').disabled=k<=0;$('next').disabled=k<0||k===rows.length-1;
+ if(k>=0){
+  const r=rows[k],e=edits[k];$('object').value=String(k);$('name').textContent='#'+r.id+'  '+r.category;
+  $('note').value=e.note;$('warning').textContent='Original proposal · '+r.components+' connected region(s), '+r.overlap_pixels+' pixels shared with other masks.';
+  mask=new Uint8Array(canvas.width*canvas.height);
+  for(let n=0;n<r.runs.length;n+=2)mask.fill(1,r.runs[n],r.runs[n+1]);
+  for(const i of e.changed)mask[i]^=1;
+  state(e.status);$('undo').disabled=true;
+ }else{$('name').textContent='No proposals';$('detail').textContent='';$('warning').textContent='Check this image manually.';$('note').value=''}
+ const pic=new Image();pic.onload=()=>{if(t===ticket){source=pic;draw()}};pic.src=img.src;
+}
+function toggle(i){const s=edits[current].changed;mask[i]^=1;if(s.has(i))s.delete(i);else s.add(i)}
+function paint(e){
+ if(!stroke)return;const b=canvas.getBoundingClientRect(),w=canvas.width,h=canvas.height,r=+$('radius').value;
+ const x=(e.clientX-b.left)*w/b.width,y=(e.clientY-b.top)*h/b.height,[u,v]=last||[x,y];
+ const steps=Math.max(1,Math.ceil(Math.hypot(x-u,y-v)/r));
+ for(let t=1;t<=steps;t++){
+  const cx=Math.floor(u+(x-u)*t/steps),cy=Math.floor(v+(y-v)*t/steps);
+  for(let a=Math.max(0,cy-r);a<=Math.min(h-1,cy+r);a++)
+   for(let b=Math.max(0,cx-r);b<=Math.min(w-1,cx+r);b++){
+    const i=a*w+b;if((a-cy)**2+(b-cx)**2<=r*r&&mask[i]!==Number(mode==='add')){toggle(i);stroke.push(i)}
+   }
+ }
+ last=[x,y];if(stroke.length)state('pending');draw();
+}
+canvas.onpointerdown=e=>{if(current<0||mode==='view'||!source)return;canvas.setPointerCapture(e.pointerId);stroke=[];last=null;$('show').checked=true;paint(e)};
+canvas.onpointermove=paint;canvas.onpointercancel=canvas.onpointerup=()=>{if(stroke&&stroke.length)undo.push(stroke);stroke=null;draw()};
+$('undo').onclick=()=>{if(undo.length){undo.pop().forEach(toggle);state('pending');draw()}};
+$('zoom').onclick=()=>{zoom=!zoom;canvas.style.width=zoom?'200%':'100%';$('zoom').textContent=zoom?'Fit image':'Zoom 2×'};
+$('show').onchange=draw;for(const b of states)b.onclick=()=>state(b.dataset.state);for(const b of tools)b.onclick=()=>tool(b.dataset.tool);
+$('note').oninput=()=>edits[current].note=$('note').value;
+function go(i){if(rows[i])choose(rows[i].image_id,i)}
+$('prev').onclick=()=>go(current-1);$('next').onclick=()=>go(current+1);$('object').onchange=()=>go(+$('object').value);
+for(const [id,img] of Object.entries(pictures))$('photo').add(new Option(id+'  /  '+img.name,id));
+$('photo').onchange=()=>{let i=+$('photo').value;choose(i,rows.findIndex(r=>r.image_id===i))};
+$('save').onclick=()=>{
+ const decisions=edits.map(({changed,...e})=>({...e,toggle:Array.from(changed).sort((a,b)=>a-b)}));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({key:data.key,version:1,decisions})],{type:'application/json'}));a.download='batch-decisions.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+};
+count();$('photo').onchange();
+</script></html>
