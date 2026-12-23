@@ -1,0 +1,204 @@
+{
+  "categories": [
+    {
+      "id": 1,
+      "name": "person"
+    },
+    {
+      "id": 2,
+      "name": "bag"
+    },
+    {
+      "id": 3,
+      "name": "bicycle"
+    },
+    {
+      "id": 4,
+      "name": "log end"
+    },
+    {
+      "id": 5,
+      "name": "counter"
+    },
+    {
+      "id": 6,
+      "name": "ring"
+    }
+  ],
+  "images": [
+    {
+      "id": 1,
+      "file": "data/jaipur.jpg",
+      "credit": {
+        "creator": "Wolfgang Sauber",
+        "source": "https://commons.wikimedia.org/wiki/File:Jaipur_-_Verkehr_2.jpg",
+        "license": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "changes": "Resize, center crop to 1152 x 768, strip metadata, JPEG quality 94. Generated masks and annotations. All adaptations CC BY-SA 4.0. LearnOpenCV decoded Nano Banana 3 masks, overlaid labels and computed COCO annotations."
+      }
+    },
+    {
+      "id": 2,
+      "file": "data/bicycle.png",
+      "credit": {
+        "creator": "Robert Bye",
+        "source": "https://unsplash.com/photos/gray-fixie-bike-leaning-on-black-wall-tG36rvCeqng",
+        "license": "Unsplash License",
+        "url": "https://unsplash.com/license",
+        "changes": "Pillow RGB LANCZOS to 1024 x 683. Saved RGBA extraction, fresh part masks and derivatives. LearnOpenCV decoded Nano Banana 3 masks, overlaid labels and computed COCO annotations."
+      }
+    },
+    {
+      "id": 3,
+      "file": "data/hair.png",
+      "credit": {
+        "creator": "Ayo Ogunseinde",
+        "source": "https://unsplash.com/photos/woman-wearing-yellow-halter-top-whipping-hair-MLDQVQL_4_0",
+        "license": "Unsplash License",
+        "url": "https://unsplash.com/license",
+        "changes": "Recreated the team's 866 × 1024 RGB input using its documented Pillow Lanczos resize of the 2178 × 2576 JPEG. Stripped metadata. Displayed the returned matte, composited the RGBA pixels, highlighted the detail area and enlarged matching crops. LearnOpenCV decoded Nano Banana 3 masks, overlaid labels and computed COCO annotations."
+      }
+    },
+    {
+      "id": 4,
+      "file": "data/logs_split.png",
+      "credit": {
+        "creator": "Profpcde",
+        "source": "https://commons.wikimedia.org/wiki/File:Stack_of_spruce_logs_near_Wernigerode,_Germany_%E2%80%93_front_view_A.jpg",
+        "license": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes": "Resized to 1060 × 795 RGB PNG with Lanczos, removed metadata. Two blue strips added in logs_split.png. Paired test points and results added to the figures. LearnOpenCV decoded Nano Banana 3 masks, overlaid labels and computed COCO annotations."
+      }
+    },
+    {
+      "id": 5,
+      "file": "data/counters.png",
+      "credit": {
+        "creator": "LearnOpenCV",
+        "source": "controls.py, counters()",
+        "license": "LearnOpenCV original",
+        "url": "",
+        "changes": "LearnOpenCV generated the input and reference from drawing geometry. LearnOpenCV decoded Nano Banana 3 masks, overlaid labels and computed COCO annotations."
+      }
+    },
+    {
+      "id": 6,
+      "file": "data/ring.png",
+      "credit": {
+        "creator": "LearnOpenCV",
+        "source": "controls.py, ring()",
+        "license": "LearnOpenCV original",
+        "url": "",
+        "changes": "LearnOpenCV generated the input and reference from drawing geometry. LearnOpenCV decoded Nano Banana 3 masks, overlaid labels and computed COCO annotations."
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "task": "instances",
+      "image_id": 1,
+      "category_id": 1,
+      "response": "raw/instances.jpg",
+      "spec": {
+        "image": "jaipur.jpg",
+        "mode": "instances",
+        "classes": [
+          "person"
+        ],
+        "prompt": "[TASK: INSTANCE_SEGMENTATION] Segment every visible person individually, including passengers, riders and partially occluded people. Give each person a different bright solid color. Use the same color for all visible portions of one individual, including clothing, shoes and worn helmets. Exclude bags. Everything else solid black. Return only the aligned flat segmentation map with no text, gradients or outlines."
+      }
+    },
+    {
+      "task": "referring",
+      "image_id": 1,
+      "category_id": 2,
+      "response": "raw/referring.png",
+      "spec": {
+        "image": "jaipur.jpg",
+        "mode": "object",
+        "classes": [
+          "bag"
+        ],
+        "prompt": "Generate a binary segmentation mask of only the red and blue bag held by the passenger sitting behind the motorcyclist in the red shirt. Include only the visible bag. Solid white for the bag, pure black for everything else. Match the input frame. No other colors or text."
+      }
+    },
+    {
+      "task": "bicycle",
+      "image_id": 2,
+      "category_id": 3,
+      "response": "raw/bicycle.png",
+      "spec": {
+        "image": "bicycle.png",
+        "mode": "alpha",
+        "classes": [
+          "bicycle"
+        ],
+        "prompt": "Isolate the bicycle from this photo onto a transparent background. Keep the full original canvas size and keep the object at its exact original pixel position. Do not change, retouch or redraw the object."
+      }
+    },
+    {
+      "task": "hair",
+      "image_id": 3,
+      "category_id": 1,
+      "response": "raw/hair.png",
+      "spec": {
+        "image": "hair.png",
+        "mode": "alpha",
+        "classes": [
+          "woman"
+        ],
+        "prompt": "Isolate the woman from this photo onto a transparent background. Keep the full original canvas size and keep the object at its exact original pixel position. Do not change, retouch or redraw the object."
+      }
+    },
+    {
+      "task": "logs_split",
+      "image_id": 4,
+      "category_id": 4,
+      "response": "data/response.png",
+      "spec": {
+        "image": "logs_split.png",
+        "mode": "instances",
+        "classes": [
+          "log end"
+        ],
+        "prompt": "Generate a flat instance segmentation map of the flat sawn end face of each individual log in this woodpile. Give each physical object its own unique, bright, solid RGB color. Never reuse a color on different objects. If an object is partly hidden, use the SAME color on all visible pieces of that object, even when those pieces are disconnected. Label only visible pixels. Keep any foreground barrier completely black. Also use pure black for the sides of logs, surrounding bark, gaps, twigs and other objects. Match the input frame exactly. No text, shading, outlines or legend.",
+        "discovery": {
+          "minimum": 0.0006,
+          "separation": 24
+        }
+      }
+    },
+    {
+      "task": "dense",
+      "image_id": 5,
+      "category_id": 5,
+      "response": "raw/dense.jpg",
+      "spec": {
+        "image": "counters.png",
+        "mode": "instances",
+        "classes": [
+          "counter"
+        ],
+        "prompt": "Generate a flat instance segmentation map. Fill every individual orange disk with its own unique, distinct bright solid color. Never reuse a color. Fill everything else with solid black. Preserve the exact image dimensions and shapes. No labels, outlines or shading.",
+        "discovery": {
+          "minimum": 0.002,
+          "separation": 16
+        }
+      }
+    },
+    {
+      "task": "visible",
+      "image_id": 6,
+      "category_id": 6,
+      "response": "data/visible.jpg",
+      "spec": {
+        "image": "ring.png",
+        "mode": "object",
+        "classes": [
+          "ring"
+        ],
+        "prompt": "Generate a binary segmentation mask for only the visible orange portions of the ring. Leave the occluding blue bar black. Use solid white for the target and pure black everywhere else. Preserve the exact canvas, scale and location. No text or outlines."
+      }
+    }
+  ]
+}
