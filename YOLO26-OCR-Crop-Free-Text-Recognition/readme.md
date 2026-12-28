@@ -1,21 +1,19 @@
-
 # Ultralytics YOLO26-OCR: A Hands-On Guide to Crop-Free OCR
 
-This folder contains the notebook and assets for the LearnOpenCV blog post [Ultralytics YOLO26-OCR: A Hands-On Guide to Crop-Free OCR](https://learnopencv.com/yolo26-ocr/). <!-- UPDATE this link once the post is published -->
+This folder contains the notebook and assets for the LearnOpenCV blog post [Ultralytics YOLO26-OCR: A Hands-On Guide to Crop-Free OCR](https://learnopencv.com/ultralytics-yolo26-ocr-a-hands-on-guide-to-crop-free-ocr/).
 
 YOLO26-OCR is Ultralytics' unified, crop-free text reader: one model finds the words and reads them in a single pass, across nine writing systems, with no separate detector or per-language switch. In this post we run it on twelve real photos and documents, step through the five model sizes, read a PDF and a short video, and export the model for CPU and GPU. Everything runs in a free Colab notebook.
 
-<!-- THUMBNAIL: host the featured image in this folder, then update the filename below -->
 <p align="center">
-  <a href="https://learnopencv.com/yolo26-ocr/">
+  <a href="https://learnopencv.com/ultralytics-yolo26-ocr-a-hands-on-guide-to-crop-free-ocr/">
     <img src="yolo26-ocr-featured.webp" alt="Ultralytics YOLO26-OCR" width="900">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://learnopencv.com/yolo26-ocr/"><img src="https://img.shields.io/badge/Read%20the%20Blog-087EA4?style=for-the-badge" alt="Read the Blog"></a>
+  <a href="https://learnopencv.com/ultralytics-yolo26-ocr-a-hands-on-guide-to-crop-free-ocr/"><img src="https://img.shields.io/badge/Read%20the%20Blog-087EA4?style=for-the-badge" alt="Read the Blog"></a>
   &nbsp;
-  <a href="https://colab.research.google.com/github/spmallick/learnopencv/blob/master/YOLO26-OCR/YOLO26_OCR_Tutorial.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"></a>
+  <a href="https://colab.research.google.com/github/spmallick/learnopencv/blob/master/YOLO26-OCR-Crop-Free-Text-Recognition/YOLO26_OCR_Tutorial.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"></a>
 </p>
 
 ## Run it
