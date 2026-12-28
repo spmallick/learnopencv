@@ -30,6 +30,7 @@ This repository contains code for Computer Vision, Deep learning, and AI researc
 
 | Blog Post | Code|
 | ------------- |:-------------|
+| [Ultralytics YOLO26-OCR: A Hands-On Guide to Crop-Free OCR](https://learnopencv.com/ultralytics-yolo26-ocr-a-hands-on-guide-to-crop-free-ocr/) | [Code](https://github.com/spmallick/learnopencv/tree/master/YOLO26-OCR-Crop-Free-Text-Recognition) |
 | [Nano Banana 3 for Automatic Annotation](https://learnopencv.com/nano-banana-3-automatic-annotation/) | [Code](https://github.com/spmallick/learnopencv/tree/master/Nano-Banana-3-Mask-Review) |
 | [RF-DETR Keypoint vs YOLO26 Pose: An Independent Test](https://learnopencv.com/rf-detr-keypoint-vs-yolo26-pose/) | [Code](https://github.com/spmallick/learnopencv/tree/master/RF-DETR-Keypoint-vs-YOLO26-Pose) |
 | [Image Segmentation with Nano Banana 3](https://learnopencv.com/nano-banana-3-image-segmentation/) | [Code](https://github.com/spmallick/learnopencv/tree/master/Nano-Banana-3-Image-Segmentation) |
