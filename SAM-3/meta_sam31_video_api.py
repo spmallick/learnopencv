@@ -23,7 +23,7 @@ from meta_sam_parser import (
     video_segmentation_format,
 )
 from openai import AsyncOpenAI
-from PIL import Image
+import png
 
 
 def summarize_masks(result, output_dir: Path | None = None) -> list[dict]:
@@ -66,10 +66,13 @@ def summarize_masks(result, output_dir: Path | None = None) -> list[dict]:
         if output_dir is not None:
             # Use a local sequence for filenames; preserve the API IDs in JSON.
             filename = f"mask-{len(summaries):06d}.png"
-            image = Image.frombytes(
-                "L", (record.mask.width, record.mask.height), raster
-            ).point(lambda value: value * 255)
-            image.save(output_dir / filename)
+            # The parser supplies one byte per pixel. Map its 0/1 values to
+            # full-contrast grayscale without changing the crop or row order.
+            pixels = bytes(raster).translate(bytes.maketrans(b"\x01", b"\xff"))
+            writer = png.Writer(width=record.mask.width, height=record.mask.height,
+                                greyscale=True, bitdepth=8)
+            with (output_dir / filename).open("wb") as stream:
+                writer.write_array(stream, pixels)
             row["mask_file"] = filename
         summaries.append(row)
 
