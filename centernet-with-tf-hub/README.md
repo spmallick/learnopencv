@@ -17,7 +17,7 @@ pip install -U pip
 pip install -r requirements.txt
 ```
 
-Tested with Python 3.12.x.
+Tested with Python 3.12 on Linux. Run the cells in the [CenterNet notebook](CenterNet-with-TF-Hub.ipynb) in order. KaggleHub downloads the original [ResNet-101](https://www.kaggle.com/models/tensorflow/centernet-resnet/TensorFlow2/101v1-fpn-512x512) and [Hourglass-104](https://www.kaggle.com/models/tensorflow/centernet-hourglass/TensorFlow2/512x512) models on the first run. TensorFlow 2.20 loads the cached SavedModels directly. Allow about 1 GB for the model downloads and additional space for the extracted files.
 
 
 
