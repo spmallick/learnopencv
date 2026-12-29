@@ -10,7 +10,7 @@ It is part of the LearnOpenCV blog post - [Integrating ADAS with Keypoint Featur
 
 ### Environment Setup
 
-Tested with Python 3.12.x. Create a fresh virtual environment and install the validated dependencies before running the project:
+We tested Python 3.12 with PyTorch 2.13.0, torchvision 0.28.0 and TensorBoard 2.20.0 on Linux. For a GPU, choose [PyTorch wheels](https://pytorch.org/get-started/locally/) that match your driver before installing the requirements. Run these commands from the project folder.
 
 ```shell script
 python3 -m venv .venv
@@ -21,15 +21,16 @@ cd sfa
 ```
 
 ### Dataset Visualization
-To visualize 3D point clouds with 3-dimensional bounding boxes, run the following commends: 
+The following examples start in the `sfa` directory. Dataset visualization and training need the separate KITTI object detection data. To view the point clouds and 3D boxes, run this command.
 
 ```shell script
-cd sfa/data_process
+cd data_process
 python kitti_dataset.py
+cd ..
 ```
 
 ### Inference
-There is an instance of a pre-trained model in this repository. You can use it to run inference: 
+The test script and both demos use the bundled `../checkpoints/fpn_resnet_18/Model_fpn_resnet_18_epoch_300.pth` checkpoint by default. The test script needs the KITTI testing images, calibration files and point clouds. Use `--no_cuda` for CPU inference. To save the displayed frames, add `--save_test_output` and set `--output_format` to `image` or `video`.
 
 ```shell script
 python test.py --gpu_idx 0 --peak_thresh 0.2

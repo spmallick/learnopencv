@@ -75,6 +75,15 @@ def create_lr_scheduler(optimizer, configs):
     return lr_scheduler
 
 
+def _plain_config(value):
+    """Keep checkpoint metadata compatible with restricted PyTorch loading."""
+    if isinstance(value, dict):
+        return {key: _plain_config(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return type(value)(_plain_config(item) for item in value)
+    return value
+
+
 def get_saved_state(model, optimizer, lr_scheduler, epoch, configs):
     """Get the information to save with checkpoints"""
     if hasattr(model, 'module'):
@@ -83,7 +92,7 @@ def get_saved_state(model, optimizer, lr_scheduler, epoch, configs):
         model_state_dict = model.state_dict()
     utils_state_dict = {
         'epoch': epoch,
-        'configs': configs,
+        'configs': _plain_config(configs),
         'optimizer': copy.deepcopy(optimizer.state_dict()),
         'lr_scheduler': copy.deepcopy(lr_scheduler.state_dict())
     }
