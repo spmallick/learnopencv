@@ -1,39 +1,29 @@
+from functools import lru_cache
+
 import cv2
 import mediapipe as mp
 import numpy as np
 
+from .mp_models import model_bytes
+
+
+@lru_cache(maxsize=1)
+def _segmenter():
+    base = mp.tasks.BaseOptions(model_asset_buffer=model_bytes("selfie_segmenter_landscape.tflite"))
+    options = mp.tasks.vision.ImageSegmenterOptions(
+        base_options=base, output_confidence_masks=True, output_category_mask=False
+    )
+    return mp.tasks.vision.ImageSegmenter.create_from_options(options)
+
 
 def background_blur(image):
-    """
-    Args:
-        image: frame captured by camera
-
-    Returns:
-        The image with a blurred background
-    """
-    mp_selfie_segmentation = mp.solutions.selfie_segmentation
-    with mp_selfie_segmentation.SelfieSegmentation(
-            model_selection=1) as selfie_segmentation:
-        # Convert Image to RGB from BGR
-        image = cv2.cvtColor(cv2.flip(image, 1), cv2.COLOR_BGR2RGB)
-        # Make image readable before processing to increase the performance
-        image.flags.writeable = False
-
-        results = selfie_segmentation.process(image)
-        image.flags.writeable = True
-        # Convert Image to BGR from RGB
-        image = cv2.cvtColor(image, cv2.COLOR_RGB2BGR)
-        # Add a joint bilateral filter
-        mask = cv2.ximgproc.jointBilateralFilter(np.uint8(results.segmentation_mask),
-                                                 image,
-                                                 15, 5, 5)
-        # Create a condition for blurring the background
-        condition = np.stack(
-            (results.segmentation_mask,) * 3, axis=-1) > 0.1
-
-        # Remove map the image on blurred background
-        output_image = np.where(condition, image, mask)
-
-        # Flip the output
-        output_image = cv2.flip(output_image, 1)
-    return output_image
+    """Keep foreground pixels sharp and blur the background of a BGR image."""
+    mirrored = cv2.flip(image, 1)
+    rgb = cv2.cvtColor(mirrored, cv2.COLOR_BGR2RGB)
+    result = _segmenter().segment(mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb))
+    # The landscape selfie model returns one foreground probability per pixel.
+    confidence = result.confidence_masks[0].numpy_view().reshape(mirrored.shape[:2])
+    guide = np.uint8(np.clip(confidence, 0, 1) * 255)
+    blurred = cv2.ximgproc.jointBilateralFilter(guide, mirrored, 15, 5, 5)
+    composite = np.where(confidence[:, :, None] > 0.1, mirrored, blurred)
+    return cv2.flip(composite, 1)
