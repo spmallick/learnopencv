@@ -1,3 +1,6 @@
+# Load EasyOCR's OpenCV codecs before Decord loads its bundled libraries.
+# On Linux the opposite order can prevent OpenCV from reading saved PNGs.
+import easyocr
 from PIL import Image
 from llava.model.builder import load_pretrained_model
 from llava.mm_utils import get_model_name_from_path, process_images, tokenizer_image_token
@@ -11,7 +14,6 @@ import numpy as np
 import json
 from tqdm import tqdm
 import os
-import easyocr
 from tools.rag_retriever_dynamic import retrieve_documents_with_dynamic
 import re
 import ast
