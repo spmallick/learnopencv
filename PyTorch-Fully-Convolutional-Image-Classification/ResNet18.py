@@ -26,7 +26,7 @@ img_t = transform(img)
 batch_t = torch.unsqueeze(img_t, 0)
 
 # First, load the model
-resnet = models.resnet18(pretrained=True)
+resnet = models.resnet18(weights=models.ResNet18_Weights.IMAGENET1K_V1)
 summary(resnet, (3, 224,224))
 
 # Second, put the network in eval mode
