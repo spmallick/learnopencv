@@ -1,6 +1,6 @@
-numpy
-pandas==1.2.1
+numpy<2
+pandas>=1.2.1,<3
 tqdm
 Pillow
-scipy==1.1.0
+matplotlib
 imageio
