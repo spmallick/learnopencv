@@ -70,10 +70,8 @@ def main(args):
     if utils.is_main_process():
         # passing argparse config with hyperparameters
         tensorboard.args = vars(args)
-        # init wandb using config and experiment name
-        wandb.init(config=vars(args), name=tensorboard.name)
-        # enable tensorboard sync
-        wandb.init(sync_tensorboard=True)
+        # Configure TensorBoard synchronization when creating the run.
+        wandb.init(config=vars(args), name=tensorboard.name, sync_tensorboard=True)
     # ### END OF OUR CODE ###
 
     device = torch.device(args.device)
@@ -109,8 +107,10 @@ def main(args):
         collate_fn=utils.collate_fn)
 
     print("Creating model")
-    model = torchvision.models.detection.__dict__[args.model](num_classes=num_classes,
-                                                              pretrained=args.pretrained)
+    factory = getattr(torchvision.models.detection, args.model)
+    # Keep the original COCO weights when training starts from a pretrained detector.
+    weights = torchvision.models.get_model_weights(factory).COCO_V1 if args.pretrained else None
+    model = factory(num_classes=num_classes, weights=weights)
     model.to(device)
 
     model_without_ddp = model
@@ -126,7 +126,7 @@ def main(args):
     lr_scheduler = torch.optim.lr_scheduler.MultiStepLR(optimizer, milestones=args.lr_steps, gamma=args.lr_gamma)
 
     if args.resume:
-        checkpoint = torch.load(args.resume, map_location='cpu')
+        checkpoint = utils.load_training_checkpoint(args.resume)
         model_without_ddp.load_state_dict(checkpoint['model'])
         optimizer.load_state_dict(checkpoint['optimizer'])
         lr_scheduler.load_state_dict(checkpoint['lr_scheduler'])
@@ -148,7 +148,7 @@ def main(args):
                 'model': model_without_ddp.state_dict(),
                 'optimizer': optimizer.state_dict(),
                 'lr_scheduler': lr_scheduler.state_dict(),
-                'args': args,
+                'args': vars(args),
                 'epoch': epoch},
                 os.path.join(args.output_dir, 'model_{}.pth'.format(epoch)))
 
@@ -168,7 +168,7 @@ if __name__ == "__main__":
     parser.add_argument('--data-path', default='/datasets01/COCO/022719/', help='dataset')
     parser.add_argument('--dataset', default='coco', help='dataset')
     parser.add_argument('--model', default='maskrcnn_resnet50_fpn', help='model')
-    parser.add_argument('--device', default='cuda', help='device')
+    parser.add_argument('--device', default='cuda' if torch.cuda.is_available() else 'cpu', help='device')
     parser.add_argument('-b', '--batch-size', default=2, type=int,
                         help='images per gpu, the total batch size is $NGPU x batch_size')
     parser.add_argument('--epochs', default=26, type=int, metavar='N',

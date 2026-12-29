@@ -107,7 +107,8 @@ def evaluate(model, data_loader, device):
         images = list(img.to(device) for img in images)
         targets = [{k: v.to(device) for k, v in t.items()} for t in targets]
 
-        torch.cuda.synchronize()
+        if device.type == "cuda":
+            torch.cuda.synchronize(device)
         model_time = time.time()
         outputs = model(images)
 
