@@ -53,20 +53,20 @@ image_dim = int(np.prod(image_shape))
 def generator(image_dim):
     
     inputs = keras.Input(shape=(100,), name='input_layer')
-    x = layers.Dense(128, kernel_initializer=tf.keras.initializers.he_uniform, name='dense_1')(inputs)
+    x = layers.Dense(128, kernel_initializer=tf.keras.initializers.HeUniform(), name='dense_1')(inputs)
     #print(x.dtype)
     x = layers.LeakyReLU(0.2, name='leaky_relu_1')(x)
-    x = layers.Dense(256, kernel_initializer=tf.keras.initializers.he_uniform, name='dense_2')(x) 
+    x = layers.Dense(256, kernel_initializer=tf.keras.initializers.HeUniform(), name='dense_2')(x)
     x = layers.BatchNormalization(momentum=0.1,  epsilon=0.8, name='bn_1')(x)
     x = layers.LeakyReLU(0.2, name='leaky_relu_2')(x)
-    x = layers.Dense(512, kernel_initializer=tf.keras.initializers.he_uniform, name='dense_3')(x) 
+    x = layers.Dense(512, kernel_initializer=tf.keras.initializers.HeUniform(), name='dense_3')(x)
     x = layers.BatchNormalization(momentum=0.1,  epsilon=0.8, name='bn_2')(x)
     x = layers.LeakyReLU(0.2, name='leaky_relu_3')(x)
-    x = layers.Dense(1024, kernel_initializer=tf.keras.initializers.he_uniform,  name='dense_4')(x) 
+    x = layers.Dense(1024, kernel_initializer=tf.keras.initializers.HeUniform(),  name='dense_4')(x)
     x = layers.BatchNormalization(momentum=0.1,  epsilon=0.8, name='bn_3')(x)
     x = layers.LeakyReLU(0.2, name='leaky_relu_4')(x)
-    x = layers.Dense(image_dim, kernel_initializer=tf.keras.initializers.he_uniform, activation='tanh',  name='dense_5')(x) 
-    outputs = tf.reshape(x, [-1, args.img_size, args.img_size, args.channels], name='Reshape_Layer')
+    x = layers.Dense(image_dim, kernel_initializer=tf.keras.initializers.HeUniform(), activation='tanh',  name='dense_5')(x)
+    outputs = layers.Reshape((args.img_size, args.img_size, args.channels), name='Reshape_Layer')(x)
     model = tf.keras.Model(inputs, outputs, name="Generator")
     return model
 
@@ -76,12 +76,12 @@ generator.summary()
 
 def discriminator():
     inputs = keras.Input(shape=(args.img_size, args.img_size, args.channels), name='input_layer')
-    input = tf.reshape(inputs, [-1, image_dim], name='reshape_layer')
-    x = layers.Dense(512, kernel_initializer=tf.keras.initializers.he_uniform, name='dense_1')(input)
+    input = layers.Flatten(name='reshape_layer')(inputs)
+    x = layers.Dense(512, kernel_initializer=tf.keras.initializers.HeUniform(), name='dense_1')(input)
     x = layers.LeakyReLU(0.2, name='leaky_relu_1')(x)
-    x = layers.Dense(256, kernel_initializer=tf.keras.initializers.he_uniform, name='dense_2')(x) 
+    x = layers.Dense(256, kernel_initializer=tf.keras.initializers.HeUniform(), name='dense_2')(x)
     x = layers.LeakyReLU(0.2, name='leaky_relu_2')(x)
-    outputs = layers.Dense(1, kernel_initializer=tf.keras.initializers.he_uniform, activation='sigmoid', name='dense_3') (x) 
+    outputs = layers.Dense(1, kernel_initializer=tf.keras.initializers.HeUniform(), activation='sigmoid', name='dense_3') (x)
     model = tf.keras.Model(inputs, outputs, name="Discriminator")
     return model
 
@@ -104,8 +104,8 @@ def discriminator_loss(real_output, fake_output):
     #print(total_loss)
     return total_loss
 
-generator_optimizer = tf.keras.optimizers.Adam(lr = args.lr, beta_1 = args.b1, beta_2 = args.b2 )
-discriminator_optimizer = tf.keras.optimizers.Adam(lr = args.lr, beta_1 = args.b2, beta_2 = args.b2 )
+generator_optimizer = tf.keras.optimizers.Adam(learning_rate = args.lr, beta_1 = args.b1, beta_2 = args.b2 )
+discriminator_optimizer = tf.keras.optimizers.Adam(learning_rate = args.lr, beta_1 = args.b1, beta_2 = args.b2 )
 
 # Notice the use of `tf.function`
 # This annotation causes the function to be "compiled".
@@ -157,8 +157,8 @@ def train(dataset, epochs):
                               epoch + 1,
                               seed)
 
-    # Save the model every 15 epochs
-    if (epoch + 1) % 15 == 0:
+    # Save every 15 epochs and after the final epoch
+    if (epoch + 1) % 15 == 0 or epoch + 1 == epochs:
       checkpoint.save(file_prefix = checkpoint_prefix)
 
     print ('Time for epoch {} is {} sec'.format(epoch + 1, time.time()-start))

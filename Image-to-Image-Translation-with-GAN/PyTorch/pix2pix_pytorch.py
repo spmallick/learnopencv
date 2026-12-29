@@ -21,7 +21,9 @@ from torch.utils.tensorboard import SummaryWriter
 from torchsummary import summary
 
 import os
-os.environ['CUDA_VISIBLE_DEVICES'] = '0, 4,5,6,7'
+
+os.makedirs('torch/images', exist_ok=True)
+os.makedirs('torch/training_weights', exist_ok=True)
 
 IMG_WIDTH = 256
 IMG_HEIGHT = 256

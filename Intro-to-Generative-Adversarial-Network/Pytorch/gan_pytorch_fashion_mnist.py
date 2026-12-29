@@ -61,7 +61,12 @@ device = resolve_device()
 train_transform = transforms.Compose([
     transforms.ToTensor(),
     transforms.Normalize([0.5], [0.5])])
-train_dataset = datasets.FashionMNIST(root='./data/', train=True, transform=train_transform, download=True)
+# The HTTPS mirror serves the original files checked by Torchvision.
+class FashionMNIST(datasets.FashionMNIST):
+    mirrors = ["https://storage.googleapis.com/tensorflow/tf-keras-datasets/"]
+
+
+train_dataset = FashionMNIST(root='./data/', train=True, transform=train_transform, download=True)
 train_loader = torch.utils.data.DataLoader(dataset=train_dataset, batch_size=args.batch_size, shuffle=True)
 
 image_shape = (args.channels, args.img_size, args.img_size)

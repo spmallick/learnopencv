@@ -7,12 +7,14 @@ import tensorflow as tf
 from tensorflow.keras import layers
 import matplotlib.pyplot as plt
 
-os.environ['CUDA_VISIBLE_DEVICES'] = '0'
+
+os.makedirs('dcgan/tf/images', exist_ok=True)
+os.makedirs('dcgan/tf/training_weights', exist_ok=True)
 
 img_height, img_width = 64, 64
 batch_size = 128
 
-train_ds = tf.keras.preprocessing.image_dataset_from_directory(
+train_ds = tf.keras.utils.image_dataset_from_directory(
   '../dcgan/anime',
   image_size=(img_height, img_width),
   batch_size=batch_size,
@@ -35,7 +37,7 @@ AUTOTUNE = tf.data.experimental.AUTOTUNE
 
 train_ds = train_ds.cache().shuffle(1000).prefetch(buffer_size=AUTOTUNE)
 
-normalization_layer = layers.experimental.preprocessing.Rescaling(scale= 1./127.5, offset=-1)
+normalization_layer = layers.Rescaling(scale= 1./127.5, offset=-1)
 
 normalized_ds = train_ds.map(lambda x: normalization_layer(x))
 image_batch = next(iter(normalized_ds))
@@ -133,8 +135,8 @@ def discriminator_loss(label, output):
     return disc_loss
 
 learning_rate = 0.0002 
-generator_optimizer = tf.keras.optimizers.Adam(lr = 0.0002, beta_1 = 0.5, beta_2 = 0.999 )
-discriminator_optimizer = tf.keras.optimizers.Adam(lr = 0.0002, beta_1 = 0.5, beta_2 = 0.999 )
+generator_optimizer = tf.keras.optimizers.Adam(learning_rate = 0.0002, beta_1 = 0.5, beta_2 = 0.999 )
+discriminator_optimizer = tf.keras.optimizers.Adam(learning_rate = 0.0002, beta_1 = 0.5, beta_2 = 0.999 )
 
 num_examples_to_generate = 25
 # We will reuse this seed overtime to visualize progress
@@ -204,10 +206,10 @@ def train(dataset, epochs):
                               epoch + 1,
                               seed)
 
-        # Save the model every 15 epochs
-        if (epoch + 1) % 15 == 0:
-            generator.save_weights('dcgan/tf/training_weights/gen_'+ str(epoch)+'.h5')
-            discriminator.save_weights('dcgan/tf/training_weights/disc_'+ str(epoch)+'.h5')    
+        # Save every 15 epochs and after the final epoch
+        if (epoch + 1) % 15 == 0 or epoch + 1 == epochs:
+            generator.save_weights('dcgan/tf/training_weights/gen_'+ str(epoch)+'.weights.h5')
+            discriminator.save_weights('dcgan/tf/training_weights/disc_'+ str(epoch)+'.weights.h5')
         print ('Time for epoch {} is {} sec'.format(epoch + 1, time.time()-start))
 
     # Generate after the final epoch

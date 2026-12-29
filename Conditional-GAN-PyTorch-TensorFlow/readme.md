@@ -14,7 +14,9 @@ pip install -U pip
 pip install -r requirements.txt
 ```
 
-The PyTorch script now falls back to CPU automatically when the installed CUDA build does not support the available GPU.
+Use separate Python processes or notebook kernels for PyTorch and TensorFlow. On Linux with CUDA, importing Torchvision after TensorFlow in the same process can crash the interpreter. Restart the kernel before switching frameworks. Keras 3 saves new weight files with the `.weights.h5` suffix.
+
+The PyTorch script falls back to CPU automatically when the installed CUDA build does not support the available GPU.
 
 ## Directory Structure
 
