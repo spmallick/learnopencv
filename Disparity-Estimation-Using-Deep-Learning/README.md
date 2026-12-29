@@ -11,7 +11,7 @@ You can also [Open the Notebook on Google Colab](https://colab.research.google.c
 
 ## Requirements if you are running on local system
 ```
-pip install requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ---
