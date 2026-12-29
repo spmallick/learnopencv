@@ -15,7 +15,9 @@
 
 ## Local Setup
 
-Tested with Python 3.12.x.
+Use Python 3.12 and run the notebook from this directory. The data download cell uses `wget` and `unrar`. Skip it if the UCF50 class folders are already in `UCF50/`. Install Graphviz for the optional model diagram.
+
+The prediction cells accept local MP4s in `Youtube_Videos/` named after the sample video IDs. To work offline, supply `8u0qjmHIOcE.mp4`, `ceRjxW4MpOY.mp4`, `ayI-e3cJM-0.mp4`, `XqqpZS0c1K0.mp4` and `WHBu6iePxKc.mp4`. For missing files, yt-dlp needs network access and may require a supported JavaScript runtime. Only download videos you have permission to use.
 
 ```bash
 python3 -m venv .venv

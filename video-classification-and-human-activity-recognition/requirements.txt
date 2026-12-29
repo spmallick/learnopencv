@@ -1,11 +1,12 @@
-# Requires Python 3.12.x
-tensorflow==2.16.1
-numpy==1.26.4
+# Python 3.12. The network video helper is optional for local MP4 files.
+tensorflow==2.20.0
+numpy==2.2.6
 opencv-contrib-python==4.11.0.86
 scikit-learn==1.5.0
 matplotlib==3.9.2
-urllib3==2.5.0
-pafy==0.5.5
+urllib3==2.8.1
 moviepy==1.0.3
 imageio-ffmpeg==0.6.0
-youtube_dl
+yt-dlp[default]==2026.12.12
+pydot>=3,<5
+ipykernel>=6,<8
