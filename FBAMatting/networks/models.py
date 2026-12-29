@@ -18,7 +18,7 @@ def build_model(args):
     model = MattingModule(net_encoder, net_decoder)
 
     if args.weights != "default":
-        sd = torch.load(args.weights)
+        sd = torch.load(args.weights, map_location="cpu", weights_only=True)
         model.load_state_dict(sd, strict=True)
 
     return model
