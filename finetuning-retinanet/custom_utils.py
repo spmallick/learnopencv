@@ -117,7 +117,7 @@ def show_tranformed_image(train_loader):
                 boxes = targets[i]["boxes"].cpu().numpy().astype(np.int32)
                 labels = targets[i]["labels"].cpu().numpy().astype(np.int32)
                 sample = images[i].permute(1, 2, 0).cpu().numpy()
-                sample = cv2.cvtColor(sample, cv2.COLOR_RGB2BGR)
+                sample = cv2.cvtColor((sample * 255).clip(0, 255).astype(np.uint8), cv2.COLOR_RGB2BGR)
 
                 for box_num, box in enumerate(boxes):
                     cv2.rectangle(sample, (box[0], box[1]), (box[2], box[3]), (0, 0, 255), 2)
@@ -130,9 +130,14 @@ def show_tranformed_image(train_loader):
                         (0, 0, 255),
                         2,
                     )
-                cv2.imshow("Transformed image", sample)
-                cv2.waitKey(0)
-                cv2.destroyAllWindows()
+                # Albumentations uses headless OpenCV. Matplotlib can show the
+                # same RGB preview without depending on an OpenCV GUI build.
+                figure, axis = plt.subplots()
+                axis.imshow(cv2.cvtColor(sample, cv2.COLOR_BGR2RGB))
+                axis.set_title("Transformed image")
+                axis.axis("off")
+                plt.show()
+                plt.close(figure)
 
 
 def save_model(epoch, model, optimizer):

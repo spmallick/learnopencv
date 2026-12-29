@@ -1,6 +1,14 @@
 # Requires Python 3.12.x
-opencv-python==4.11.0.86
-torch==2.8.0
-torchvision==0.23.0
-torchaudio==2.8.0
-gradio==6.7.0
+opencv-python-headless==4.11.0.86
+torch==2.13.0
+torchvision==0.28.0
+gradio==6.34.0
+numpy==1.26.4
+albumentations==1.4.24
+matplotlib>=3.8,<3.11
+torchmetrics
+pycocotools
+onnx==1.22.0
+onnxruntime
+onnxscript>=0.5,<1
+tqdm==4.70.2

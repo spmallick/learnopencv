@@ -7,8 +7,8 @@ import argparse
 import numpy as np
 from tqdm.auto import tqdm
 
-from model import create_model
-from config import NUM_CLASSES, DEVICE, CLASSES
+from model import load_inference_model
+from config import DEVICE, CLASSES
 
 # ----------------------------------
 # Argument parsing
@@ -44,10 +44,7 @@ COLORS = np.random.uniform(0, 255, size=(len(CLASSES), 3))
 # ----------------------------------
 # Load Model
 # ----------------------------------
-model = create_model(num_classes=NUM_CLASSES)
-checkpoint = torch.load("outputs/best_model_79.pth", map_location=DEVICE)
-model.load_state_dict(checkpoint["model_state_dict"])
-model.to(DEVICE).eval()
+model = load_inference_model()
 
 # ----------------------------------
 # Gather video files
