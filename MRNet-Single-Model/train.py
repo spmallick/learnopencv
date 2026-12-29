@@ -24,7 +24,7 @@ def train(config : dict):
     
     print('Starting to Train Model...')
 
-    train_loader, val_loader, train_wts, val_wts = load_data(config['task'])
+    train_loader, val_loader, train_wts, val_wts = load_data(config['task'], num_workers=config.get('num_workers', 11))
 
     print('Initializing Model...')
     model = MRnet()
@@ -44,7 +44,7 @@ def train(config : dict):
     print('Setup the Optimizer')
     optimizer = torch.optim.Adam(model.parameters(), lr=config['lr'], weight_decay=config['weight_decay'])
     scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
-            optimizer, patience=3, factor=.3, threshold=1e-4, verbose=True)
+            optimizer, patience=3, factor=.3, threshold=1e-4)
     
     starting_epoch = config['starting_epoch']
     num_epochs = config['max_epoch']
@@ -59,6 +59,9 @@ def train(config : dict):
 
     writer = SummaryWriter(comment='lr={} task={}'.format(config['lr'], config['task']))
     t_start_training = time.time()
+
+    if config['save_model']:
+        os.makedirs(os.path.join('weights', config['task']), exist_ok=True)
 
     for epoch in range(starting_epoch, num_epochs):
 

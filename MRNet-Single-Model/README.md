@@ -11,37 +11,37 @@ For details about the dataset and the competition, refer to https://stanfordmlgr
 
 [<img src="https://learnopencv.com/wp-content/uploads/2022/07/download-button-e1657285155454.png" alt="download" width="200">](https://www.dropbox.com/sh/0jy7h1b4yj1elgn/AAAnStaGub3S4vJF9Blm8mtta?dl=1)
 
-<!-- # Install dependencies
-1. `pip install git+https://github.com/ncullen93/torchsample`
-2. `pip install nibabel`
-3. `pip install sklearn`
-4. `pip install pandas`
-
-Install other dependencies as per requirement -->
-
 # Installation and Getting Started
-1. Clone the repository.
 
-2. Set up the python(3.7) environment. I prefer conda. Given below is how to create a conda environment by the name `mrnet`
-```Shell
-$ conda create -n mrnet python=3.7
-$ conda activate mrnet
-```   
-Make sure you are always inside the `mrnet` environment while working with this project.
+1. Open the `MRNet-Single-Model` directory in a LearnOpenCV checkout.
 
-3. Install dependencies. (You might want to select your virtual environment first)
-```Shell
-$ pip install -r requirements.txt
-```    
+2. Create and activate a Python 3.12 environment.
 
-4. Download the dataset (~5.7 GB), and put `train` and `valid` folders along with all the the `.csv` files inside `images` folder at root directory. 
+```shell
+python3.12 -m venv .venv
+source .venv/bin/activate
+```
+
+3. Install the dependencies. The first run downloads the original ImageNet
+   weights for AlexNet through torchvision. For GPU training, install the
+   matching [PyTorch and torchvision builds](https://pytorch.org/get-started/previous-versions/)
+   for your CUDA installation before installing the requirements.
+
+```shell
+python -m pip install -r requirements.txt
+```
+
+   Run the dataset checks with `python -m unittest discover -s tests -v`. These checks
+   use generated arrays and need no MRI data or model downloads.
+
+4. Download the dataset (~5.7 GB), and put `train` and `valid` folders along with all the `.csv` files inside `images` folder at the root of this project.
 ```Shell
   images/
       train/
           axial/
           sagittal/
           coronal/
-      val/
+      valid/
           axial/
           sagittal/
           coronal/
@@ -53,15 +53,14 @@ $ pip install -r requirements.txt
       valid-meniscus.csv
 ```      
 
-5. Make a new folder called `weights` at root directory, and inside the `weights` folder create three more folders namely `acl`, `abnormal` and `meniscus`.
-```Shell
-$ mkdir weights
-$ cd weights
-$ mkdir abnormal meniscus acl
-$ cd ..
-```      
+5. The trainer creates the task directory under `weights/` when checkpoint
+   saving is enabled.
 
-6. All the hyperparameters are defined in `config.py` file. Feel free to play around those. Especially change the `task` to train on different diseases.
+6. Choose the task and training settings in `config.py`. The data loader uses
+   one study per batch. It applies the same random rotation, translation and
+   horizontal flip to all slices in a plane. Validation uses the center crop
+   and normalization alone. Increase `num_workers` from zero to enable
+   parallel data loading.
 
 7. Now finally run the training using `python train.py`. All the logs for tensorboard will be stored in the `runs` directory at the root of the project.
 

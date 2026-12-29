@@ -1,13 +1,13 @@
 # Download and put data here
 
-Download the dataset (~5.7 GB), and put `train` and `valid` folders along with all the the `.csv` files inside `images` folder at root directory. 
+Download the dataset (~5.7 GB), and put `train` and `valid` folders along with all the `.csv` files inside `images` folder at the root of this project.
 ```Shell
   images/
       train/
           axial/
           sagittal/
           coronal/
-      val/
+      valid/
           axial/
           sagittal/
           coronal/
