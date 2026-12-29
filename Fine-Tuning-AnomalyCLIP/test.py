@@ -43,7 +43,10 @@ def test(args):
 
     AnomalyCLIP_parameters = {"Prompt_length": args.n_ctx, "learnabel_text_embedding_depth": args.depth, "learnabel_text_embedding_length": args.t_n_ctx}
     
-    model, _ = AnomalyCLIP_lib.load("ViT-L/14@336px", device=device, design_details = AnomalyCLIP_parameters)
+    model, _ = AnomalyCLIP_lib.load(
+        "ViT-L/14@336px", device=device, design_details=AnomalyCLIP_parameters,
+        download_root=os.environ.get("CLIP_CACHE") or os.path.expanduser("~/.cache/clip"),
+    )
     model.eval()
 
     preprocess, target_transform = get_transform(args)
@@ -68,7 +71,7 @@ def test(args):
 
     print("shubham")
     prompt_learner = AnomalyCLIP_PromptLearner(model.to("cpu"), AnomalyCLIP_parameters)
-    checkpoint = torch.load(args.checkpoint_path)
+    checkpoint = torch.load(args.checkpoint_path, map_location=device, weights_only=True)
     prompt_learner.load_state_dict(checkpoint["prompt_learner"])
     prompt_learner.to(device)
     model.to(device)

@@ -6,5 +6,12 @@ timm
 torch
 # torchsummary==1.5.1
 torchvision
-tqdm==4.65.0
+tqdm==4.70.2
+ftfy
+opencv-python-headless
+packaging
+pandas
+regex
+tabulate
+thop
 dash-table

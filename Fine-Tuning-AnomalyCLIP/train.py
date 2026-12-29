@@ -29,7 +29,10 @@ def train(args):
 
     AnomalyCLIP_parameters = {"Prompt_length": args.n_ctx, "learnabel_text_embedding_depth": args.depth, "learnabel_text_embedding_length": args.t_n_ctx}
 
-    model, _ = AnomalyCLIP_lib.load("ViT-L/14@336px", device=device, design_details = AnomalyCLIP_parameters)
+    model, _ = AnomalyCLIP_lib.load(
+        "ViT-L/14@336px", device=device, design_details=AnomalyCLIP_parameters,
+        download_root=os.environ.get("CLIP_CACHE") or os.path.expanduser("~/.cache/clip"),
+    )
     model.eval()
 
     train_data = Dataset(root=args.train_data_path, transform=preprocess, target_transform=target_transform, dataset_name = args.dataset)
@@ -61,7 +64,7 @@ def train(args):
             image = items['img'].to(device)
             label =  items['anomaly']
 
-            gt = items['img_mask'].squeeze().to(device)
+            gt = items['img_mask'].squeeze(1).to(device)
             gt[gt > 0.5] = 1
             gt[gt <= 0.5] = 0
 
@@ -81,7 +84,7 @@ def train(args):
             # Apply DPAM surgery
             text_probs = image_features.unsqueeze(1) @ text_features.permute(0, 2, 1)
             text_probs = text_probs[:, 0, ...]/0.07
-            image_loss = F.cross_entropy(text_probs.squeeze(), label.long().cuda())
+            image_loss = F.cross_entropy(text_probs.reshape(-1, 2), label.to(device, dtype=torch.long))
             image_loss_list.append(image_loss.item())
             #########################################################################
             similarity_map_list = []
