@@ -30,7 +30,7 @@ def display_colorsp(images):
 # Create application title and file uploader widget.
 st.title("Thresholding using OpenCV")
 
-exp = st.expander('', expanded=True)
+exp = st.expander('Image and threshold settings', expanded=True)
 col = exp.columns(2)
 
 st.sidebar.header('COLORSPACES')
@@ -47,9 +47,12 @@ colorsp = col[1].selectbox('Select Colorspace', ('Gray', 'Blue', 'Green',
 
 if img_file_buffer is not None:
 
-	raw_bytes = np.asarray(bytearray(img_file_buffer.read()), dtype=np.uint8)
+	raw_bytes = np.frombuffer(img_file_buffer.getvalue(), dtype=np.uint8)
 	# Loads image in a BGR channel order.
-	image = cv2.imdecode(raw_bytes, cv2.IMREAD_COLOR)
+	image = cv2.imdecode(raw_bytes, cv2.IMREAD_COLOR) if raw_bytes.size else None
+	if image is None:
+		st.error("Choose a readable PNG or JPEG image.")
+		st.stop()
 
 	# Or use PIL Image (which uses an RGB channel order)
 	# image = np.array(Image.open(img_file_buffer))
