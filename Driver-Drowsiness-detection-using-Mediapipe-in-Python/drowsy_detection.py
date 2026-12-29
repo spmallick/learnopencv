@@ -2,7 +2,14 @@ import cv2
 import time
 import numpy as np
 import mediapipe as mp
-from mediapipe.python.solutions.drawing_utils import _normalized_to_pixel_coordinates as denormalize_coordinates
+from mp_models import model_bytes
+
+
+def denormalize_coordinates(x, y, width, height):
+    """Map normalized landmarks to zero-based pixel coordinates."""
+    if not (0 <= x <= 1 and 0 <= y <= 1):
+        return None
+    return min(int(x * width), width - 1), min(int(y * height), height - 1)
 
 
 def get_mediapipe_app(
@@ -10,16 +17,23 @@ def get_mediapipe_app(
     refine_landmarks=True,
     min_detection_confidence=0.5,
     min_tracking_confidence=0.5,
+    *,
+    video=False,
 ):
-    """Initialize and return Mediapipe FaceMesh Solution Graph object"""
-    face_mesh = mp.solutions.face_mesh.FaceMesh(
-        max_num_faces=max_num_faces,
-        refine_landmarks=refine_landmarks,
-        min_detection_confidence=min_detection_confidence,
+    """Create a Face Landmarker for still images or a sequence of video frames.
+
+    The current model always includes iris landmarks. The refine_landmarks
+    argument is retained for callers of the original tutorial.
+    """
+    vision = mp.tasks.vision
+    options = vision.FaceLandmarkerOptions(
+        base_options=mp.tasks.BaseOptions(model_asset_buffer=model_bytes("face_landmarker.task")),
+        running_mode=vision.RunningMode.VIDEO if video else vision.RunningMode.IMAGE,
+        num_faces=max_num_faces,
+        min_face_detection_confidence=min_detection_confidence,
         min_tracking_confidence=min_tracking_confidence,
     )
-
-    return face_mesh
+    return vision.FaceLandmarker.create_from_options(options)
 
 
 def distance(point_1, point_2):
@@ -107,8 +121,9 @@ class VideoFrameHandler:
         self.RED = (0, 0, 255)  # BGR
         self.GREEN = (0, 255, 0)  # BGR
 
-        # Initializing Mediapipe FaceMesh solution pipeline
-        self.facemesh_model = get_mediapipe_app()
+        # Track a single face across successive video frames.
+        self.facemesh_model = get_mediapipe_app(video=True)
+        self._timestamp_ms = -1
 
         # For tracking counters and sharing states in and out of callbacks.
         self.state_tracker = {
@@ -134,18 +149,24 @@ class VideoFrameHandler:
             indicate if the alarm should be played or not.
         """
 
-        # To improve performance,
-        # mark the frame as not writeable to pass by reference.
-        frame.flags.writeable = False
+        # The decoder supplies BGR. MediaPipe expects an RGB image and our
+        # overlay needs a writable copy, even if the input is read-only.
+        rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+        frame = frame.copy()
         frame_h, frame_w, _ = frame.shape
 
         DROWSY_TIME_txt_pos = (10, int(frame_h // 2 * 1.7))
         ALM_txt_pos = (10, int(frame_h // 2 * 1.85))
 
-        results = self.facemesh_model.process(frame)
+        # VIDEO mode requires strictly increasing timestamps, including on
+        # fast replays that deliver two frames within one millisecond.
+        self._timestamp_ms = max(self._timestamp_ms + 1, time.monotonic_ns() // 1_000_000)
+        results = self.facemesh_model.detect_for_video(
+            mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb), self._timestamp_ms
+        )
 
-        if results.multi_face_landmarks:
-            landmarks = results.multi_face_landmarks[0].landmark
+        if results.face_landmarks:
+            landmarks = results.face_landmarks[0]
             EAR, coordinates = calculate_avg_ear(landmarks, self.eye_idxs["left"], self.eye_idxs["right"], frame_w, frame_h)
             frame = plot_eye_landmarks(frame, coordinates[0], coordinates[1], self.state_tracker["COLOR"])
 
