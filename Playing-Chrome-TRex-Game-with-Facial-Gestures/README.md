@@ -1,10 +1,8 @@
-# Playing Chromes's Dino with OpenCV
+# Playing Chrome's Dino with OpenCV
 
-You can access the Tutorial for this repo [here]().
+[Playing Chrome's Dino with OpenCV](https://learnopencv.com/playing-chromes-t-rex-game-with-facial-gestures/)
 
-[Playing Chromes's Dino with OpenCV](https://learnopencv.com/playing-chromes-t-rex-game-with-facial-gestures/)
-
-If you're unable to install dlib by doing `pip install dlib` then you should do: `pip install dlib==19.21.1`
+Use Python 3.12 and a graphical desktop with Tk support. Install CMake and a C++ compiler for the dlib build, then run `python -m pip install -r requirements.txt`. Open the notebook from this directory using that environment. Put the extracted [68-point landmark model](https://dlib.net/files/shape_predictor_68_face_landmarks.dat.bz2) in `model/shape_predictor_68_face_landmarks.dat` before calibration. The [dlib example](https://dlib.net/face_landmark_detection.py.html) explains the dataset licensing restrictions on commercial use.
 
 ---
 
