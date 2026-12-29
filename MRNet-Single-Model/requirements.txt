@@ -1,5 +1,6 @@
 # Tested on Python 3.12. Install the matching PyTorch build for your device.
 torch==2.13.0
+setuptools==84.2.1
 torchvision==0.28.0
 numpy==1.26.4
 pandas==2.2.3

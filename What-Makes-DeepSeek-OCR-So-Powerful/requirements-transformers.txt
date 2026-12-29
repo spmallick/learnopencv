@@ -1,6 +1,7 @@
 # Python 3.12, for the two Transformers notebooks. Install CUDA PyTorch first.
 # Use a separate environment for the vLLM notebook.
 torch==2.13.0
+setuptools==84.2.1
 torchvision==0.28.0
 # Both pinned model implementations import LlamaFlashAttention2 from this API.
 transformers==4.46.3

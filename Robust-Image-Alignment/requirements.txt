@@ -1,6 +1,7 @@
 # OpenCV 5.1.0 is built separately; do not install a second cv2 package.
 numpy==2.4.2
 torch==2.13.0
+setuptools==84.2.1
 torchvision==0.28.0
 kornia==0.8.2
 kornia_rs==0.2.0

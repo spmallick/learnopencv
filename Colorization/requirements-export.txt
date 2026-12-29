@@ -2,3 +2,4 @@ ipython==9.11.0
 onnx==1.22.0
 scikit-image==0.26.0
 torch==2.13.0
+setuptools==84.2.1

@@ -5,6 +5,7 @@ keras==3.16.0
 tensorflow-datasets==4.9.10
 importlib-resources
 torch==2.13.0
+setuptools==84.2.1
 torchsummary==1.5.1
 torchvision==0.28.0
 matplotlib
