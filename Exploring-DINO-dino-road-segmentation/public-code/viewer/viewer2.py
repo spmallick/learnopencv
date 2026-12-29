@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 import numpy as np
 from anue_labels import labels
-from scipy.misc import imread
+from PIL import Image
 import glob
 from argparse import ArgumentParser
 import random
@@ -55,8 +55,11 @@ import time
 def view_image_label_pair(image_path, label_path):
 
     # image_path = label_path.replace('gtFine', 'leftImg8bit').replace('_labelids','')
-    label_mask = imread(label_path)
-    image = imread(image_path)
+    # Preserve palette indices as class IDs when the label PNG has a palette.
+    with Image.open(label_path) as label:
+        label_mask = np.array(label)
+    with Image.open(image_path) as photo:
+        image = np.array(photo.convert("RGB") if photo.mode == "P" else photo)
     imgs = [image]
     imgs.append(get_image(label_mask,2))
 

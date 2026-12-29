@@ -59,7 +59,7 @@ datasets
 Run the following commands:
 
 ```
-pip3 install requirements.txt
+python3 -m pip install -r requirements.txt
 chmod +x domain_adaptation/source/prep_all.sh
 ./domain_adaptation/source/prep_all.sh
 ```
