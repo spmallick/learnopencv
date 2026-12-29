@@ -7,6 +7,27 @@ This repository contains notebooks for running inference on images using DeepSee
 
 [<img src="https://learnopencv.com/wp-content/uploads/2022/07/download-button-e1657285155454.png" alt="download" width="200">](https://www.dropbox.com/scl/fo/a3qb7ue9calbv5ast0m53/AHQzBU1asmeyCgUD9I-BEUA?rlkey=48or23ma4oz4a6k3jw50ushlp&st=44cpp2zo&dl=1)
 
+### Running the two Transformers notebooks
+
+Use a new Python 3.12 environment with an NVIDIA GPU and a compatible driver. From this folder, install the CUDA 12.6 wheels first. These commands use [uv](https://docs.astral.sh/uv/).
+
+```bash
+uv venv --python 3.12 .venv
+source .venv/bin/activate
+uv pip install --index-url https://download.pytorch.org/whl/cu126 torch==2.13.0 torchvision==0.28.0
+uv pip install -r requirements-transformers.txt
+uv pip check
+jupyter lab
+```
+
+On Windows, activate the environment in PowerShell with `.\.venv\Scripts\Activate.ps1` instead of the `source` command. Open either `Deepseek-OCR-transformer.ipynb` or `Deepseek-OCR-Q4-transformer.ipynb`. Shut down the first kernel before switching models to free GPU memory. Keep the vLLM example in a separate environment.
+
+The notebooks download the [original model](https://huggingface.co/deepseek-ai/DeepSeek-OCR/tree/9f30c71f441d010e5429c532364a86705536c53a) or a [4-bit conversion](https://huggingface.co/Jalea96/DeepSeek-OCR-bnb-4bit-NF4/tree/67154c793a4f82f7e68df248df2d180c84e945e3). Both use standard attention unless a compatible FlashAttention 2 installation passes a CUDA check. A wheel built for another PyTorch release can fail to load. The standard path works without the extension.
+
+Set each `image_file` to a trusted local image. The example paths point to `../../tasks/github-readme.png`, `ocr.png`, `table.png` and `multi-page-pdf.png` in the same external folder. Supply those files or edit the paths. Choose a separate `output_path` for each result you want to keep. The model saves Markdown and an annotated image, and repeated runs can overwrite them. Recorded notebook outputs are from the original examples.
+
+**Run only in an isolated environment with trusted documents.** Both snapshots execute Python code from the pinned revision. Their output formatting code evaluates generated expressions. The model imports an API from [Transformers 4.46.3](https://huggingface.co/deepseek-ai/DeepSeek-OCR#model-usage), which has outstanding security advisories. Keep credentials and sensitive data out of this environment.
+
 ---
 
 <p align="center">
