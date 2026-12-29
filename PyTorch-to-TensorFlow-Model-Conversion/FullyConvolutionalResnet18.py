@@ -8,12 +8,13 @@ os.environ.setdefault("TF_USE_LEGACY_KERAS", "1")
 import cv2
 import numpy as np
 import onnx
-import tensorflow as tf
-import torch
-from albumentations import Compose, Normalize
-from onnx2keras import onnx_to_keras
 
+# Load Torchvision's native operators before TensorFlow initializes its runtime.
+import torch
 from PyTorchFullyConvolutionalResnet18 import FullyConvolutionalResnet18
+
+import tensorflow as tf
+from onnx2keras import onnx_to_keras
 
 
 def converted_fully_convolutional_resnet18(
@@ -62,16 +63,11 @@ if __name__ == "__main__":
     original_image = cv2.imread("camel.jpg")
     image = cv2.cvtColor(original_image, cv2.COLOR_BGR2RGB)
 
-    # Normalize the input exactly like the pretrained ResNet18 expects.
-    transform = Compose(
-        [
-            Normalize(
-                mean=(0.485, 0.456, 0.406),
-                std=(0.229, 0.224, 0.225),
-            ),
-        ],
-    )
-    image = transform(image=image)["image"]
+    # Use the ImageNet RGB normalization from the pretrained ResNet weights.
+    # Apply the scale in pixel space so each channel matches the uint8 transform.
+    mean = np.array([0.485, 0.456, 0.406], dtype=np.float32) * 255.0
+    inv_std = 1.0 / (np.array([0.229, 0.224, 0.225], dtype=np.float32) * 255.0)
+    image = (image.astype(np.float32) - mean) * inv_std
 
     # TensorFlow inference uses NHWC while the exported PyTorch model expects
     # NCHW, so keep both layouts.
@@ -114,7 +110,7 @@ if __name__ == "__main__":
         score_map, (original_image.shape[1], original_image.shape[0]),
     )
 
-    # Binarize the score map and recover a bounding box from the largest blob.
+    # Binarize the score map and recover a bounding box from the first external contour.
     _, score_map_for_contours = cv2.threshold(
         score_map, 0.25, 1, type=cv2.THRESH_BINARY,
     )
