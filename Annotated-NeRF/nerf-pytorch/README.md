@@ -11,16 +11,15 @@ This project is a faithful PyTorch implementation of [NeRF](http://www.matthewta
 ## Installation
 
 ```
-git clone https://github.com/yenchenlin/nerf-pytorch.git
-cd nerf-pytorch
-pip install -r requirements.txt
+# From Annotated-NeRF/nerf-pytorch in the LearnOpenCV checkout
+python -m pip install -r requirements.txt
 ```
 
 <details>
   <summary> Dependencies (click to expand) </summary>
   
   ## Dependencies
-  - PyTorch 1.4
+  - PyTorch 2.13.0 and Torchvision 0.28.0
   - matplotlib
   - numpy
   - imageio
