@@ -1,6 +1,17 @@
 # Fine-Tuning AnomalyCLIP: Class-Agnostic Zero-Shot Anomaly Detection
 
-This repository contains 8 python scripts which basically has to be replaced with the corresponding files present in the official github repository of AnomalyCLIP official implementation. 
+These scripts extend [AnomalyCLIP](https://github.com/zqhang/AnomalyCLIP/tree/3911738c0867544f545a076ad78f3f11d9ecbfdf). To use the tested setup, copy this folder's Python files into that checkout, keeping its `AnomalyCLIP_lib`, `dataset.py`, `utils.py`, `prompt_ensemble.py`, `loss.py` and `visualization.py`. Use this folder's `requirements.txt` in a clean Python 3.12 environment with a matching PyTorch and Torchvision installation. The CPU and CUDA checks used PyTorch 2.13.0 and Torchvision 0.28.0.
+
+That upstream revision still uses `from pkg_resources import packaging`. Replace that line with `import packaging.version` in its `prompt_ensemble.py` and `AnomalyCLIP_lib/model_load.py` to use current packaging tools. The scripts look for the official `ViT-L-14-336px.pt` in `~/.cache/clip`. Set `CLIP_CACHE` to use a different directory.
+
+Run the Python scripts from the assembled checkout. Set `TRAIN_DIR` and `EVAL_DIR` to the absolute paths of **separate** datasets. Each needs a `meta.json` with entries under `test.thyroid`, the default key read by the upstream loader even when called by `train.py`. Keep the evaluation examples out of the training folder.
+
+```shell
+python train.py --train_data_path "$TRAIN_DIR" --save_path ./checkpoint --features_list 24 --batch_size 2 --epoch 1 --save_freq 1
+python test.py --data_path "$EVAL_DIR" --checkpoint_path ./checkpoint/epoch_1.pth --save_path ./results --features_list 24
+```
+
+The shell scripts and `tn3k.py` contain example paths that need to be changed for your machine.
 
 
 It is part of the LearnOpenCV blog post - [Fine-Tuning AnomalyCLIP: Class-Agnostic Zero-Shot Anomaly Detection](https://learnopencv.com/fine-tuning-anomalyclip-medical-anomaly-clip/).
