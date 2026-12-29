@@ -12,6 +12,8 @@
 pip install -r requirements.txt
 ```
 
+Use Python 3.12. On first use the example downloads the [MediaPipe Face Landmarker model](https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task) from Google and verifies its SHA-256 checksum. For offline use, put `face_landmarker.task` in `~/.cache/learnopencv/mediapipe` or set `MEDIAPIPE_MODEL_DIR` to the directory containing it.
+
 ## Run Script
 ```
 python apply_filter.py
