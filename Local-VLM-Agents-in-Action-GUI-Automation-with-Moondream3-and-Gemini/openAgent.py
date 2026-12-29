@@ -287,7 +287,10 @@ if __name__ == "__main__":
     model_name = "moondream/moondream3-preview"
     moondream = AutoModelForCausalLM.from_pretrained(
         model_name,
+        # Load the model code and weights from the same upstream revision.
+        revision="5112966d1a723413b1c9a1e8bea272b72e647b35",
         trust_remote_code=True,
+        use_safetensors=True,
         dtype=torch.bfloat16,
         device_map={"": "cuda"}
     )
