@@ -9,9 +9,26 @@ This is an application built to show how human action classification can be done
 
 2D pose estimation is done using Facebook AI Research's Detectron2. A LSTM model is used to classify actions from 2D pose estimation output from a sequence of consecutive frames on a video. 
 
-We also provide the colab notebook: [![](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1mr3wJUeS1mFJVgMoo3TgnyMSmwPtwCvR?usp=sharing)
+[Run the app in Colab](https://colab.research.google.com/github/spmallick/learnopencv/blob/master/Human-Action-Recognition-Using-Detectron2-And-Lstm/human_action_classification.ipynb) or [train the LSTM](https://colab.research.google.com/github/spmallick/learnopencv/blob/master/Human-Action-Recognition-Using-Detectron2-And-Lstm/lstm_train.ipynb).
 
-The Python requirements in this folder were refreshed and validated with Python 3.12.x for the LSTM training components. Detectron2 is still a separate install and is not bundled in `requirements.txt`.
+## Installation
+
+From this folder, create a Python 3.12 environment. For NVIDIA GPUs, choose [PyTorch wheels](https://pytorch.org/get-started/locally/) compatible with your driver for torch 2.13.0 and torchvision 0.28.0 before installing the requirements.
+
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+LSTM training and evaluation use PyTorch Lightning 2.6.6. Only the video application needs Detectron2. Build it after installing PyTorch using a compatible C++ compiler and, for GPU builds, the CUDA toolkit.
+
+```sh
+python -m pip install wheel
+python -m pip install --no-build-isolation git+https://github.com/facebookresearch/detectron2.git@8b61e102e7708427e039ecd9691bf159f4d34e5d
+```
+
+We tested training on macOS CPU and Linux with CUDA 12.6 PyTorch wheels. We tested the full video application on Linux with an NVIDIA GPU.
  
 
 ## LSTM training
@@ -28,7 +45,13 @@ Model classifies the action into 6 categories
 - WAVING_1HAND
 - CLAPPING_HANDS
 
-Speciality about this app is that we are using pytorch libraries for both Pose Detection and LSTM. Detectron2 is written using pytorch. Our LSTM model is built using pytorch and is trained using pytorch-lightining. pytorch-lightning makes the training code very easy and concise.
+Download and extract the [pose dataset](https://drive.usercontent.google.com/download?id=1IuZlyNjg6DMQE3iaO1Px6h1yLKgatynt&export=download). Each example has 32 frames. After dropping the neck point and reordering the joints, each frame contains 17 pairs of coordinates. To check the setup with one epoch, run the following command.
+
+```sh
+python -m src.train -d ./RNN-HAR-2D-Pose-database --epochs 1
+```
+
+Omit `--epochs 1` for the full 400-epoch schedule with early stopping. The best validation checkpoint is written under `lightning_logs/version_*/checkpoints`.
 
 We have trained our LSTM model and have saved the best model at *models/saved_model.ckpt*, same is used in the application for inferencing when you run the application. 
 
@@ -43,8 +66,7 @@ Validation Accuracy <br/>
 
 ## Running the application
 
-You need a machine with GPU to run our application. So, the easy way to run the application is to run it on google colab. Use the google colab notebook provided below to run the application. 
-Open a browser with the application url you got while running the notebook.
+From this folder, run `python app.py` and open [the local application](http://127.0.0.1:5000/). The first run downloads the Detectron2 keypoint model. The app selects a CUDA device when available. CPU inference is slower. In Colab, use the embedded application in the notebook.
 
 You will see two options to do action classification
 1. You can upload your own input video and click on 'Submit' botton to see the action classification results. If you are uploading your own video, make sure that video has a single person in it and is performing one of 6 the actions mentioned above. Also make sure that to upload a small video snippet, otherwise it might be very slow to process.

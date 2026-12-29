@@ -1,5 +1,8 @@
 import os
 import time
+from importlib.resources import files
+
+import torch
 
 from flask import Flask
 from flask import render_template, Response, request, send_from_directory, flash, url_for
@@ -10,33 +13,37 @@ from src.lstm import ActionClassificationLSTM
 from src.video_analyzer import analyse_video, stream_video
 
 # import some common Detectron2 utilities
-from detectron2 import model_zoo
 from detectron2.engine import DefaultPredictor
 from detectron2.config import get_cfg
 
 app = Flask(__name__)
-UPLOAD_FOLDER = './'
+# Flask resolves relative download paths against the module directory.
+# OpenCV writes to the working directory, so give Flask the same absolute path.
+UPLOAD_FOLDER = os.getcwd()
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
-app.secret_key = "secret key"
+app.secret_key = os.urandom(32)
 
 
 start = time.time()
 # obtain detectron2's default config
 cfg = get_cfg()
-# load the pre trained model from Detectron2 model zoo
-cfg.merge_from_file(model_zoo.get_config_file("COCO-Keypoints/keypoint_rcnn_R_50_FPN_3x.yaml"))
-# set confidence threshold for this model
+# Read the bundled model-zoo YAML directly. This avoids the removed
+# pkg_resources dependency in Detectron2's model_zoo helper.
+config_dir = files("detectron2") / "model_zoo" / "configs" / "COCO-Keypoints"
+cfg.merge_from_file(str(config_dir / "keypoint_rcnn_R_50_FPN_3x.yaml"))
 cfg.MODEL.ROI_HEADS.SCORE_THRESH_TEST = 0.5
-# load model weights
-cfg.MODEL.WEIGHTS = model_zoo.get_checkpoint_url("COCO-Keypoints/keypoint_rcnn_R_50_FPN_3x.yaml")
+cfg.MODEL.DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
+cfg.MODEL.WEIGHTS = (
+    "https://dl.fbaipublicfiles.com/detectron2/COCO-Keypoints/"
+    "keypoint_rcnn_R_50_FPN_3x/137849621/model_final_a6e10b.pkl"
+)
 # create the predictor for pose estimation using the config
 pose_detector = DefaultPredictor(cfg)
 model_load_done = time.time()
 print("Detectron model loaded in ", model_load_done - start)
 
 # Load pretrained LSTM model from checkpoint file
-lstm_classifier = ActionClassificationLSTM.load_from_checkpoint("models/saved_model.ckpt")
-lstm_classifier.eval()
+lstm_classifier = ActionClassificationLSTM.load_for_inference("models/saved_model.ckpt")
 
 
 class DataObject():
@@ -74,7 +81,7 @@ def upload():
         if checkFileType(video_file.filename):
             filename = secure_filename(video_file.filename)
             print("filename", filename)
-            # save file to /static/uploads
+            # Save the uploaded video alongside the analysis output.
             filepath = os.path.join(app.config['UPLOAD_FOLDER'], filename)
             print("filepath", filepath)
             video_file.save(filepath)
@@ -111,8 +118,7 @@ def get_analyzed_file(filename):
 
 @app.route('/result_video/<filename>')
 def get_result_video(filename):
-    stream = stream_video("{}res_{}".format(
-        app.config['UPLOAD_FOLDER'], filename))
+    stream = stream_video(os.path.join(app.config['UPLOAD_FOLDER'], "res_{}".format(filename)))
     return Response(stream, mimetype='multipart/x-mixed-replace; boundary=frame')
 
 
@@ -124,4 +130,4 @@ def analyze(filename):
 
 
 if __name__ == '__main__':
-    app.run(debug=True, use_reloader=True)
+    app.run()

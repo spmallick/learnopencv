@@ -4,9 +4,7 @@ from .utils import filter_persons, draw_keypoints
 from .lstm import WINDOW_SIZE
 import time
 
-import numpy as np
 import torch
-import torch.nn.functional as F
 
 LABELS = {
     0: "JUMPING",
@@ -60,39 +58,25 @@ def analyse_video(pose_detector, lstm_classifier, video_path):
             # predict pose estimation on the frame
             outputs = pose_detector(frame)
             # filter the outputs with a good confidence score
-            persons, pIndicies = filter_persons(outputs)
+            persons, indices = filter_persons(outputs)
             if len(persons) >= 1:
                 # pick only pose estimation results of the first person.
                 # actually, we expect only one person to be present in the video.
-                p = persons[0]
-                # draw the body joints on the person body
-                draw_keypoints(p, img)
-                # input feature array for lstm
-                features = []
-                # add pose estimate results to the feature array
-                for i, row in enumerate(p):
-                    features.append(row[0])
-                    features.append(row[1])
+                person = persons[indices[0]]
+                # OpenCV draws at integer pixels. The classifier needs the original
+                # floating-point coordinates, so round only the drawing copy.
+                points = person[:, :2]
+                draw_keypoints(points.round().int().tolist(), img)
+                features = points.reshape(-1)
 
-                # append the feature array into the buffer
-                # not that max buffer size is 32 and buffer_window operates in a sliding window fashion
-                if len(buffer_window) < WINDOW_SIZE:
-                    buffer_window.append(features)
-                else:
-                    # convert input to tensor
-                    model_input = torch.Tensor(np.array(buffer_window, dtype=np.float32))
-                    # add extra dimension
-                    model_input = torch.unsqueeze(model_input, dim=0)
-                    # predict the action class using lstm
-                    y_pred = lstm_classifier(model_input)
-                    prob = F.softmax(y_pred, dim=1)
-                    # get the index of the max probability
-                    pred_index = prob.data.max(dim=1)[1]
-                    # pop the first value from buffer_window and add the new entry in FIFO fashion, to have a sliding window of size 32.
+                # Classify the previous 32 poses and slide the window one step.
+                if len(buffer_window) == WINDOW_SIZE:
+                    model_input = torch.stack(buffer_window).unsqueeze(0)
+                    with torch.inference_mode():
+                        logits = lstm_classifier(model_input)
+                    label = LABELS[logits.argmax(dim=1).item()]
                     buffer_window.pop(0)
-                    buffer_window.append(features)
-                    label = LABELS[pred_index.numpy()[0]]
-                    #print("Label detected ", label)
+                buffer_window.append(features)
 
         # add predicted label into the frame
         if label is not None:
@@ -106,6 +90,8 @@ def analyse_video(pose_detector, lstm_classifier, video_path):
         percentage = int(counter*100/tot_frames)
         # return the completion percentage
         yield "data:" + str(percentage) + "\n\n"
+    vid_writer.release()
+    cap.release()
     analyze_done = time.time()
     print("Video processing finished in ", analyze_done - start)
 
@@ -127,4 +113,5 @@ def stream_video(video_path):
         result = (b'--frame\r\n'b'Content-Type: image/jpeg\r\n\r\n' +
                   out_frame + b'\r\n')
         yield result
+    cap.release()
     print("finished video streaming")
