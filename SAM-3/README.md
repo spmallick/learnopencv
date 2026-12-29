@@ -169,7 +169,7 @@ python meta_sam31_video_api.py https://your-host/clip.mp4 --prompt person \
   --output-dir api-output
 ```
 
-The helper requests `sam-3.1`, saves decoded mask crops as PNG files, and writes
+The helper requests `sam-3.1`, saves decoded mask crops as 8-bit grayscale PNGs with PyPNG, and writes
 a JSON manifest to `api-output`. The latest revision is retained for each frame and object. Frame indices and
 object IDs can be sparse; mask dimensions describe the crop rather than the full video
 frame. The returned box locates that crop in the source image.

@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 try:
     import httpx
     from openai import AsyncOpenAI
-    from PIL import Image
+    import png
 
     import meta_sam31_video_api as example
 except ModuleNotFoundError:
@@ -112,12 +112,16 @@ class MetaApiTests(unittest.IsolatedAsyncioTestCase):
             manifest = json.loads((Path(directory) / "masks.json").read_text())
             self.assertEqual(manifest["masks"], rows)
             self.assertEqual(manifest["mask_space"], "box-local")
-            with Image.open(Path(directory) / rows[0]["mask_file"]) as image:
-                self.assertEqual(image.size, (5, 5))
-                self.assertEqual(image.mode, "L")
-                pixels = image.tobytes()
-                self.assertEqual(set(pixels), {0, 255})
-                self.assertEqual(sum(pixels) // 255, 10)
+            with (Path(directory) / rows[0]["mask_file"]).open("rb") as stream:
+                width, height, samples, info = png.Reader(file=stream).read_flat()
+                self.assertEqual((width, height), (5, 5))
+                self.assertTrue(info["greyscale"])
+                self.assertFalse(info["alpha"])
+                self.assertEqual(info["bitdepth"], 8)
+                # Check the exact 5-by-5 orientation as well as the contrast.
+                expected_rows = ("10010", "00110", "00000", "10111", "10001")
+                expected = bytes(255 * int(v) for v in "".join(expected_rows))
+                self.assertEqual(bytes(samples), expected)
             # Reusing a populated run directory must fail before sending a request.
             with patch.object(example, "AsyncOpenAI") as client:
                 with self.assertRaisesRegex(ValueError, "output_dir must be empty"):
