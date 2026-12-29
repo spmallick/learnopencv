@@ -1,7 +1,4 @@
 import pyautogui
-import pyperclip
-import pygetwindow as gw
-import pytesseract
 import psutil
 import os
 import time
