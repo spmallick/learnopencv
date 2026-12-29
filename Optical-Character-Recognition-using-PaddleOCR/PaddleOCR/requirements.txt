@@ -1,15 +1,17 @@
+# Python 3.12. Install the PaddlePaddle runtime separately for your device.
 shapely
 scikit-image
-imgaug==0.4.0
 pyclipper
 lmdb
 tqdm
-numpy
+numpy==1.26.4
+Pillow>=13.0.0,<14
+PyYAML>=6.0.2
 visualdl
 python-Levenshtein
-opencv-contrib-python==4.4.0.46
+opencv-contrib-python==4.11.0.86
 cython
 lxml
 premailer
 openpyxl
-attrdict
+attrdict3

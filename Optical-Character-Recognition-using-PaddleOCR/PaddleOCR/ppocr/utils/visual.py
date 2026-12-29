@@ -55,7 +55,8 @@ def draw_box_txt(bbox, text, draw, font, font_size, color):
 
     # draw ocr results
     start_y = max(0, bbox[0][1] - font_size)
-    tw = font.getsize(text)[0]
+    left, _, right, _ = font.getbbox(text)
+    tw = right - left
     draw.rectangle(
         [(bbox[0][0] + 1, start_y), (bbox[0][0] + tw + 1, start_y + font_size)],
         fill=(0, 0, 255))
