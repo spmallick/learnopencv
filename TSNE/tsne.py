@@ -160,7 +160,7 @@ def visualize_tsne_points(tx, ty, labels):
 
         # convert the class color to matplotlib format:
         # BGR -> RGB, divide by 255, convert to np.array
-        color = np.array([colors_per_class[label][::-1]], dtype=np.float) / 255
+        color = np.array([colors_per_class[label][::-1]], dtype=float) / 255
 
         # add a scatter plot with the correponding color and label
         ax.scatter(current_tx, current_ty, c=color, label=label)
