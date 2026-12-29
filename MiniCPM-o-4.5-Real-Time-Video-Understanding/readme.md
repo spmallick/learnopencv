@@ -74,15 +74,13 @@ requirements.txt                         # Python dependencies
 
 # Expected Assets
 
-Media files are not included in the repository.
-
-Place your own assets inside an `assets/` directory.
+The `assets/` directory includes the sample media. The notebook defaults to `vid.mp4`, which has no audio track. It supplies silence for each second before adding the questions at seconds 5 and 16. For clips with audio, it keeps the original sound outside the injected questions.
 
 ```text
 assets/
 ├── football.mp4          # Sports commentary video
 ├── theft.mp4             # Retail 
-├── cooking.mp4           # Cooking video
+├── cook.mp4           # Cooking video
 ├── vid.mp4               # Voice cloning video
 ├── audio1.wav            # Voice cloning reference 1
 ├── audio2.wav            # Voice cloning reference 2
@@ -90,11 +88,7 @@ assets/
 └── q2.m4a                # Question 2
 ```
 
-Generated videos are written to:
-
-```text
-new_outputs/
-```
+The two example cells write `audio1.mp4` and `output_cooking_qa.mp4` in the notebook directory.
 
 ---
 
@@ -102,7 +96,7 @@ new_outputs/
 
 - NVIDIA GPU with CUDA support 
 - Python 3.10
-- ffmpeg
+- FFmpeg with both `ffmpeg` and `ffprobe` on PATH
 - Conda (or virtual environment)
 - Jupyter Notebook / JupyterLab
 
@@ -130,43 +124,23 @@ The experiments in this repository were run on the following machine:
 
 ## 1. Create the environment
 
+From the notebook directory, create an isolated environment. The [MiniCPM-o 4.5 model instructions](https://huggingface.co/openbmb/MiniCPM-o-4_5/tree/fb09628e98b1f55d8d5b863e0eccfcdd11bff499) specify Transformers 4.51.0 and PyTorch and TorchAudio through 2.8.0. The speech helper requires librosa 0.9.0, which imports `pkg_resources`. Keep this environment separate from newer projects. These dependencies still have open security advisories. Use trusted inputs only.
+
 ```bash
-conda create -n minicpmo python=3.10 -y
-conda run -n minicpmo pip install -r requirements.txt
-conda install -n minicpmo -c conda-forge ffmpeg -y
+conda create -n minicpmo -c conda-forge python=3.10 pip ffmpeg ipykernel -y
+conda run -n minicpmo python -m pip install -r requirements.txt
 conda run -n minicpmo python -m ipykernel install --user --name minicpmo --display-name "minicpmo"
 ```
 
----
+## 2. Run the notebook
 
-## 2. Download the model
-
-```bash
-huggingface-cli download openbmb/MiniCPM-o-4_5
-```
-
-Update `LOCAL_PATH` in the notebook (or `qa.py`) to point to the downloaded snapshot.
-
-The code runs entirely in offline mode using:
-
-```python
-HF_HUB_OFFLINE=1
-TRANSFORMERS_OFFLINE=1
-```
-
----
-
-## 3. Run the notebook
+Start JupyterLab from this directory and select the `minicpmo` kernel.
 
 ```bash
 jupyter lab minicpm_o_full_duplex_video_qa.ipynb
 ```
 
-or execute the script directly
-
-```bash
-conda run -n minicpmo python qa.py
-```
+Review the model code before loading it. The download cell fetches the pinned snapshot, and the loading cell executes code from that snapshot with `trust_remote_code=True`. The first download needs network access. Inference uses the local copy.
 
 ---
 

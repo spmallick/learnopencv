@@ -1,14 +1,13 @@
 # ------------------------------------------------------------------
 # requirements.txt  ->  conda/venv env named "minicpmo"
-# MiniCPM-o 4.5 full-duplex real-time video commentary / Q&A (qa.py)
+# MiniCPM-o 4.5 full-duplex real-time video commentary / Q&A
 #
 # Tested with Python 3.10 on a CUDA-capable GPU (bfloat16 inference).
 #
 #   pip install -r requirements.txt
 #
-# NOTE: `ffmpeg` must ALSO be installed and on your system PATH.
-#       qa.py shells out to it (via subprocess) to strip and mux
-#       audio tracks. It is a system package, not a pip package:
+# The notebook uses the system ffmpeg and ffprobe commands to detect,
+# strip and mux audio tracks. Install both through the FFmpeg package.
 #         conda install -c conda-forge ffmpeg      # or: apt install ffmpeg
 # ------------------------------------------------------------------
 
@@ -19,7 +18,7 @@ minicpmo-utils[all]==1.0.6
 torch==2.8.0
 torchaudio==2.8.0
 transformers==4.51.0
-accelerate==1.14.0
+accelerate==1.15.0
 huggingface_hub==0.36.2
 tokenizers==0.21.4
 safetensors==0.8.0
@@ -27,8 +26,8 @@ einops==0.8.1
 
 
 # --- Audio I/O & processing ---------------------------------------
-# setuptools provides `pkg_resources`, which librosa 0.9.0 imports internally.
-setuptools==69.5.1
+# librosa 0.9.0 imports pkg_resources. Setuptools 82 removed it.
+setuptools==81.0.0
 librosa==0.9.0
 soundfile==0.12.1
 
