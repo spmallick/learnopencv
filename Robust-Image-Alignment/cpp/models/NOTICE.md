@@ -50,7 +50,7 @@ releases. No model retraining is performed.
 ## Reproducing the export
 
 The optional authoring tool is `../../scripts/export_cpp_models.py`. In the
-project's pinned Python development environment, install `onnx==1.20.1` and
+project's pinned Python development environment, install `onnx==1.22.0` and
 `onnxruntime==1.24.3`, then run:
 
 ```bash

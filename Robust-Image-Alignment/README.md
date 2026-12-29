@@ -24,10 +24,12 @@ source .venv/bin/activate
 python -m pip install --upgrade pip
 ```
 
+The current environment uses PyTorch 2.13.0 and Torchvision 0.28.0. Use these versions for new installations. The benchmark above records the versions used to obtain the published timings.
+
 On Linux with the recorded GTX 1080 Ti, install the Pascal-compatible CUDA 12.6 builds before the requirements. On macOS or CPU-only systems, skip this step.
 
 ```bash
-python -m pip install torch==2.10.0 torchvision==0.25.0 --index-url https://download.pytorch.org/whl/cu126
+python -m pip install torch==2.13.0 torchvision==0.28.0 --index-url https://download.pytorch.org/whl/cu126
 ```
 
 Then install the dependencies and build the OpenCV runtime in that environment.
@@ -43,7 +45,7 @@ python -c 'import cv2; print(cv2.__version__, cv2.__file__); assert cv2.__versio
 
 The `--no-deps` LightGlue install keeps its dependency resolver from installing a second package that supplies `cv2`. The OpenCV build handles geometry and image processing. The notebook uses Matplotlib for visualization.
 
-Our own image loading, encoding, dimension checks, and thumbnail drawing use OpenCV. Matplotlib (notebook/figure plots) and Torchvision (imported by upstream LightGlue) still require Pillow internally. `requirements.txt` pins the patched Pillow 13.0.0 release for those indirect dependencies, keeping the version visible to GitHub security monitoring; removing our Pillow imports alone would not secure an older installed copy. For an existing environment, rerun `python -m pip install -r requirements.txt` before continuing. The original experiment records retain their historical package versions.
+Our own image loading, encoding, dimension checks, and thumbnail drawing use OpenCV. Matplotlib (notebook/figure plots) and Torchvision (imported by upstream LightGlue) still require Pillow internally. `requirements.txt` pins Pillow 13.0.0 for those indirect dependencies, keeping the version visible to GitHub security monitoring; removing our Pillow imports alone would not secure an older installed copy. For an existing environment, rerun `python -m pip install -r requirements.txt` before continuing. The original experiment records retain their historical package versions.
 
 `OPENCV_BUILD_ROOT`, `OPENCV_INSTALL_ROOT`, `PYTHON_BIN`, and `BUILD_JOBS` customize the source build. The script verifies the exact release commit and runtime version. It requires network access for source/dependency downloads; asset and weight downloads also need network access on the first run.
 
