@@ -5,13 +5,28 @@ import numpy as np
 import torch
 import torch.utils.data as data
 
-from torchsample.transforms import RandomRotate, RandomTranslate, RandomFlip, ToTensor, Compose, RandomAffine
 from torchvision import transforms
 
 INPUT_DIM = 224
 MAX_PIXEL_VAL = 255
 MEAN = 58.09
 STDDEV = 49.73
+
+# Treat the slices as channels while sampling the geometry. Calling a random
+# transform separately for each slice would misalign the volume.
+_plane_geometry = transforms.Compose([
+    transforms.RandomRotation(25, interpolation=transforms.InterpolationMode.BILINEAR),
+    transforms.RandomAffine(0, translate=(0.11, 0.11),
+                            interpolation=transforms.InterpolationMode.BILINEAR),
+    transforms.RandomHorizontalFlip(p=0.5),
+])
+
+
+def _augment_plane(image):
+    """Apply one transform per plane, then make three channels for AlexNet."""
+    volume = _plane_geometry(torch.as_tensor(image, dtype=torch.float32))
+    return volume.unsqueeze(1).repeat(1, 3, 1, 1)
+
 
 class MRData():
     """This class used to load MRnet dataset from `./images` dir
@@ -90,8 +105,7 @@ class MRData():
     def __getitem__(self, index):
         """
         Returns `(images,labels)` pair
-        where image is a list [imgsPlane1,imgsPlane2,imgsPlane3]
-        and labels is a list [gt,gt,gt]
+        where images is a list of three planes and the label is a single binary target.
         """
         img_raw = {}
         
@@ -112,62 +126,40 @@ class MRData():
         return [img_raw[plane] for plane in self.planes], label
 
     def _resize_image(self, image):
-        """Resize the image to `(3,224,224)` and apply 
-        transforms if possible.
-        """
-        # Resize the image
-        # Calculate extra padding present in the image
-        # which needs to be removed
-        pad = int((image.shape[2] - INPUT_DIM)/2)
-        # This is equivalent to center cropping the image
-        image = image[:,pad:-pad,pad:-pad]
-        # Normalize the image by subtracting it by mean and dividing by standard
-        # deviation
-        image = (image-np.min(image))/(np.max(image)-np.min(image))*MAX_PIXEL_VAL
-        image = (image - MEAN) / STDDEV
-        
-        # If the transformation is not None
-        if self.transform:
-            # Transform the image based on the specified transformation
-            image = self.transform(image)
+        """Return a [slices, 3, 224, 224] tensor for one imaging plane."""
+        if image.ndim != 3 or min(image.shape[-2:]) < INPUT_DIM:
+            raise ValueError("Expected a stack of slices at least 224 by 224 pixels")
+        # An explicit end index also works for an already cropped volume.
+        top = (image.shape[1] - INPUT_DIM) // 2
+        left = (image.shape[2] - INPUT_DIM) // 2
+        image = image[:, top:top + INPUT_DIM, left:left + INPUT_DIM]
+
+        # Preserve the study-wide intensity scale, including for constant scans.
+        low = np.min(image)
+        span = float(np.max(image)) - float(low)
+        if span:
+            image = (image.astype(np.float64) - low) / span * MAX_PIXEL_VAL
         else:
-            # Else, just stack the image with itself in order to match the required
-            # dimensions
-            image = np.stack((image,)*3, axis=1)
-        # Convert the image to a FloatTensor and return it
-        image = torch.FloatTensor(image)
-        return image
+            image = np.zeros_like(image, dtype=np.float64)
+        image = (image - MEAN) / STDDEV
+        if self.transform is not None:
+            return torch.as_tensor(self.transform(image), dtype=torch.float32)
+        return torch.as_tensor(image, dtype=torch.float32).unsqueeze(1).repeat(1, 3, 1, 1)
 
-def load_data(task : str):
 
-    # Define the Augmentation here only
-    augments = Compose([
-        # Convert the image to Tensor
-        transforms.Lambda(lambda x: torch.Tensor(x)),
-        # Randomly rotate the image with an angle
-        # between -25 degrees to 25 degrees
-        RandomRotate(25),
-        # Randomly translate the image by 11% of 
-        # image height and width
-        RandomTranslate([0.11, 0.11]),
-        # Randomly flip the image
-        RandomFlip(),
-        # Change the order of image channels
-        transforms.Lambda(lambda x: x.repeat(3, 1, 1, 1).permute(1, 0, 2, 3)),
-    ])
-
+def load_data(task: str, num_workers: int = 11):
     print('Loading Train Dataset of {} task...'.format(task))
     # Load training dataset
-    train_data = MRData(task, train=True, transform=augments)
+    train_data = MRData(task, train=True, transform=_augment_plane)
     train_loader = data.DataLoader(
-        train_data, batch_size=1, num_workers=11, shuffle=True
+        train_data, batch_size=1, num_workers=num_workers, shuffle=True
     )
 
     print('Loading Validation Dataset of {} task...'.format(task))
     # Load validation dataset
     val_data = MRData(task, train=False)
     val_loader = data.DataLoader(
-        val_data, batch_size=1, num_workers=11, shuffle=False
+        val_data, batch_size=1, num_workers=num_workers, shuffle=False
     )
 
     return train_loader, val_loader, train_data.weights, val_data.weights

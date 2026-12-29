@@ -4,7 +4,7 @@ from torchvision import models
 import os
 
 class MRnet(nn.Module):
-    """MRnet uses pretrained resnet50 as a backbone to extract features
+    """MRnet uses pretrained AlexNet as a backbone to extract features
     """
     
     def __init__(self):
@@ -17,9 +17,9 @@ class MRnet(nn.Module):
         # All the three axes will use pretrained AlexNet model
         # The models will be used for extracting features from
         # the input images
-        self.axial = models.alexnet(pretrained=True).features
-        self.coronal = models.alexnet(pretrained=True).features
-        self.saggital = models.alexnet(pretrained=True).features
+        self.axial = models.alexnet(weights=models.AlexNet_Weights.IMAGENET1K_V1).features
+        self.coronal = models.alexnet(weights=models.AlexNet_Weights.IMAGENET1K_V1).features
+        self.saggital = models.alexnet(weights=models.AlexNet_Weights.IMAGENET1K_V1).features
         
         # Initialize 2D Adaptive Average Pooling layers
         # The pooling layers will reduce the size of
@@ -30,8 +30,7 @@ class MRnet(nn.Module):
         
         # Initialize a sequential neural network with
         # a single fully connected linear layer
-        # The network will output the probability of
-        # having a particular disease
+        # BCEWithLogitsLoss expects an unnormalized score.
         self.fc = nn.Sequential(
             nn.Linear(in_features=3*256,out_features=1)
         )
@@ -71,8 +70,7 @@ class MRnet(nn.Module):
         output = torch.cat([image1,image2,image3], dim=1)
 
         # Feed the output to the sequential network created earlier
-        # The network will return a probability of having a specific
-        # disease
+        # The training and validation loops apply sigmoid for the AUC metric.
         output = self.fc(output)
         return output
 
