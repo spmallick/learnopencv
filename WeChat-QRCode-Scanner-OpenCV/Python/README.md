@@ -1,11 +1,17 @@
-## Run Code
+## Run the Python examples
 
-### Python
-```
-python wechatQRcodeReader.py <input_file> (Leave blank for default image)
+From this Python folder, install the dependencies in a fresh environment.
+The image and video examples were checked with Python 3.12. Use a single
+OpenCV wheel so the WeChat detector from the contrib modules is available.
 
-python QRCode-comparison.py <video_file_name> (Leave blank for webcam)
+```shell
+python -m pip install -r requirements.txt
+python wechatQRcodeReader.py sample-qrcode.jpg
+python QRCode-comparision.py qRcode-sample.mp4
 ```
+
+Omit the image argument to use the bundled photo. Omit the video argument
+to use a webcam. Press `q` to stop the comparison.
 
 ---
 

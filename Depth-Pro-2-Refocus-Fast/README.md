@@ -51,7 +51,7 @@ python python/app.py
 
 On Windows, activate the environment with `.venv\Scripts\activate` instead.
 The runtime dependencies are OpenCV and NumPy in `requirements.txt`. The separate
-`requirements-setup.txt` includes those dependencies and pins **ONNX 1.20.1** for
+`requirements-setup.txt` includes those dependencies and pins **ONNX 1.22.0** for
 reproducible graph preparation. Pillow, PyTorch, and ONNX Runtime are not required.
 
 Setup is contained in this folder; no sibling project is needed. It downloads

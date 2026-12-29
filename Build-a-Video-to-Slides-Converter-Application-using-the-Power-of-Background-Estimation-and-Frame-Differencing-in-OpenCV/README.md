@@ -13,7 +13,7 @@
 
 ### Install required packages
 
-After unzipping the file `Build-a-Video-to-Slides-Converter-Application-using-the-Power-of-Background-Estimation-and-Frame-Differencing-in-OpenCV`, run the following command in your virtual environment:
+Use Python 3.11 for these pinned dependencies. After unzipping the file `Build-a-Video-to-Slides-Converter-Application-using-the-Power-of-Background-Estimation-and-Frame-Differencing-in-OpenCV`, run the following command in your virtual environment:
 ```
 pip install -r requirements.txt
 ```
