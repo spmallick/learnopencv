@@ -18,7 +18,7 @@
 class Logger : public nvinfer1::ILogger
 {
 public:
-    void log(Severity severity, const char* msg) override {
+    void log(Severity severity, const char* msg) noexcept override {
         // remove this 'if' if you need more logged info
         if ((severity == Severity::kERROR) || (severity == Severity::kINTERNAL_ERROR)) {
             std::cout << msg << "\n";
@@ -72,22 +72,23 @@ std::vector<std::string> getClassNames(const std::string& imagenet_classes)
 }
 
 // preprocessing stage ------------------------------------------------------------------------------------------------
-void preprocessImage(const std::string& image_path, float* gpu_input, const nvinfer1::Dims& dims)
+bool preprocessImage(const std::string& image_path, float* gpu_input, const nvinfer1::Dims& dims)
 {
     // read input image
     cv::Mat frame = cv::imread(image_path);
     if (frame.empty())
     {
         std::cerr << "Input image " << image_path << " load failed\n";
-        return;
+        return false;
     }
     cv::cuda::GpuMat gpu_frame;
     // upload image to GPU
     gpu_frame.upload(frame);
 
-    auto input_width = dims.d[2];
-    auto input_height = dims.d[1];
-    auto channels = dims.d[0];
+    // Read C, H and W from the end for both CHW and explicit-batch NCHW.
+    const auto input_width = dims.d[dims.nbDims - 1];
+    const auto input_height = dims.d[dims.nbDims - 2];
+    const auto channels = dims.d[dims.nbDims - 3];
     auto input_size = cv::Size(input_width, input_height);
     // resize
     cv::cuda::GpuMat resized;
@@ -104,6 +105,7 @@ void preprocessImage(const std::string& image_path, float* gpu_input, const nvin
         chw.emplace_back(cv::cuda::GpuMat(input_size, CV_32FC1, gpu_input + i * input_width * input_height));
     }
     cv::cuda::split(flt_image, chw);
+    return true;
 }
 
 // post-processing stage ----------------------------------------------------------------------------------------------
@@ -141,7 +143,13 @@ void parseOnnxModel(const std::string& model_path, TRTUniquePtr<nvinfer1::ICudaE
                     TRTUniquePtr<nvinfer1::IExecutionContext>& context)
 {
     TRTUniquePtr<nvinfer1::IBuilder> builder{nvinfer1::createInferBuilder(gLogger)};
+#if NV_TENSORRT_MAJOR >= 8
+    // The ONNX model contains the batch axis, including when the batch is one.
+    const auto flags = 1U << static_cast<unsigned>(nvinfer1::NetworkDefinitionCreationFlag::kEXPLICIT_BATCH);
+    TRTUniquePtr<nvinfer1::INetworkDefinition> network{builder->createNetworkV2(flags)};
+#else
     TRTUniquePtr<nvinfer1::INetworkDefinition> network{builder->createNetwork()};
+#endif
     TRTUniquePtr<nvonnxparser::IParser> parser{nvonnxparser::createParser(*network, gLogger)};
     TRTUniquePtr<nvinfer1::IBuilderConfig> config{builder->createBuilderConfig()};
     // parse ONNX
@@ -158,10 +166,12 @@ void parseOnnxModel(const std::string& model_path, TRTUniquePtr<nvinfer1::ICudaE
         config->setFlag(nvinfer1::BuilderFlag::kFP16);
     }
     // we have only one image in batch
+#if NV_TENSORRT_MAJOR < 8
     builder->setMaxBatchSize(1);
+#endif
     // generate TensorRT engine optimized for the target platform
     engine.reset(builder->buildEngineWithConfig(*network, *config));
-    context.reset(engine->createExecutionContext());
+    if (engine) context.reset(engine->createExecutionContext());
 }
 
 // main pipeline ------------------------------------------------------------------------------------------------------
@@ -180,36 +190,61 @@ int main(int argc, char* argv[])
     TRTUniquePtr<nvinfer1::ICudaEngine> engine{nullptr};
     TRTUniquePtr<nvinfer1::IExecutionContext> context{nullptr};
     parseOnnxModel(model_path, engine, context);
+    if (!engine || !context || engine->getNbBindings() != 2)
+    {
+        std::cerr << "Unable to build the two-binding ResNet engine.\n";
+        return 1;
+    }
 
     // get sizes of input and output and allocate memory required for input data and for output data
-    std::vector<nvinfer1::Dims> input_dims; // we expect only one input
-    std::vector<nvinfer1::Dims> output_dims; // and one output
-    std::vector<void*> buffers(engine->getNbBindings()); // buffers for input and output data
-    for (size_t i = 0; i < engine->getNbBindings(); ++i)
+    // The export has one fixed-size image input and one vector of 1000 logits.
+    const int inputIndex = engine->bindingIsInput(0) ? 0 : 1;
+    const int outputIndex = 1 - inputIndex;
+    const auto inputDims = engine->getBindingDimensions(inputIndex);
+    const auto outputDims = engine->getBindingDimensions(outputIndex);
+    const int n = inputDims.nbDims;
+    if (!engine->bindingIsInput(inputIndex) || engine->bindingIsInput(outputIndex) ||
+        engine->getBindingDataType(inputIndex) != nvinfer1::DataType::kFLOAT ||
+        engine->getBindingDataType(outputIndex) != nvinfer1::DataType::kFLOAT ||
+        (n != 3 && n != 4) || (n == 4 && inputDims.d[0] != 1) ||
+        inputDims.d[n - 3] != 3 || inputDims.d[n - 2] != 224 || inputDims.d[n - 1] != 224 ||
+        getSizeByDim(outputDims) != 1000)
     {
-        auto binding_size = getSizeByDim(engine->getBindingDimensions(i)) * batch_size * sizeof(float);
-        cudaMalloc(&buffers[i], binding_size);
-        if (engine->bindingIsInput(i))
-        {
-            input_dims.emplace_back(engine->getBindingDimensions(i));
-        }
-        else
-        {
-            output_dims.emplace_back(engine->getBindingDimensions(i));
-        }
-    }
-    if (input_dims.empty() || output_dims.empty())
-    {
-        std::cerr << "Expect at least one input and one output for network\n";
-        return -1;
+        std::cerr << "Unexpected ResNet50 binding shapes or data types.\n";
+        return 1;
     }
 
-    // preprocess input data
-    preprocessImage(image_path, (float *) buffers[0], input_dims[0]);
+    std::vector<void*> buffers(2, nullptr);
+    for (int i = 0; i < 2; ++i)
+    {
+        const auto bytes = getSizeByDim(engine->getBindingDimensions(i)) * sizeof(float);
+        if (cudaMalloc(&buffers[i], bytes) != cudaSuccess)
+        {
+            std::cerr << "Could not allocate the TensorRT buffers.\n";
+            for (void* buf : buffers) cudaFree(buf);
+            return 1;
+        }
+    }
+
+    if (!preprocessImage(image_path, static_cast<float*>(buffers[inputIndex]), inputDims))
+    {
+        for (void* buf : buffers) cudaFree(buf);
+        return 1;
+    }
     // inference
-    context->enqueue(batch_size, buffers.data(), 0, nullptr);
+#if NV_TENSORRT_MAJOR >= 8
+    const bool success = context->enqueueV2(buffers.data(), nullptr, nullptr);
+#else
+    const bool success = context->enqueue(batch_size, buffers.data(), 0, nullptr);
+#endif
+    if (!success)
+    {
+        std::cerr << "TensorRT inference failed.\n";
+        for (void* buf : buffers) cudaFree(buf);
+        return 1;
+    }
     // postprocess results
-    postprocessResults((float *) buffers[1], output_dims[0], batch_size);
+    postprocessResults(static_cast<float*>(buffers[outputIndex]), outputDims, batch_size);
 
     for (void* buf : buffers)
     {

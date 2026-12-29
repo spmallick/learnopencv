@@ -4,28 +4,29 @@
 
 [<img src="https://learnopencv.com/wp-content/uploads/2022/07/download-button-e1657285155454.png" alt="download" width="200">](https://www.dropbox.com/sh/25lt4zpeww9mmbg/AAC4iNJsUSNoUa1JUprhIQTQa?dl=1)
 
-### To run PyTorch part:
-```shell script
+### Export ResNet50 from PyTorch
+
+Run these commands in this project directory. They create a new `resnet50.onnx` in the current directory. Keep a copy of any existing model you want to retain. The first run downloads the Torchvision ResNet50 weights.
+
+```bash
 python3.12 -m venv venv
 source venv/bin/activate
-python3 -m pip install -r requirements.txt
-python3 pytorch_model.py
+python -m pip install -r requirements.txt
+python pytorch_model.py
 ```
 
-### To run TensorRT part:
-1. Install [CMake](https://cmake.org/) at least 3.10 version
-2. Download and install NVIDIA CUDA 10.0 or later following by official instruction: [link](https://developer.nvidia.com/cuda-10.0-download-archive)
-3. Download and extract CuDNN library for your CUDA version (login required): [link](https://developer.nvidia.com/rdp/cudnn-download)
-4. Download and extract NVIDIA TensorRT library for your CUDA version (login required): [link](https://developer.nvidia.com/nvidia-tensorrt-6x-download). The minimum required version is 6.0.1.5
-5. Add the path to CUDA, TensorRT, CuDNN to PATH variable (or LD_LIBRARY_PATH)
-6. Build or install a pre-built version of OpenCV and OpenCV Contrib. The minimum required version is 4.0.0.
+PyTorch 2.13.0 and Torchvision 0.28.0 export a single opset 18 file for a batch of one 224 × 224 image. The example uses `dynamo=False` to keep the pooling and flatten operations compatible with the TensorRT 8.6 parser. The supplied photo should give `cup` (index 968) as the top prediction. Confidence values can vary slightly across engines.
 
-```shell script
-mkdir build
-cd build
-cmake -DOpenCV_DIR=[path-to-opencv-build] -DTensorRT_DIR=[path-to-tensorrt] ..
-make -j8
-trt_sample[.exe] resnet50.onnx turkish_coffee.jpg
+### Run the C++ TensorRT example
+
+Use an NVIDIA GPU, a compatible CUDA toolkit and cuDNN, the TensorRT SDK with the ONNX parser, CMake and a C++17 compiler. The example uses OpenCV's CUDA image processing, including `cudaarithm` and `cudawarping`. It was tested on Linux with TensorRT 8.6.1, CUDA 12.9, cuDNN 8.9 and a CUDA build of OpenCV 5.0.0. The TensorRT binding APIs used here predate TensorRT 10.
+
+Set `OpenCV_DIR` to the directory containing `OpenCVConfig.cmake` and `TensorRT_DIR` to the SDK root containing `include/` and `lib/`. Make the runtime libraries available to your dynamic linker. Run the executable from the project directory so it can read `imagenet_classes.txt`.
+
+```bash
+cmake -S . -B build -DOpenCV_DIR="$OpenCV_DIR" -DTensorRT_DIR="$TensorRT_DIR" -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel
+./build/trt_sample resnet50.onnx turkish_coffee.jpg
 ```
 
 ---

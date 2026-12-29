@@ -3,7 +3,13 @@ import torch
 import pycuda.driver as cuda
 import pycuda.autoinit
 import numpy as np
-import tensorrt as trt
+try:
+    import tensorrt as trt
+except ModuleNotFoundError as exc:
+    if exc.name != "tensorrt":
+        raise
+    # NVIDIA also ships the 8.6 bindings as a separate wheel.
+    import tensorrt_bindings as trt
 
 
 ONNX_FILE_PATH = "resnet50.onnx"
@@ -14,27 +20,45 @@ TRT_LOGGER = trt.Logger()
 def build_engine(onnx_file_path):
     # initialize TensorRT engine and parse ONNX model
     builder = trt.Builder(TRT_LOGGER)
-    network = builder.create_network()
+    # The ONNX file includes its batch dimension (1, 3, 224, 224).
+    # TensorRT 8's parser requires an explicit-batch network.
+    explicit = int(trt.__version__.split(".")[0]) >= 8
+    if explicit:
+        network = builder.create_network(1 << int(trt.NetworkDefinitionCreationFlag.EXPLICIT_BATCH))
+    else:
+        network = builder.create_network()
     parser = trt.OnnxParser(network, TRT_LOGGER)
 
-    # allow TensorRT to use up to 1GB of GPU memory for tactic selection
-    builder.max_workspace_size = 1 << 30
-    # we have only one image in batch
-    builder.max_batch_size = 1
-    # use FP16 mode if possible
-    if builder.platform_has_fast_fp16:
-        builder.fp16_mode = True
+    if explicit:
+        config = builder.create_builder_config()
+        if hasattr(config, "set_memory_pool_limit"):
+            config.set_memory_pool_limit(trt.MemoryPoolType.WORKSPACE, 1 << 30)
+        else:
+            config.max_workspace_size = 1 << 30
+        if builder.platform_has_fast_fp16:
+            config.set_flag(trt.BuilderFlag.FP16)
+    else:
+        builder.max_workspace_size = 1 << 30
+        builder.max_batch_size = 1
+        if builder.platform_has_fast_fp16:
+            builder.fp16_mode = True
 
     # parse ONNX
     with open(onnx_file_path, 'rb') as model:
         print('Beginning ONNX file parsing')
-        parser.parse(model.read())
+        if not parser.parse(model.read()):
+            errors = [str(parser.get_error(i)) for i in range(parser.num_errors)]
+            raise ValueError("ONNX parsing failed: " + "\n".join(errors))
     print('Completed parsing of ONNX file')
 
     # generate TensorRT engine optimized for the target platform
     print('Building an engine...')
-    engine = builder.build_cuda_engine(network)
+    engine = builder.build_engine(network, config) if explicit else builder.build_cuda_engine(network)
+    if engine is None:
+        raise RuntimeError("Failed to build TensorRT engine")
     context = engine.create_execution_context()
+    if context is None:
+        raise RuntimeError("Failed to create TensorRT execution context")
     print("Completed creating Engine")
     return engine, context
 
@@ -42,33 +66,40 @@ def build_engine(onnx_file_path):
 def main():
     # initialize TensorRT engine and parse ONNX model
     engine, context = build_engine(ONNX_FILE_PATH)
-    # get sizes of input and output and allocate memory required for input data and for output data
-    for binding in engine:
-        if engine.binding_is_input(binding):  # we expect only one input
-            input_shape = engine.get_binding_shape(binding)
-            input_size = trt.volume(input_shape) * engine.max_batch_size * np.dtype(np.float32).itemsize  # in bytes
-            device_input = cuda.mem_alloc(input_size)
-        else:  # and one output
-            output_shape = engine.get_binding_shape(binding)
-            # create page-locked memory buffers (i.e. won't be swapped to disk)
-            host_output = cuda.pagelocked_empty(trt.volume(output_shape) * engine.max_batch_size, dtype=np.float32)
-            device_output = cuda.mem_alloc(host_output.nbytes)
+    # Use the engine's binding order even for older exports with different names.
+    if engine.num_bindings != 2 or engine.binding_is_input(0) == engine.binding_is_input(1):
+        raise ValueError("Expected one input and one output")
+    input_idx = 0 if engine.binding_is_input(0) else 1
+    output_idx = 1 - input_idx
+    if any(engine.get_binding_dtype(i) != trt.float32 for i in range(2)):
+        raise ValueError("Expected float32 input and output")
+    input_shape = engine.get_binding_shape(input_idx)
+    output_shape = engine.get_binding_shape(output_idx)
+    if trt.volume(input_shape) != 3 * 224 * 224 or trt.volume(output_shape) != 1000:
+        raise ValueError("Expected a single 224 x 224 image and 1000 class scores")
 
-    # Create a stream in which to copy inputs/outputs and run inference.
+    # Page-locked host buffers are required for asynchronous copies.
+    host_input = cuda.pagelocked_empty(trt.volume(input_shape), dtype=np.float32)
+    host_input[:] = preprocess_image("turkish_coffee.jpg").numpy().ravel()
+    host_output = cuda.pagelocked_empty(trt.volume(output_shape), dtype=np.float32)
+    device_input = cuda.mem_alloc(host_input.nbytes)
+    device_output = cuda.mem_alloc(host_output.nbytes)
+    bindings = [None, None]
+    bindings[input_idx], bindings[output_idx] = int(device_input), int(device_output)
+
     stream = cuda.Stream()
-
-
-    # preprocess input data
-    host_input = np.array(preprocess_image("turkish_coffee.jpg").numpy(), dtype=np.float32, order='C')
     cuda.memcpy_htod_async(device_input, host_input, stream)
-
-    # run inference
-    context.execute_async(bindings=[int(device_input), int(device_output)], stream_handle=stream.handle)
+    if int(trt.__version__.split(".")[0]) < 8:
+        ok = context.execute_async(batch_size=1, bindings=bindings, stream_handle=stream.handle)
+    else:
+        ok = context.execute_async_v2(bindings=bindings, stream_handle=stream.handle)
+    if not ok:
+        raise RuntimeError("TensorRT inference failed")
     cuda.memcpy_dtoh_async(host_output, device_output, stream)
     stream.synchronize()
 
     # postprocess results
-    output_data = torch.Tensor(host_output).reshape(engine.max_batch_size, output_shape[0])
+    output_data = torch.from_numpy(host_output).reshape(1, -1)
     postprocess(output_data)
 
 

@@ -4,26 +4,32 @@
 
 [<img src="https://learnopencv.com/wp-content/uploads/2022/07/download-button-e1657285155454.png" alt="download" width="200">](https://www.dropbox.com/sh/mn3vommt37lngnf/AACwN2fUsPFM1XOGlZgWbqqPa?dl=1)
 
-To run PyTorch part:
-```shell script
+### Export ResNet50 from PyTorch
+
+Run these commands in this project directory. They create a new `resnet50.onnx` in the current directory. Keep a copy of any existing model you want to retain. The first run downloads the Torchvision ResNet50 weights.
+
+```bash
 python3.12 -m venv venv
 source venv/bin/activate
-python3 -m pip install -r requirements.txt
-python3 pytorch_model.py
+python -m pip install -r requirements.txt
+python pytorch_model.py
 ```
 
-To run TensorRT part:
-1. Download and install NVIDIA CUDA 10.0 or later following by official instruction: [link](https://developer.nvidia.com/cuda-10.0-download-archive)
-2. Download and extract CuDNN library for your CUDA version (login required): [link](https://developer.nvidia.com/rdp/cudnn-download)
-3. Download and extract NVIDIA TensorRT library for your CUDA version (login required): 
-[link](https://developer.nvidia.com/nvidia-tensorrt-6x-download). 
-The minimum required version is 6.0.1.5. 
-Please follow the [Installation Guide](https://docs.nvidia.com/deeplearning/tensorrt/install-guide/index.html) for your system and don't forget to install Python's part
-4. Add the absolute path to CUDA, TensorRT, CuDNN libs to the environment variable ```PATH``` or ```LD_LIBRARY_PATH``` 
-5. Install [PyCUDA](https://docs.nvidia.com/deeplearning/tensorrt/install-guide/index.html#installing-pycuda)
+PyTorch 2.13.0 and Torchvision 0.28.0 export a single opset 18 file for a batch of one 224 × 224 image. The example uses `dynamo=False` to keep the pooling and flatten operations compatible with the TensorRT 8.6 parser. The supplied photo should give `cup` (index 968) as the top prediction. Confidence values can vary slightly across engines.
 
-```shell script
-python3 trt_inference.py
+### Run the Python TensorRT example
+
+Use an NVIDIA GPU and a compatible [TensorRT installation](https://developer.nvidia.com/tensorrt). This example uses TensorRT 8.6 binding APIs that predate TensorRT 10. The tested Linux setup used TensorRT 8.6.1, CUDA 12.9, cuDNN 8.9, Python 3.10 and PyCUDA 2026.1. The TensorRT 8.6 Python bindings require a separate environment from the Python 3.12 example above.
+
+Install the Python 3.10 TensorRT bindings from the matching SDK in this environment and make the CUDA, cuDNN and TensorRT libraries available to the dynamic linker. Use CPU PyTorch here for image preparation and postprocessing. TensorRT executes the network on the GPU.
+
+```bash
+python3.10 -m venv venv-trt
+source venv-trt/bin/activate
+python -m pip install torch==2.13.0 torchvision==0.28.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements.txt pycuda==2026.1
+# Install the matching TensorRT bindings in this environment before inference.
+python trt_inference.py
 ```
 
 ---
