@@ -21,7 +21,7 @@ import socket
 import pickle
 from tools.filter_keywords import filter_keywords
 from tools.scene_graph import generate_scene_graph_description
-import ffmpeg, torchaudio
+import ffmpeg
 
 max_frames_num = 32
 clip_model = CLIPModel.from_pretrained("openai/clip-vit-large-patch14-336", torch_dtype=torch.float16, device_map="auto")
@@ -57,10 +57,22 @@ def extract_audio(video_path, audio_path):
         ffmpeg.input(video_path).output(audio_path, acodec='pcm_s16le', ac=1, ar='16k').run()
 
 def chunk_audio(audio_path, chunk_length_s=30):
-    speech, sr = torchaudio.load(audio_path)
-    speech = speech.mean(dim=0)  
-    speech = torchaudio.transforms.Resample(orig_freq=sr, new_freq=16000)(speech)  
-    num_samples_per_chunk = chunk_length_s * 16000 
+    # The extraction step already writes 16 kHz mono PCM. Decode with the same
+    # FFmpeg installation so audio processing needs no CUDA-specific bindings.
+    # FFmpeg's automatic mix can amplify stereo tracks. Preserve the old
+    # arithmetic mean across channels, including for callers with stereo WAVs.
+    streams = ffmpeg.probe(str(audio_path), select_streams="a:0")["streams"]
+    if not streams:
+        raise ValueError("Expected an audio stream")
+    channels = streams[0]["channels"]
+    samples, _ = (
+        ffmpeg.input(str(audio_path))["a:0"]
+        .output("pipe:", format="f32le", acodec="pcm_f32le", ar=16000)
+        .run(capture_stdout=True, capture_stderr=True)
+    )
+    speech = torch.from_numpy(np.frombuffer(samples, dtype="<f4").copy())
+    speech = speech.reshape(-1, channels).mean(dim=1)
+    num_samples_per_chunk = chunk_length_s * 16000
     chunks = []
     for i in range(0, len(speech), num_samples_per_chunk):
         chunks.append(speech[i:i + num_samples_per_chunk])

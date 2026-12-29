@@ -1,7 +1,10 @@
 # Video-RAG: Training-Free Retrieval for Long-Video LVLMs
 
-This repository contains 3 python scripts out of which two of them "requirements.txt" and "builder.py" has to be replaced with the corresponding files present in the official github repository of LLaVA-Next and the left one "vidrag_pipeline.py" has to be replaced with the corresponding file in the Video-RAG Master Github repository. Proper instructions has to be followed as suggested in the blog post.  
+For the integration described in the article, use `builder.py` with LLaVA-NeXT and `vidrag_pipeline.py` with Video-RAG. These two files depend on the upstream source trees and model weights. Update `video_path` in the pipeline before running it.
 
+The local `requirements.txt` lists the helper dependencies for Python 3.12 on Linux, including PyTorch 2.13.0, Torchvision 0.28.0 and Decord. Install FFmpeg with both `ffmpeg` and `ffprobe` on your PATH. The audio helpers use them to prepare mono 16 kHz chunks. For offline CUDA inference with Transformers 5.27.1, set `USE_HUB_KERNELS=0` before starting Python to avoid fetching optional kernels.
+
+Keep the upstream training environment separate. LLaVA-NeXT's training extras pin an older PyTorch and Transformers stack. The local requirements cover the helpers and do not install the entire upstream inference pipeline.
 
 It is part of the LearnOpenCV blog post - [Video-RAG: Training-Free Retrieval for Long-Video LVLMs](https://learnopencv.com/video-rag-for-long-videos/).
 
