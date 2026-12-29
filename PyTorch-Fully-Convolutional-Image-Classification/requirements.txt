@@ -1,3 +1,7 @@
-torch==1.4
-torchvision==0.5.0
-opencv-python>=3.4.1.15
+# CPU examples tested with Python 3.12.
+torch==2.13.0
+torchvision==0.28.0
+numpy==1.26.4
+Pillow>=13.0.0,<14
+opencv-python==4.11.0.86
+torchsummary==1.5.1

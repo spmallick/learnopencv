@@ -1,12 +1,9 @@
 import torch
 import torch.nn as nn
 from torchvision import models
-from torch.hub import load_state_dict_from_url
 
-from PIL import Image
 import cv2
 import numpy as np
-from matplotlib import pyplot as plt
 
 from torchvision import transforms
 from torchsummary import summary
@@ -22,7 +19,9 @@ class FullyConvolutionalResnet18(models.ResNet):
         # https://github.com/pytorch/vision/blob/b2e95657cd5f389e3973212ba7ddbdcc751a7878/torchvision/models/resnet.py
         super().__init__(block=models.resnet.BasicBlock, layers=[2, 2, 2, 2], num_classes=num_classes, **kwargs)
         if pretrained:
-            state_dict = load_state_dict_from_url(models.resnet.model_urls["resnet18"], progress=True)
+            # Use the same ImageNet training run through the public weights API.
+            weights = models.ResNet18_Weights.IMAGENET1K_V1
+            state_dict = weights.get_state_dict(progress=True, check_hash=True)
             self.load_state_dict(state_dict)
 
         # Replace AdaptiveAvgPool2d with standard AvgPool2d 

@@ -28,7 +28,7 @@ def classify_grayscale():
     model = torch.nn.Sequential(
         torch.nn.Conv2d(in_channels=1, out_channels=3, kernel_size=1, bias=False),
         torch.nn.BatchNorm2d(num_features=3),
-        models.resnet18(pretrained=True),
+        models.resnet18(weights=models.ResNet18_Weights.IMAGENET1K_V1),
     )
     model[0].weight.data.fill_(1.0)
     model[1].running_mean.copy_(imagenet_means)
@@ -46,7 +46,7 @@ def classify_colorful():
 
     image = (image / 255.0 - imagenet_means) / imagenet_stds
     image = image.transpose(2, 0, 1)
-    model = models.resnet18(pretrained=True)
+    model = models.resnet18(weights=models.ResNet18_Weights.IMAGENET1K_V1)
     classify_image(image, model)
 
 

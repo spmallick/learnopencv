@@ -2,7 +2,6 @@ import torch
 from torch import nn
 
 from torchvision import models
-from torch.hub import load_state_dict_from_url
 
 import time
 from tqdm import tqdm
@@ -16,7 +15,9 @@ class Model(models.ResNet):
 
         super().__init__(block=models.resnet.BasicBlock, layers=[2, 2, 2, 2], num_classes=num_classes, **kwargs)
         if pretrained:
-            state_dict = load_state_dict_from_url(models.resnet.model_urls["resnet18"], progress=True)
+            # Use the same ImageNet training run through the public weights API.
+            weights = models.ResNet18_Weights.IMAGENET1K_V1
+            state_dict = weights.get_state_dict(progress=True, check_hash=True)
             self.load_state_dict(state_dict)
 
         self.last_conv = torch.nn.Conv2d(in_channels=self.fc.in_features, out_channels=num_classes, kernel_size=1)
@@ -58,11 +59,12 @@ def surgery():
         pred, class_idx = torch.max(preds, dim=1)
         row_max, row_idx = torch.max(pred, dim=1)
         col_max, col_idx = torch.max(row_max, dim=1)
-        print('Most confident class: ', class_idx[0, col_idx, row_idx[0, col_idx]].item())
+        # row_idx holds the best row for each column of the response map.
+        best_class = class_idx[0, row_idx[0, col_idx], col_idx].item()
+        print('Most confident class: ', best_class)
 
         preds = torch.softmax(preds, dim=1)
-        score_map = preds[0, class_idx[0, col_idx, row_idx[0, col_idx]], :, :].cpu().numpy()
-        score_map = score_map[0]
+        score_map = preds[0, best_class, :, :].cpu().numpy()
         score_map = np.expand_dims(score_map, -1)
         score_map = np.repeat(score_map, 3, axis=2)
         score_map = cv2.resize(score_map, (original_image.shape[1], original_image.shape[0]))

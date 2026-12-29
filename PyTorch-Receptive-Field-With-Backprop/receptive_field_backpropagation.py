@@ -31,7 +31,8 @@ def backprop_receptive_field(image, predicted_class, scoremap, use_max_activatio
     input = torch.ones_like(image, requires_grad=True)
 
     out = model(input)
-    grad = torch.zeros_like(out, requires_grad=True)
+    # The backward seed is filled in place and needs no gradient of its own.
+    grad = torch.zeros_like(out)
 
     if not use_max_activation:
         grad[0, predicted_class] = scoremap
@@ -41,7 +42,7 @@ def backprop_receptive_field(image, predicted_class, scoremap, use_max_activatio
         max_row_id = max_row_id[0, max_col_id]
         print('Coords of the max activation:', max_row_id.item(), max_col_id.item())
 
-        grad[0, 0, max_row_id, max_col_id] = 1
+        grad[0, predicted_class, max_row_id, max_col_id] = 1
 
     out.backward(gradient=grad)
     gradient_of_input = input.grad[0, 0].data.numpy()

@@ -7,7 +7,7 @@ import numpy as np
 
 
 def classify_image(image):
-    model = models.resnet18(pretrained=True).eval()
+    model = models.resnet18(weights=models.ResNet18_Weights.IMAGENET1K_V1).eval()
 
     imagenet_means = [0.485, 0.456, 0.406][::-1]
     imagenet_stds = [0.229, 0.224, 0.225][::-1]
