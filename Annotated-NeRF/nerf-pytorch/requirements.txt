@@ -1,9 +1,11 @@
-torch==1.11.0
-torchvision>=0.9.1
+torch==2.13.0
+torchvision==0.28.0
 imageio
 imageio-ffmpeg
 matplotlib
 configargparse
 tensorboard>=2.0
 tqdm
-opencv-python
+opencv-python==4.11.0.86
+numpy==1.26.4
+Pillow>=13.0.0,<14
