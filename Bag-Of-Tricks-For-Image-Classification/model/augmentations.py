@@ -3,16 +3,26 @@ import numpy as np
 from albumentations.pytorch import ToTensorV2
 
 
+class ImageTransform:
+    """Adapt ImageFolder's PIL images to Albumentations in each loader worker."""
+
+    def __init__(self, transforms):
+        self.transforms = transforms
+
+    def __call__(self, image):
+        return self.transforms(image=np.array(image))
+
+
 def get_training_augmentation():
     augmentations_train = A.Compose(
         [
-            A.RandomResizedCrop(224, 224, scale=(0.8, 1.0)),
+            A.RandomResizedCrop(size=(224, 224), scale=(0.8, 1.0)),
             A.HorizontalFlip(),
             A.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
             ToTensorV2(),
         ],
     )
-    return lambda img: augmentations_train(image=np.array(img))
+    return ImageTransform(augmentations_train)
 
 
 def get_test_augmentation():
@@ -24,7 +34,7 @@ def get_test_augmentation():
             ToTensorV2(),
         ],
     )
-    return lambda img: augmentations_val(image=np.array(img))
+    return ImageTransform(augmentations_val)
 
 
 def unnormalize(tensor):
