@@ -6,17 +6,14 @@ import gradio as gr
 import numpy as np
 
 # Make sure these are your local imports from your project.
-from model import create_model
-from config import NUM_CLASSES, DEVICE, CLASSES
+from model import load_inference_model
+from config import DEVICE, CLASSES
 
 # ----------------------------------------------------------------
 # GLOBAL SETUP
 # ----------------------------------------------------------------
 # Create the model and load the best weights.
-model = create_model(num_classes=NUM_CLASSES)
-checkpoint = torch.load("outputs/best_model_79.pth", map_location=DEVICE)
-model.load_state_dict(checkpoint["model_state_dict"])
-model.to(DEVICE).eval()
+model = load_inference_model()
 
 # Create a colors array for each class index.
 # (length matches len(CLASSES), including background if you wish).
@@ -113,7 +110,6 @@ def img_inf(image_path, resize_dim, threshold):
     """
     Gradio function for image inference.
     :param image_path: File path from Gradio (uploaded image).
-    :param model_name: Selected model from Radio (not used if only one model).
     Returns: A NumPy image array with bounding boxes.
     """
     if image_path is None:
@@ -189,7 +185,7 @@ def vid_inf(video_path, resize_dim, threshold):
 
 # For demonstration, we define two possible model radio choices.
 # You can ignore or expand this if you only use RetinaNet.
-resize_dim = gr.Slider(100, 1024, value=640, label="Resize Dimension", info="Resize image to this dimension")
+resize_dim = gr.Slider(100, 1024, value=640, step=1, label="Resize Dimension", info="Resize image to this dimension")
 threshold = gr.Slider(0, 1, value=0.5, label="Threshold", info="Confidence threshold for detection")
 inputs_image = gr.Image(type="filepath", label="Input Image")
 outputs_image = gr.Image(type="numpy", label="Output Image")
@@ -199,12 +195,12 @@ interface_image = gr.Interface(
     inputs=[inputs_image, resize_dim, threshold],
     outputs=outputs_image,
     title="Image Inference",
-    description="Upload your photo, select a model, and see the results!",
-    examples=[["examples/buffalo.jpg"], ["examples/zebra.jpg"]],
+    description="Upload a photo to detect wildlife.",
+    examples=[[p] for p in ("examples/buffalo.jpg", "examples/zebra.jpg") if os.path.isfile(p)] or None,
     cache_examples=False,
 )
 
-resize_dim = gr.Slider(100, 1024, value=640, label="Resize Dimension", info="Resize image to this dimension")
+resize_dim = gr.Slider(100, 1024, value=640, step=1, label="Resize Dimension", info="Resize image to this dimension")
 threshold = gr.Slider(0, 1, value=0.5, label="Threshold", info="Confidence threshold for detection")
 input_video = gr.Video(label="Input Video")
 
@@ -218,18 +214,16 @@ interface_video = gr.Interface(
     outputs=[output_frame, output_video_file],
     title="Video Inference",
     description="Upload your video and see the processed output!",
-    examples=[["examples/elephants.mp4"], ["examples/rhino.mp4"]],
+    examples=[[p] for p in ("examples/elephants.mp4", "examples/rhino.mp4") if os.path.isfile(p)] or None,
     cache_examples=False,
 )
 
 # Combine them in a Tabbed Interface
-demo = (
-    gr.TabbedInterface(
-        [interface_image, interface_video],
-        tab_names=["Image", "Video"],
-        title="FineTuning RetinaNet for Wildlife Animal Detection",
-        theme="gstaff/xkcd",
-    )
-    .queue()
-    .launch()
-)
+demo = gr.TabbedInterface(
+    [interface_image, interface_video],
+    tab_names=["Image", "Video"],
+    title="FineTuning RetinaNet for Wildlife Animal Detection",
+).queue()
+
+if __name__ == "__main__":
+    demo.launch(theme="gstaff/xkcd")

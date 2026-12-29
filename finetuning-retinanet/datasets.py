@@ -192,6 +192,8 @@ def create_valid_loader(valid_dataset, num_workers=0):
 # Debug/demo if run directly
 # ---------------------------------------------------------
 if __name__ == "__main__":
+    import matplotlib.pyplot as plt
+
     # Example usage with no transforms for debugging
     dataset = CustomDataset(dir_path=TRAIN_DIR, width=RESIZE_TO, height=RESIZE_TO, classes=CLASSES, transforms=None)
     print(f"Number of training images: {len(dataset)}")
@@ -223,14 +225,18 @@ if __name__ == "__main__":
             cv2.rectangle(img, (x1, y1), (x2, y2), (0, 0, 255), 2)
             cv2.putText(img, class_str, (x1, max(y1 - 5, 0)), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 0, 255), 2)
 
-        cv2.imshow("Sample", img)
-        cv2.waitKey(0)
+        # Match the training preview on systems with headless OpenCV.
+        figure, axis = plt.subplots()
+        axis.imshow(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
+        axis.set_title("Sample")
+        axis.axis("off")
+        plt.show()
+        plt.close(figure)
 
     # Visualize a few samples
     NUM_SAMPLES_TO_VISUALIZE = 10
-    for i in range(NUM_SAMPLES_TO_VISUALIZE):
+    for i in range(min(len(dataset), NUM_SAMPLES_TO_VISUALIZE)):
         image, target = dataset[i]  # No transforms in this example
         # `image` is shape (H, W, 3) in [0..1]
         print(f"Visualizing sample {i}, boxes: {target['boxes'].shape[0]}")
         visualize_sample(image, target)
-    cv2.destroyAllWindows()
