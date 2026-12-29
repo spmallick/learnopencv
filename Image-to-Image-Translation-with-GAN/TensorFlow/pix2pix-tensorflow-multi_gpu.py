@@ -17,6 +17,8 @@ for device in physical_devices:
 
 mirrored_strategy = tf.distribute.MirroredStrategy()
 
+os.makedirs('model_objective', exist_ok=True)
+
 BUFFER_SIZE = 400
 BATCH_SIZE = 128
 IMG_WIDTH = 256
@@ -27,7 +29,7 @@ IMG_HEIGHT = 256
 
 
 
-n_gpu = 4
+n_gpu = mirrored_strategy.num_replicas_in_sync
 
 
 def imshow(image, figsize=(6,6)):
@@ -337,8 +339,8 @@ def train_step(inputs):
 
         disc_real_output = discriminator([input_image, target], training=True)
         disc_generated_output = discriminator([input_image, gen_output], training=True)
-        real_targets = tf.ones_like(real_output)
-        fake_targets = tf.zeros_like(real_output)
+        real_targets = tf.ones_like(disc_real_output)
+        fake_targets = tf.zeros_like(disc_generated_output)
 
         gen_total_loss, gen_gan_loss, l1_loss = generator_loss(disc_generated_output, gen_output, target, real_targets)
         disc_loss = discriminator_loss(disc_real_output, disc_generated_output, real_targets, fake_targets)
@@ -395,7 +397,7 @@ def fit():
     print('Epoch: [%d/%d]: D_loss: %.3f, G_loss: %.3f, L1_loss: %.3f'  % (
         (epoch), EPOCHS, disc_loss, gan_loss, l1_loss))
 
-    generator.save_weights('model_objective/gen_'+ str(epoch) + '.h5')
+    generator.save_weights('model_objective/gen_'+ str(epoch) + '.weights.h5')
 
 
 fit()

@@ -1,3 +1,4 @@
+import os
 import torch
 import numpy as np
 import torch.nn as nn
@@ -20,6 +21,9 @@ from matplotlib import gridspec
 
 torch.manual_seed(1)
 
+
+os.makedirs('torch/images', exist_ok=True)
+os.makedirs('torch/training_weights', exist_ok=True)
 
 def resolve_device():
     if not torch.cuda.is_available():
@@ -241,7 +245,7 @@ for epoch in range(1, num_epochs+1):
     torch.save(generator.state_dict(), 'torch/training_weights/generator_epoch_%d.pth' % (epoch))
     torch.save(discriminator.state_dict(), 'torch/training_weights/discriminator_epoch_%d.pth' % (epoch))
 
-generator.load_state_dict(torch.load('torch/training_weights/generator_epoch_1.pth'), strict=False)
+generator.load_state_dict(torch.load('torch/training_weights/generator_epoch_1.pth', map_location=device, weights_only=True))
 generator.eval()
 
 # example of interpolating between generated faces

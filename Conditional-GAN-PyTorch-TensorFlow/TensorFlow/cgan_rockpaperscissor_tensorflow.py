@@ -1,4 +1,4 @@
-import cv2
+import os
 import tensorflow as tf
 from tensorflow.keras import layers
 from IPython import display
@@ -7,6 +7,9 @@ import numpy as np
 import time
 import tensorflow_datasets as tfds
 from matplotlib import gridspec
+
+os.makedirs('rock-paper-scissors/images', exist_ok=True)
+os.makedirs('rock-paper-scissors/training_weights', exist_ok=True)
 
 ds = tfds.load('RockPaperScissors', split='train', as_supervised=True, shuffle_files=True)
 
@@ -188,8 +191,8 @@ def discriminator_loss(label, output):
     return disc_loss
 
 learning_rate = 0.0002 
-generator_optimizer = tf.keras.optimizers.Adam(lr = 0.0002, beta_1 = 0.5, beta_2 = 0.999 )
-discriminator_optimizer = tf.keras.optimizers.Adam(lr = 0.0002, beta_1 = 0.5, beta_2 = 0.999 )
+generator_optimizer = tf.keras.optimizers.Adam(learning_rate = 0.0002, beta_1 = 0.5, beta_2 = 0.999 )
+discriminator_optimizer = tf.keras.optimizers.Adam(learning_rate = 0.0002, beta_1 = 0.5, beta_2 = 0.999 )
 
 num_examples_to_generate = 25
 # We will reuse this seed overtime to visualize progress
@@ -221,7 +224,7 @@ def generate_and_save_images(model, epoch, test_input):
 @tf.function
 def train_step(images,target):
     # noise vector sampled from normal distribution
-    noise = tf.random.normal([target.shape[0], latent_dim])
+    noise = tf.random.normal([tf.shape(target)[0], latent_dim])
     # Train Discriminator with real labels
     with tf.GradientTape() as disc_tape1:
         generated_images = conditional_gen([noise,target], training=True)
@@ -283,8 +286,8 @@ def train(dataset, epochs):
                               epoch + 1,
                               seed)
 
-        conditional_gen.save_weights('rock-paper-scissors/training_weights/gen_'+ str(epoch)+'.h5')
-        conditional_discriminator.save_weights('rock-paper-scissors/training_weights/disc_'+ str(epoch)+'.h5')    
+        conditional_gen.save_weights('rock-paper-scissors/training_weights/gen_'+ str(epoch)+'.weights.h5')
+        conditional_discriminator.save_weights('rock-paper-scissors/training_weights/disc_'+ str(epoch)+'.weights.h5')
         print ('Time for epoch {} is {} sec'.format(epoch + 1, time.time()-start))
 
     # Generate after the final epoch
@@ -297,9 +300,10 @@ def label_gen(n_classes):
     lab = tf.random.uniform((1,), minval=0, maxval=n_classes, dtype=tf.dtypes.int32, seed=None, name=None)
     return tf.repeat(lab, [25], axis=None, name=None)
 
-train(ds, 2)
+epochs = 2
+train(ds, epochs)
 
-conditional_gen.load_weights('rock-paper-scissors/training_weights/gen_99.h5')
+conditional_gen.load_weights(f'rock-paper-scissors/training_weights/gen_{epochs - 1}.weights.h5')
 
 def generate_images(model, test_input):
   # Notice `training` is set to False.

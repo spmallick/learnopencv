@@ -16,6 +16,9 @@ for device in physical_devices:
     tf.config.experimental.set_memory_growth(device, True)
 
 
+os.makedirs('model_single', exist_ok=True)
+os.makedirs('results_images_single', exist_ok=True)
+
 BUFFER_SIZE = 400
 BATCH_SIZE = 32
 IMG_WIDTH = 256
@@ -365,7 +368,7 @@ def fit(train_ds, epochs, test_ds):
          tf.math.reduce_mean(G_loss_list),  tf.math.reduce_mean(L1_loss_list)))
 
 
-    generator.save_weights('model_single/gen_'+ str(epoch) + '.h5')
+    generator.save_weights('model_single/gen_'+ str(epoch) + '.weights.h5')
     print ('Time taken for epoch {} is {} sec\n'.format(epoch + 1,
                                                     time.time()-start))
 

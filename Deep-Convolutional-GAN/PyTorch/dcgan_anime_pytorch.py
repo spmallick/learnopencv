@@ -12,10 +12,12 @@ from torchsummary import summary
 import datetime
 import matplotlib.pyplot as plt
 
-os.environ['CUDA_VISIBLE_DEVICES'] = '0'
 
 torch.manual_seed(1)
 
+
+os.makedirs('dcgan/torch/images', exist_ok=True)
+os.makedirs('dcgan/torch/training_weights', exist_ok=True)
 
 def resolve_device():
     if not torch.cuda.is_available():

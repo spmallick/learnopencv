@@ -1,15 +1,12 @@
-import imageio
 import glob
 import os
 import time
-import cv2
 import tensorflow as tf
 from tensorflow.keras import layers
 from IPython import display
 import matplotlib.pyplot as plt
 import numpy as np
 from tensorflow.keras import backend as K
-from sklearn.manifold import TSNE
 import matplotlib.pyplot as plt
 from tensorflow import keras
 from matplotlib import pyplot
@@ -18,6 +15,9 @@ from numpy.random import randn
 from numpy.random import randint
 from numpy import linspace
 from matplotlib import pyplot
+
+os.makedirs('fashion/images', exist_ok=True)
+os.makedirs('fashion/training_weights', exist_ok=True)
 
 (x_train, y_train), (x_test, y_test) = tf.keras.datasets.fashion_mnist.load_data()
 x_train = x_train.reshape(x_train.shape[0], 28, 28, 1).astype('float32')
@@ -139,8 +139,8 @@ def discriminator_loss(label, output):
     return disc_loss
 
 learning_rate = 0.0002 
-generator_optimizer = tf.keras.optimizers.Adam(lr = 0.0002, beta_1 = 0.5, beta_2 = 0.999 )
-discriminator_optimizer = tf.keras.optimizers.Adam(lr = 0.0002, beta_1 = 0.5, beta_2 = 0.999 )
+generator_optimizer = tf.keras.optimizers.Adam(learning_rate = 0.0002, beta_1 = 0.5, beta_2 = 0.999 )
+discriminator_optimizer = tf.keras.optimizers.Adam(learning_rate = 0.0002, beta_1 = 0.5, beta_2 = 0.999 )
 
 num_examples_to_generate = 25
 latent_dim  = 100
@@ -156,7 +156,7 @@ print(conditional_gen.input)
 @tf.function
 def train_step(images,target):
     # noise vector sampled from normal distribution
-    noise = tf.random.normal([target.shape[0], latent_dim])
+    noise = tf.random.normal([tf.shape(target)[0], latent_dim])
     # Train Discriminator with real labels
     with tf.GradientTape() as disc_tape1:
         generated_images = conditional_gen([noise,target], training=True)
@@ -214,12 +214,12 @@ def train(dataset, epochs):
                               epoch + 1,
                               seed)
 
-#         # Save the model every 15 epochs
-#         if (epoch + 1) % 15 == 0:
+#         # Save every 15 epochs and after the final epoch
+#         if (epoch + 1) % 15 == 0 or epoch + 1 == epochs:
 #             checkpoint.save(file_prefix = checkpoint_prefix)
 
-        conditional_gen.save_weights('fashion/training_weights/gen_'+ str(epoch)+'.h5')
-        conditional_discriminator.save_weights('fashion/training_weights/disc_'+ str(epoch)+'.h5')    
+        conditional_gen.save_weights('fashion/training_weights/gen_'+ str(epoch)+'.weights.h5')
+        conditional_discriminator.save_weights('fashion/training_weights/disc_'+ str(epoch)+'.weights.h5')
         print ('Time for epoch {} is {} sec'.format(epoch + 1, time.time()-start))
 
     # Generate after the final epoch
@@ -265,9 +265,10 @@ def generate_and_save_images(model, epoch, test_input):
     plt.savefig('fashion/images/image_at_epoch_{:d}.png'.format(epoch))
     plt.show()
 
-train(train_dataset, 2)
+epochs = 2
+train(train_dataset, epochs)
 
-conditional_gen.load_weights('fashion/training_weights/gen_1.h5')
+conditional_gen.load_weights(f'fashion/training_weights/gen_{epochs - 1}.weights.h5')
 
 # example of interpolating between generated faces
 
@@ -295,7 +296,7 @@ def interpolate_points(p1, p2, n_steps=10):
 # load model
 pts = generate_latent_points(100, 2)
 # interpolate points in latent space
-interpolated = interpolate_points(pts[0], pts[1])
+interpolated = tf.convert_to_tensor(interpolate_points(pts[0], pts[1]), dtype=tf.float32)
 # generate images
 from matplotlib import gridspec
 

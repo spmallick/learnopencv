@@ -1,9 +1,10 @@
 # Requires Python 3.12.x
-numpy==1.26.4
-tensorflow==2.16.1
-torch==2.8.0
+numpy==2.2.6
+tensorflow==2.20.0
+keras==3.16.0
+torch==2.13.0
 torchsummary==1.5.1
-torchvision==0.23.0
-tqdm==4.67.1
+torchvision==0.28.0
+tqdm==4.70.2
 matplotlib
 ipython
