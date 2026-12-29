@@ -32,8 +32,9 @@ def main():
         image_name_raw = os.path.join(img_path, src_img)
 
         try:
-            Image.open(image_name_raw)
-        except:
+            with Image.open(image_name_raw) as image:
+                image.verify()
+        except OSError:
             continue
 
         if np.sum(item_labels) == 0:
@@ -45,7 +46,7 @@ def main():
             orig_name = name_map[index[0]][0]
             is_test_item = orig_name in test_images
 
-        item = {'image_name': image_name_raw, 'image_labels': classes[np.argwhere(item_labels > 0)[:, 0]].tolist()}
+        item = {'image_name': src_img, 'image_labels': classes[np.argwhere(item_labels > 0)[:, 0]].tolist()}
         if is_test_item:
             test_samples.append(item)
         else:
@@ -54,10 +55,10 @@ def main():
     print('Test size:', len(test_samples), 'Train size:', len(train_samples))
 
     with open(os.path.join(img_path, 'train.json'), 'w') as fp:
-        json.dump({'samples': train_samples, 'labels': classes}, fp, indent=3)
+        json.dump({'samples': train_samples, 'labels': classes.tolist()}, fp, indent=3)
 
     with open(os.path.join(img_path, 'test.json'), 'w') as fp:
-        json.dump({'samples': test_samples, 'labels': classes}, fp, indent=3)
+        json.dump({'samples': test_samples, 'labels': classes.tolist()}, fp, indent=3)
 
 
 if __name__ == '__main__':
