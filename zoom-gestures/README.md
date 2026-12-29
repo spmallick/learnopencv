@@ -13,7 +13,9 @@ source zoom-gestures/bin/activate
 pip3 install -r requirements.txt
 ```
 
-This project was validated with Python 3.12.x.
+Use Python 3.12. The first run downloads the official MediaPipe [hand](https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task), [face](https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite) and [landscape selfie](https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter_landscape/float16/1/selfie_segmenter_landscape.tflite) models as each feature is used. For offline use, save these three files under their original names in `~/.cache/learnopencv/mediapipe` or set `MEDIAPIPE_MODEL_DIR` to your model directory. The loader checks the SHA-256 hashes before inference.
+
+Test the preview before joining a call. The single-face check can miss people or temporarily hide the video when detection fails.
 
 ### Virtual Camera Setup
 

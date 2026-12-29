@@ -1,5 +1,8 @@
 # Imports
 import math
+from functools import lru_cache
+
+from .mp_models import model_bytes
 import cv2
 import numpy as np
 import mediapipe as mp
@@ -16,10 +19,12 @@ detect_face_status = False
 # Set default Zoom Factor
 zoom_factor = 1
 
-# Initialization of mediapipe Hands
-mp_hands = mp.solutions.hands
-hands = mp_hands.Hands()
-"""MediaPipe Hands() """
+
+@lru_cache(maxsize=1)
+def _hand_landmarker():
+    base = mp.tasks.BaseOptions(model_asset_buffer=model_bytes("hand_landmarker.task"))
+    options = mp.tasks.vision.HandLandmarkerOptions(base_options=base, num_hands=2)
+    return mp.tasks.vision.HandLandmarker.create_from_options(options)
 
 
 def mediapipe_gestures(img, cropped_img):
@@ -34,7 +39,9 @@ def mediapipe_gestures(img, cropped_img):
     # Crop the image for area specific detection
     cropped_img_rgb = cv2.cvtColor(cropped_img, cv2.COLOR_BGR2RGB)
     # Fetch the results on cropped image
-    results = hands.process(cropped_img_rgb)
+    results = _hand_landmarker().detect(
+        mp.Image(image_format=mp.ImageFormat.SRGB, data=cropped_img_rgb)
+    )
 
     # Set global variable values
     global video_status
@@ -50,11 +57,11 @@ def mediapipe_gestures(img, cropped_img):
         detect_face_status = False
     # Create frame with a black img
     stopped_img = np.zeros([100, 100, 3], dtype=np.uint8)
-    if results.multi_hand_landmarks:
-        for handLms in results.multi_hand_landmarks:
+    if results.hand_landmarks:
+        for handLms in results.hand_landmarks:
             zoom_arr = []  # coordinates of points on index finger and thumb top
             h, w, c = img.shape
-            landmarks = handLms.landmark
+            landmarks = handLms
             for lm_id, lm in enumerate(landmarks):
                 # Convert landmark coordinates to actual image coordinates
                 cx, cy = int(lm.x * w), int(lm.y * h)
