@@ -105,7 +105,7 @@ All of the above are in `.gitignore`.
 
 - A **C++17** compiler, **CMake**, and **Ninja**
 - The **FFmpeg development libraries** (for reading/writing MP4)
-- **Python 3** with the packages pinned in `requirements.txt` (only to export the models)
+- **Python 3** with the packages in `requirements.txt` for the model export. Tested on Linux with Python 3.12, PyTorch 2.13.0, Torchvision 0.28.0, ONNX 1.22.0 and the CPU build of ONNX Runtime 1.32.0. The C++ demos run the exported models with OpenCV.
 
 On MSYS2 (Windows): `pacman -S mingw-w64-ucrt-x86_64-{cmake,ninja,ffmpeg}`
 On Debian/Ubuntu: `apt install cmake ninja-build libavcodec-dev libavformat-dev libswscale-dev`
@@ -122,8 +122,10 @@ cmake --build build
 
 # 3. Reproduce every result. First run auto-exports the models, then runs
 #    each demo on assets/ and writes annotated results into outputs/.
+# Run in an isolated Python environment. Use the CPU exporter and the
+# installed packages, even if the machine also has a CUDA GPU.
 python3 -m pip install -r requirements.txt
-./reproduce.sh
+CUDA_VISIBLE_DEVICES="" YOLO_AUTOINSTALL=false bash reproduce.sh
 ```
 
 On Windows/MinGW use `-DOpenCV_DIR=$(pwd)/opencv5_install/x64/mingw/lib` in step 2.
