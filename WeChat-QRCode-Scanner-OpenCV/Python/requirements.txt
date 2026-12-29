@@ -1,1 +1,2 @@
-opencv-contrib-python==4.5.4.58
+opencv-contrib-python==4.11.0.86
+numpy==1.26.4
