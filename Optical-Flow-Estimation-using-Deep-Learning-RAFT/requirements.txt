@@ -3,4 +3,5 @@ numpy>=1.26.4,<2
 opencv-python>=4.10.0.84,<5
 scipy>=1.13,<1.16
 torch==2.13.0
+setuptools==84.2.1
 torchvision==0.28.0

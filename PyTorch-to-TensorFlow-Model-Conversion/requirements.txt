@@ -6,4 +6,5 @@ opencv-python==4.11.0.86
 tensorflow==2.20.0
 tf-keras==2.20.1
 torch==2.13.0
+setuptools==84.2.1
 torchvision==0.28.0

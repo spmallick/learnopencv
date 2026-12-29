@@ -3,6 +3,7 @@ numpy==2.2.6
 tensorflow==2.20.0
 keras==3.16.0
 torch==2.13.0
+setuptools==84.2.1
 torchsummary==1.5.1
 torchvision==0.28.0
 matplotlib

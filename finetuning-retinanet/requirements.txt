@@ -1,6 +1,7 @@
 # Requires Python 3.12.x
 opencv-python-headless==4.11.0.86
 torch==2.13.0
+setuptools==84.2.1
 torchvision==0.28.0
 gradio==6.34.0
 numpy==1.26.4

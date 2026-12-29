@@ -1,4 +1,5 @@
 torch==2.13.0
+setuptools==84.2.1
 torchvision==0.28.0
 imageio
 imageio-ffmpeg

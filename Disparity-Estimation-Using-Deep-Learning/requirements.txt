@@ -1,4 +1,5 @@
 torch==2.13.0
+setuptools==84.2.1
 torchvision==0.28.0
 Pillow>=13.0.0,<14
 numpy==1.26.4

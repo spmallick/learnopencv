@@ -4,6 +4,7 @@ scipy
 seaborn
 timm
 torch
+setuptools==84.2.1; python_version >= "3.10"
 # torchsummary==1.5.1
 torchvision
 tqdm==4.70.2
@@ -14,4 +15,3 @@ pandas
 regex
 tabulate
 thop
-dash-table

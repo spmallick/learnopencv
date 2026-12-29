@@ -6,5 +6,6 @@ Pillow>=10.4.0
 scikit-learn>=1.5,<1.7
 scipy>=1.13,<1.16
 torch==2.13.0
+setuptools==84.2.1
 torchvision==0.28.0
 tqdm>=4.66.5

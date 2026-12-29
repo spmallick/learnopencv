@@ -1,5 +1,6 @@
 # Python 3.11+; this CPU-side environment is separate from the CUDA benchmark.
 torch==2.13.0
+setuptools==84.2.1
 torchvision==0.28.0
 onnx==1.22.0
 onnxslim==0.1.90

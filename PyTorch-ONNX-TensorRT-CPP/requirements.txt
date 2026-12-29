@@ -3,4 +3,5 @@ albumentations>=1.4,<2
 onnx==1.22.0
 opencv-python-headless>=4.10.0.84,<5
 torch==2.13.0
+setuptools==84.2.1
 torchvision==0.28.0

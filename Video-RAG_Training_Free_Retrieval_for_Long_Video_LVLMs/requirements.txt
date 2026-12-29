@@ -10,6 +10,7 @@ numpy==1.26.4
 peft>=0.14.0
 Pillow==13.0.0
 torch==2.13.0
+setuptools==84.2.1
 torchvision==0.28.0
 tqdm==4.67.1
 transformers>=4.48.0

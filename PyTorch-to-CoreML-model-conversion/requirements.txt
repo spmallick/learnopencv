@@ -1,6 +1,7 @@
 # Tested with Python 3.12 on macOS arm64.
 numpy==1.26.4
 torch==2.13.0
+setuptools==84.2.1
 torchvision==0.28.0
 coremltools==9.0
 onnx==1.22.0
