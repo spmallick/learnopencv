@@ -21,8 +21,9 @@ upstream PyTorch model before publication.
 
 The ONNX file is hosted as a versioned LearnOpenCV GitHub Release asset so the
 repository checkout stays small. `getModels.sh` verifies the checksum before
-installing it. `export_onnx.py` reproduces the asset from an upstream checkout;
-its extra packages are listed in `requirements-export.txt`.
+installing it. `export_onnx.py` exports the same graph from an upstream checkout.
+Its dependencies are listed in `requirements-export.txt`. The exporter version
+is part of the ONNX file, so a new export can have a different checksum.
 
 ## Legacy Caffe Support Files
 
