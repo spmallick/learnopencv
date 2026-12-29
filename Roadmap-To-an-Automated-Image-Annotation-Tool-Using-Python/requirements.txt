@@ -1,2 +1,2 @@
-streamlit==1.13.0
-opencv-python-headless
+streamlit==1.69.0
+opencv-python-headless>=4.11,<5

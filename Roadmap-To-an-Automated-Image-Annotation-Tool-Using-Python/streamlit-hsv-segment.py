@@ -26,12 +26,18 @@ st.sidebar.markdown(css_string, unsafe_allow_html=True)
 upper_bound = []
 lower_bound = []
 
-line_hsv = cv2.imread('hsv-line.png')
+# OpenCV encodes hue in the range 0 to 179 for 8-bit HSV images.
+hue_strip = np.full((24, 180, 3), 255, dtype=np.uint8)
+hue_strip[:, :, 0] = np.arange(180, dtype=np.uint8)
+line_hsv = cv2.cvtColor(hue_strip, cv2.COLOR_HSV2BGR)
 
 if buffer is not None:
-	raw_bytes = np.asarray(bytearray(buffer.read()), dtype=np.uint8)
+	raw_bytes = np.frombuffer(buffer.getvalue(), dtype=np.uint8)
 	# Loads image in a BGR channel order.
-	image = cv2.imdecode(raw_bytes, cv2.IMREAD_COLOR)
+	image = cv2.imdecode(raw_bytes, cv2.IMREAD_COLOR) if raw_bytes.size else None
+	if image is None:
+		st.error("Choose a readable PNG or JPEG image.")
+		st.stop()
 
 	# Create placeholders to display input and output images.
 	placeholders = st.columns(2)
@@ -42,9 +48,9 @@ if buffer is not None:
 
 	st.image(line_hsv, channels='BGR')
 
-	hue = st.slider('Hue', 0, 255, [0, 40])
+	hue = st.slider('Hue', 0, 179, [0, 40])
 	sat = st.slider('Saturation', 0, 255, [70, 255])
-	val = st.slider('Lightness', 0, 255, [70, 255])
+	val = st.slider('Value', 0, 255, [70, 255])
 
 	lower_bound = [hue[0], sat[0], val[0]]
 	upper_bound = [hue[1], sat[1], val[1]]

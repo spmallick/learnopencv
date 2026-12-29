@@ -1,5 +1,7 @@
 import cv2
-import time 
+import time
+import argparse
+from pathlib import Path
 
 
 def get_filtered_bboxes(img, min_area_ratio=0.001):
@@ -14,7 +16,7 @@ def get_filtered_bboxes(img, min_area_ratio=0.001):
     # Sort the contours according to area, larger to smaller.
     sorted_cnt = sorted(contours, key=cv2.contourArea, reverse = True)
     # Remove max area, outermost contour.
-    sorted_cnt.remove(sorted_cnt[0])
+    sorted_cnt = sorted_cnt[1:]
     # Container to store filtered bboxes.
     bboxes = []
     # Image area.
@@ -51,40 +53,47 @@ def draw_annotations(img, bboxes, thickness=2, color=(0,255,0)):
 
 
 #============================================INITIALIZATIONS============================================#
-cap = cv2.VideoCapture('Media/stags.mp4')
+parser = argparse.ArgumentParser(description="Annotate the bundled stags video.")
+parser.add_argument("--output", default="annotated-stags.mp4", help="Where to write the comparison video.")
+parser.add_argument("--no-display", action="store_true", help="Skip preview windows on desktop OpenCV.")
+args = parser.parse_args()
+preview = not args.no_display and bool(cv2.currentUIFramework())
+
+source = Path(__file__).resolve().parent / "Media" / "stags.mp4"
+cap = cv2.VideoCapture(str(source))
 ret, frame = cap.read()
+if not ret:
+    cap.release()
+    raise OSError(f"Could not read {source}")
 height, width = frame.shape[:2]
 fps = cap.get(cv2.CAP_PROP_FPS)
-ksize=3
-kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (ksize, ksize))
-
-out = cv2.VideoWriter('annotated-stags.mp4', cv2.VideoWriter_fourcc(*'mp4v'), fps, (2*width, height))
-#========================================================================================================#
+kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))
+out = cv2.VideoWriter(args.output, cv2.VideoWriter_fourcc(*'mp4v'), fps, (2*width, height))
+if not out.isOpened():
+    cap.release()
+    raise OSError(f"Could not create {args.output}")
 
 fps_cont = []
 thresh_fps_cont = []
 morph_fps_cont = []
 cont_an_cont = []
 
-while True:
-    t_ = time.time()
-    ret, frame = cap.read()
-    if not ret:
-        break
+while ret:
+    t_ = time.perf_counter()
     gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-    t0 = time.time()
+    t0 = time.perf_counter()
     ret, thresh = cv2.threshold(gray, 127, 255, cv2.THRESH_BINARY_INV)
-    t1 = time.time()
+    t1 = time.perf_counter()
     morphed = cv2.morphologyEx(thresh.copy(), cv2.MORPH_CLOSE, kernel)
     eroded = cv2.erode(morphed, kernel)
-    t2 = time.time()  
+    t2 = time.perf_counter()
     bboxes = get_filtered_bboxes(eroded, min_area_ratio=0.005)
-    t3 = time.time()
+    t3 = time.perf_counter()
     draw = draw_annotations(frame, bboxes)
     morphed = [morphed, morphed, morphed]
     morphed = cv2.merge(morphed)
     conc = cv2.hconcat([morphed, draw])
-    t4 = time.time()
+    t4 = time.perf_counter()
 
     t_thresh = t1 - t0
     t_thresh_fps = 1/(t_thresh)
@@ -102,7 +111,7 @@ while True:
     cont_avg_fps = int(sum(cont_an_cont)/len(cont_an_cont))
 
     t_net = t4 - t_
-    t_net_fps = 1/t_net 
+    t_net_fps = 1/t_net
     fps_cont.append(t_net_fps)
     avg_fps = int(sum(fps_cont)/len(fps_cont))
 
@@ -113,19 +122,14 @@ while True:
     cv2.putText(conc, f"Contour Analysis FPS: {cont_avg_fps}", (15, height-20), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0,0, 255), 1, cv2.LINE_AA)
     out.write(conc)
 
-    tshow = time.time()
-    cv2.imshow('Annotations', conc)
-    cv2.imshow('Morphed', morphed)
-    t_end = time.time()
-    key = cv2.waitKey(1)
-
-    if key == ord('q'):
-        break 
-    tttt = time.time()
-    print(tshow-t3)
-    print(f"FPS: {1/(tshow-t3)}")
-
+    if preview:
+        cv2.imshow('Annotations', conc)
+        cv2.imshow('Morphed', morphed)
+        if cv2.waitKey(1) == ord('q'):
+            break
+    ret, frame = cap.read()
 
 cap.release()
 out.release()
-cv2.destroyAllWindows()
+if preview:
+    cv2.destroyAllWindows()

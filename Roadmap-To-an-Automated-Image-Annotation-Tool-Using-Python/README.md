@@ -12,6 +12,15 @@ This repository contains code for the blog post [Roadmap-To-an-Automated-Image-A
 pip install -r requirements.txt
 ```
 
+Run either Streamlit app from this directory and upload a PNG or JPEG. Use the threshold settings or the HSV sliders to inspect the resulting mask.
+
+```shell
+streamlit run streamlit-threshold.py
+streamlit run streamlit-hsv-segment.py
+```
+
+To annotate the included video without opening any windows, run `python gray_scale_video.py --no-display --output stags-comparison.mp4`. The headless OpenCV package writes the comparison video directly. A desktop OpenCV build can also show preview windows if you omit `--no-display`.
+
 ---
 
 <p align="center">
