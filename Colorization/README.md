@@ -33,7 +33,7 @@ release, verifies SHA-256
 and only then installs it. See [ASSET_ATTRIBUTION.md](ASSET_ATTRIBUTION.md) for
 model provenance and the retained legacy Caffe files.
 
-To reproduce the release asset from an upstream checkout:
+Use a separate Python environment to export the model from an upstream checkout.
 
 ```bash
 python -m pip install -r requirements-export.txt
@@ -42,9 +42,10 @@ python export_onnx.py \
   --output models/colorization_eccv16.onnx
 ```
 
-The export requirements are pinned because ONNX serialization can change
-between exporter versions even when model predictions are numerically
-equivalent.
+The exporter uses PyTorch 2.13.0 and ONNX 1.22.0. With upstream
+commit `4f6009ed1495b1300231ebeb41cc4015557ddef7`, the new export has the same
+graph and parameters as the published model. The recorded PyTorch version
+changed, so the file checksum differs. Use `getModels.sh` when you need the exact release file.
 
 ## Python
 

@@ -1,4 +1,4 @@
 ipython==9.11.0
-onnx==1.20.1
+onnx==1.22.0
 scikit-image==0.26.0
-torch==2.10.0
+torch==2.13.0
