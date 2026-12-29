@@ -44,7 +44,7 @@ def get_embeddings(data_root, model_root, input_size=[112, 112], embedding_size=
 
     # load backbone weigths from a checkpoint
     backbone = Backbone(input_size)
-    backbone.load_state_dict(torch.load(model_root, map_location=torch.device("cpu")))
+    backbone.load_state_dict(torch.load(model_root, map_location="cpu", weights_only=True))
     backbone.to(device)
     backbone.eval()
 
