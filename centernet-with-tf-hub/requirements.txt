@@ -1,6 +1,7 @@
 # Requires Python 3.12.x
 opencv-python==4.11.0.86
-tensorflow==2.16.1
-tensorflow-hub==0.16.1
+tensorflow==2.20.0
+kagglehub==1.0.4
 matplotlib==3.9.2
-setuptools==80.9.0
+setuptools==84.2.1
+numpy==1.26.4
