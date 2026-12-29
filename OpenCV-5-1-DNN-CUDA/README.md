@@ -28,11 +28,13 @@ Run these commands from this folder. Use a separate export environment so the mo
 python3 -m venv .venv-export
 source .venv-export/bin/activate
 # Linux x86-64 only: install CPU PyTorch wheels before the remaining dependencies.
-# python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.10.0 torchvision==0.25.0
+# python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.13.0 torchvision==0.28.0
 python -m pip install -r requirements-export.txt
 python prepare_assets.py --output-dir assets
 deactivate
 ```
+
+The updated CPU exporter uses PyTorch 2.13.0, Torchvision 0.28.0, ONNX 1.22.0 and Pillow 13.0.0. It can produce different file hashes from the archived measurements. Keep each export report with its model. The published benchmark and its self-contained Colab notebook describe the original environment.
 
 The script downloads the original torchvision ViT-B/16 and ResNet-18 IMAGENET1K_V1 checkpoints, verifies their SHA-256 hashes, and writes fixed-batch and symbolic-batch ONNX files, 1,000 labels, two photographs and an export report per model. It checks logits against eager PyTorch before accepting each export. Allow several GB for the dependencies, models, temporary exports and weight cache. Copy the entire `assets/` directory to the benchmark machine if you exported elsewhere. [ViT-B/16 weights](https://docs.pytorch.org/vision/0.25/models/generated/torchvision.models.vit_b_16.html) · [ResNet-18 weights](https://docs.pytorch.org/vision/0.25/models/generated/torchvision.models.resnet18.html)
 
