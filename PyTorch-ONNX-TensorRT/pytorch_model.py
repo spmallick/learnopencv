@@ -68,6 +68,10 @@ def main():
         input_names=["input"],
         output_names=["output"],
         export_params=True,
+        # Preserve the single-file opset 18 graph understood by the TensorRT parser.
+        # The newer exporter changes the pooling and flatten operators.
+        dynamo=False,
+        opset_version=18,
     )
 
     onnx_model = onnx.load(onnx_file_path)
