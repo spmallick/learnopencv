@@ -6,6 +6,8 @@ A bot to automate Chrome Dino game using Feature Matching, AutoPyGUI and MSS.
 
 ### Install required packages
 
+Use Python 3.12 with Tkinter and a graphical desktop. Install the Tk bindings for your Python interpreter if `python -m tkinter` is unavailable. The packages below provide screen capture, computer vision and keyboard control.
+
 [<img src="https://learnopencv.com/wp-content/uploads/2022/07/download-button-e1657285155454.png" alt="download" width="200">](https://www.dropbox.com/sh/yjrnt9vhifvku8a/AABJaZvimTLz6PbaGCAbCGEVa?dl=1)
 
 ```

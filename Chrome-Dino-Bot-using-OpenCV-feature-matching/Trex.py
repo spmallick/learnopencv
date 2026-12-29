@@ -1,7 +1,7 @@
 import cv2
 import numpy as np
 # MSS library for screen capture.
-from mss import mss
+from mss import MSS
 from tkinter import *
 # PyAutoGUI for controlling keyboard inputs.
 import pyautogui as gui
@@ -17,6 +17,9 @@ def getMatches(ref_trex, captured_screen):
     # Detect and Compute.
     kp1, des1 = orb.detectAndCompute(ref_trex, None)
     kp2, des2 = orb.detectAndCompute(captured_screen, None)
+    # A blank capture has no descriptors. Let the caller offer manual selection.
+    if des1 is None or des2 is None:
+        return []
     # Match features.
     matcher = cv2.DescriptorMatcher_create(cv2.DESCRIPTOR_MATCHER_BRUTEFORCE_HAMMING)
     matches = matcher.match(des1, des2, None)
@@ -122,7 +125,7 @@ if __name__ == "__main__":
     ref_img = cv2.imread('trex.png')
     # Uncomment the following line if you are on Dark Mode.
     # ref_img = cv2.imread('tRexDark.jpg')
-    screen = mss()
+    screen = MSS()
     # Identify the display to capture.
     monitor = screen.monitors[1]
     # Check resolution info returned by mss.
@@ -141,9 +144,9 @@ if __name__ == "__main__":
     # Obtain keypoints.
     trex_keypoints = getMatches(ref_img, screen_img)
     # Convert to numpy array.
-    kp_arary = np.array(trex_keypoints)
+    keypoints = np.asarray(trex_keypoints, dtype=np.int32).reshape(-1, 2)
     # Get dimensions of the bounding rectangle.
-    x, y, w, h = cv2.boundingRect(np.int32(kp_arary))
+    x, y, w, h = cv2.boundingRect(keypoints)
     obtained_area = w * h
     # print('Obtained Area : ', obtained_area)
     # tested_area = wTrex * hTrex
