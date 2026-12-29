@@ -6,7 +6,21 @@ This repository contains code of our blog post [Optical Character Recognition us
 
 We will use PaddleOCR to perform OCR on various scenarios like Receipts, ID-cards, Road signs and more. This repository also focuses on comparing various models provided by PaddleOCR that are PP-OCRv3, PP-OCRv2, SRN and NRTR.
 
-## Requirements
+## Local PaddleOCR code
+
+For the bundled `PaddleOCR/` sources, use a separate Python 3.12 environment. We tested the following CPU setup on Linux. Run the commands from this tutorial folder.
+
+```sh
+cd PaddleOCR
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install paddlepaddle==3.3.1 -r requirements.txt
+python -m unittest discover -s tests -p "test_iaa_augment.py"
+```
+
+The detection configs keep their `IaaAugment` name. OpenCV and NumPy now implement the operations in those files. They support `Fliplr` with `p`, `Affine` with `rotate` and `Resize` with `size` as a scale or range. Custom configurations using other imgaug options need their own transforms. The tests check that the text polygons move with the pixels.
+
+## Notebook requirements
 - python-Levenshtein
 - paddlepaddle-gpu
 - paddleocr

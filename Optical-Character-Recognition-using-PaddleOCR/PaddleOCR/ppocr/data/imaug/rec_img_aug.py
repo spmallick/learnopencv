@@ -117,7 +117,7 @@ class NRTRRecResizeImg(object):
             return data
         if self.resize_type == 'PIL':
             image_pil = Image.fromarray(np.uint8(img))
-            img = image_pil.resize(self.image_shape, Image.ANTIALIAS)
+            img = image_pil.resize(self.image_shape, Image.Resampling.LANCZOS)
             img = np.array(img)
         if self.resize_type == 'OpenCV':
             img = cv2.resize(img, self.image_shape)

@@ -20,86 +20,80 @@ from __future__ import division
 from __future__ import print_function
 from __future__ import unicode_literals
 
+import cv2
 import numpy as np
-import imgaug
-import imgaug.augmenters as iaa
 
 
-class AugmenterBuilder(object):
-    def __init__(self):
-        pass
-
-    def build(self, args, root=True):
-        if args is None or len(args) == 0:
-            return None
-        elif isinstance(args, list):
-            if root:
-                sequence = [self.build(value, root=False) for value in args]
-                return iaa.Sequential(sequence)
-            else:
-                return getattr(iaa, args[0])(
-                    *[self.to_tuple_if_list(a) for a in args[1:]])
-        elif isinstance(args, dict):
-            cls = getattr(iaa, args['type'])
-            return cls(**{
-                k: self.to_tuple_if_list(v)
-                for k, v in args['args'].items()
-            })
-        else:
-            raise RuntimeError('unknown augmenter arg: ' + str(args))
-
-    def to_tuple_if_list(self, obj):
-        if isinstance(obj, list):
-            return tuple(obj)
-        return obj
+def _sample(value):
+    """Read a fixed value or sample a range from the training configuration."""
+    if isinstance(value, (tuple, list)):
+        low, high = value
+        return np.random.uniform(low, high)
+    return float(value)
 
 
-class IaaAugment():
+class IaaAugment:
+    """Apply the geometric operations used in the bundled detection configs.
+
+    Keep the original YAML name and accept both the named and positional forms.
+    Each random choice is shared between the image and every text polygon.
+    """
+
     def __init__(self, augmenter_args=None, **kwargs):
         if augmenter_args is None:
-            augmenter_args = [{
-                'type': 'Fliplr',
-                'args': {
-                    'p': 0.5
-                }
-            }, {
-                'type': 'Affine',
-                'args': {
-                    'rotate': [-10, 10]
-                }
-            }, {
-                'type': 'Resize',
-                'args': {
-                    'size': [0.5, 3]
-                }
-            }]
-        self.augmenter = AugmenterBuilder().build(augmenter_args)
+            augmenter_args = [
+                {"type": "Fliplr", "args": {"p": 0.5}},
+                {"type": "Affine", "args": {"rotate": [-10, 10]}},
+                {"type": "Resize", "args": {"size": [0.5, 3]}},
+            ]
+        if isinstance(augmenter_args, dict):
+            augmenter_args = [augmenter_args]
+        parameters = {"Fliplr": "p", "Affine": "rotate", "Resize": "size"}
+        self.operations = []
+        for item in augmenter_args:
+            if isinstance(item, dict):
+                name, args = item["type"], item["args"]
+            else:
+                name, value = item
+                args = {parameters.get(name): value}
+            if name not in parameters or set(args) != {parameters[name]}:
+                raise ValueError(f"Unsupported IaaAugment operation {item!r}")
+            self.operations.append((name, args[parameters[name]]))
 
     def __call__(self, data):
-        image = data['image']
-        shape = image.shape
-
-        if self.augmenter:
-            aug = self.augmenter.to_deterministic()
-            data['image'] = aug.augment_image(image)
-            data = self.may_augment_annotation(aug, data, shape)
-        return data
-
-    def may_augment_annotation(self, aug, data, shape):
-        if aug is None:
+        if not self.operations:
             return data
+        image = data["image"]
+        # Work on a copy so the caller's original labels remain available.
+        polys = np.array(data["polys"], dtype=np.float32, copy=True)
+        for name, parameter in self.operations:
+            height, width = image.shape[:2]
+            if name == "Fliplr":
+                if np.random.random() < parameter:
+                    image = cv2.flip(image, 1)
+                    if polys.size:
+                        # The labels use continuous coordinates on [0, width].
+                        polys[..., 0] = width - polys[..., 0]
+            elif name == "Affine":
+                # The configuration measures positive rotation clockwise.
+                angle = -_sample(parameter)
+                center = ((width - 1) / 2.0, (height - 1) / 2.0)
+                matrix = cv2.getRotationMatrix2D(center, angle, 1.0)
+                image = cv2.warpAffine(image, matrix, (width, height))
+                if polys.size:
+                    # Pixel centers are offset by half a pixel from box edges.
+                    matrix = cv2.getRotationMatrix2D((width / 2, height / 2), angle, 1.0)
+                    polys = cv2.transform(polys.reshape(-1, 1, 2), matrix).reshape(polys.shape)
+            elif name == "Resize":
+                scale = _sample(parameter)
+                if scale <= 0:
+                    raise ValueError("Resize scale must be positive")
+                new_width = max(1, round(width * scale))
+                new_height = max(1, round(height * scale))
+                image = cv2.resize(image, (new_width, new_height), interpolation=cv2.INTER_CUBIC)
+                # Account for rounding when the source dimensions are odd.
+                if polys.size:
+                    polys *= [new_width / width, new_height / height]
 
-        line_polys = []
-        for poly in data['polys']:
-            new_poly = self.may_augment_poly(aug, shape, poly)
-            line_polys.append(new_poly)
-        data['polys'] = np.array(line_polys)
+        data["image"], data["polys"] = image, polys
         return data
-
-    def may_augment_poly(self, aug, img_shape, poly):
-        keypoints = [imgaug.Keypoint(p[0], p[1]) for p in poly]
-        keypoints = aug.augment_keypoints(
-            [imgaug.KeypointsOnImage(
-                keypoints, shape=img_shape)])[0].keypoints
-        poly = [(p.x, p.y) for p in keypoints]
-        return poly
