@@ -8,7 +8,7 @@ You can access the Tutorial for this repo [here](https://www.learnopencv.com/tra
 
 [Training a Custom Object Detector with DLIB &amp; Making Gesture Controlled Applications Notebook](Training_a_custom_hand_Detector.ipynb)
 
-You can use the `.svm` models here but its best to train your own models. If you're unable to install dlib by doing `pip install dlib` then you should do: `pip install dlib==19.8.1`
+You can use the included `.svm` models or train your own. Use Python 3.12 and a graphical desktop with Tk support. Install CMake and a C++ compiler for the dlib build, then run `python -m pip install -r requirements.txt`. Open the notebook from this directory using that environment. The recording example needs permission to capture the screen. On Linux, install a screenshot backend supported by PyScreeze, such as `scrot` for X11.
 
 ---
 

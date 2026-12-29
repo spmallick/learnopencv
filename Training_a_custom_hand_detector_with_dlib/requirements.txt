@@ -1,5 +1,5 @@
-pyautogui==0.9.48
-matplotlib==3.1.0
-numpy==1.18.3
-opencv-contrib-python==4.3.0
-dlib==19.18.0
+pyautogui==0.9.54
+matplotlib==3.9.2
+numpy==1.26.4
+opencv-contrib-python==4.11.0.86
+dlib==20.0.1
