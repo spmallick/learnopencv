@@ -1,7 +1,9 @@
-torchvision==0.3.0
-numpy==1.17.3
-wandb==0.8.36
-pycocotools==2.0
-torch==1.1.0
-Pillow==7.1.2
-tensorboardX==2.0
+# Install alongside this folder’s detection helpers in Python 3.12.
+torchvision==0.28.0
+numpy==1.26.4
+wandb==0.24.2
+pycocotools==2.0.11
+torch==2.13.0
+Pillow==13.0.0
+tensorboardX==2.6.4
+tqdm==4.70.2

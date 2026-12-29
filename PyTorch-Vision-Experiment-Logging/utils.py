@@ -1,4 +1,5 @@
 from collections import defaultdict, deque
+import argparse
 import datetime
 import pickle
 import time
@@ -8,6 +9,14 @@ import torch.distributed as dist
 
 import errno
 import os
+
+
+def load_training_checkpoint(path):
+    """Read model and optimizer tensors, including older CLI argument metadata."""
+    # This tutorial previously stored an argparse.Namespace alongside the tensors.
+    # Keep the restricted loader on for both that format and new dictionaries.
+    with torch.serialization.safe_globals([argparse.Namespace]):
+        return torch.load(path, map_location="cpu", weights_only=True)
 
 
 class SmoothedValue(object):
