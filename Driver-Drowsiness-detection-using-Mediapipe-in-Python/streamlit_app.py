@@ -2,7 +2,6 @@ import os
 import av
 import threading
 import streamlit as st
-import streamlit_nested_layout
 from streamlit_webrtc import VideoHTMLAttributes, webrtc_streamer
 
 from audio_handling import AudioFrameHandler
@@ -11,7 +10,7 @@ from ads import css_string
 
 
 # Define the audio file to use.
-alarm_file_path = os.path.join("audio", "wake_up.wav")
+alarm_file_path = os.path.join(os.path.dirname(__file__), "audio", "wake_up.wav")
 
 # Streamlit Components
 st.set_page_config(
@@ -53,7 +52,7 @@ shared_state = {"play_alarm": False}
 
 
 def video_frame_callback(frame: av.VideoFrame):
-    frame = frame.to_ndarray(format="bgr24")  # Decode and convert frame to RGB
+    frame = frame.to_ndarray(format="bgr24")  # Decode into OpenCV BGR order
 
     frame, play_alarm = video_handler.process(frame, thresholds)  # Process frame
     with lock:
