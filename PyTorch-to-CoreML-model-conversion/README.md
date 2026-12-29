@@ -6,23 +6,25 @@
 
 ## Installation
 
-All required libraries collected in the requirements.txt file. To create a new virtual environment and install the requirements, you can use these commands:
+In this folder, set up a Python 3.12 environment. We tested the conversion and prediction steps on Apple silicon.
 
-```
-$ virtualenv -p python3.7 venv
-$ source venv/bin/activate
-$ pip install -r requirements.txt
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
 ## Run the script
 
-To convert any model from `torchvision.models` you can try our script by using this command:
-
-```
-$ python3 torch_to_coreml.py --model_name resnet18 --simplify
+```sh
+python torch_to_coreml.py --model_name resnet18 --simplify
 ```
 
-The `--model_name` argument should contain the name of any model from `torchvision.models`
+The first run downloads the ImageNet V1 weights. The command writes `resnet18.onnx`, `resnet18_simplified.onnx` and `resnet18.mlmodel` in the working directory. Omit `--simplify` to convert the original ONNX graph. The default input is a single 224 × 224 RGB image. Use `--input_size` to change the side length for a model that accepts another size.
+
+The script compares ONNX Runtime predictions with PyTorch, rebuilds the selected ONNX graph with `onnx2torch` and checks that it still agrees with the original model. It then traces the graph for Core ML Tools and writes an iOS 13 neural network with features `input` and `output`. On macOS it also runs the saved Core ML model on the CPU and checks its predictions.
+
+We tested `resnet18`, `resnet50` and `mobilenet_v3_large` with and without simplification. Other classifiers need ImageNet V1 weights, a single tensor output and operators supported by both converters. Core ML Tools 9.0 warns that its latest tested PyTorch version is 2.7. The checks above passed with the pinned PyTorch 2.13.0.
 
 ---
 
