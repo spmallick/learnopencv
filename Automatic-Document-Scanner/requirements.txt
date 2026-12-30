@@ -2,6 +2,6 @@
 matplotlib>=3.8,<3.11
 numpy>=1.26.4,<2
 opencv-contrib-python-headless>=4.10.0.84,<5
-Pillow>=10.4.0
-streamlit>=1.37,<2
-streamlit-drawable-canvas>=0.9
+Pillow>=13,<14
+streamlit>=1.67.0,<2
+streamlit-drawable-canvas>=0.13.0,<0.14
