@@ -2,15 +2,21 @@
 
 # Base ----------------------------------------
 matplotlib>=3.2.2
-numpy>=1.18.5
-opencv-python>=4.1.1
-Pillow>=7.1.2
-PyYAML>=5.3.1
-requests>=2.23.0
-scipy>=1.4.1  # Google Colab version
-torch>=1.7.0
-torchvision>=0.8.1
-tqdm>=4.41.0
+# TensorFlow 2.22.1 needs the NumPy 2 ABI and fails to import with NumPy 2.6.
+numpy>=2.2.6,<2.6
+# Match the original video decoding used for the bundled tracking examples.
+opencv-python==4.11.0.86
+Pillow>=13.0.0,<14
+PyYAML>=6.0.3
+requests>=2.34.2
+scipy>=1.15.3
+packaging>=24.2
+# Re-identification features in detect_track.py
+tensorflow>=2.22.1,<2.23
+# The original training logger and TorchScript exporter still use torch.jit.trace.
+torch>=2.13.0,<2.16
+torchvision>=0.28.0,<0.30
+tqdm>=4.70.2
 
 # Logging -------------------------------------
 tensorboard>=2.4.1
