@@ -26,7 +26,9 @@ The notebooks download the [original model](https://huggingface.co/deepseek-ai/D
 
 Set each `image_file` to a trusted local image. The example paths point to `../../tasks/github-readme.png`, `ocr.png`, `table.png` and `multi-page-pdf.png` in the same external folder. Supply those files or edit the paths. Choose a separate `output_path` for each result you want to keep. The model saves Markdown and an annotated image, and repeated runs can overwrite them. Recorded notebook outputs are from the original examples.
 
-**Run only in an isolated environment with trusted documents.** Both snapshots execute Python code from the pinned revision. Their output formatting code evaluates generated expressions. The model imports an API from [Transformers 4.46.3](https://huggingface.co/deepseek-ai/DeepSeek-OCR#model-usage), which has outstanding security advisories. Keep credentials and sensitive data out of this environment.
+Keep [deepseek_ocr_compat.py](deepseek_ocr_compat.py) beside the notebooks and start Jupyter from this folder. The original snapshots target an older Transformers API. The helper verifies the SHA-256 hashes of all five Python files for the selected revision, then adapts a temporary copy for Transformers 5.27.1. It uses the current attention and generation APIs, reads coordinates as literal data and loads the original safetensors weights. It leaves the installed packages and the downloaded model files unchanged. Restart the kernel after installing the requirements.
+
+**Run only in an isolated environment with trusted documents.** Both snapshots still execute Python from the pinned revision. Keep credentials and sensitive data out of the environment. If the source check fails, verify the revision and download a fresh copy before running the model.
 
 ---
 

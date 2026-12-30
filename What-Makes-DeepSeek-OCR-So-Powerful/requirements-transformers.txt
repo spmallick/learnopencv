@@ -3,10 +3,10 @@
 torch==2.13.0
 setuptools==84.2.1
 torchvision==0.28.0
-# Both pinned model implementations import LlamaFlashAttention2 from this API.
-transformers==4.46.3
-tokenizers==0.20.3
-huggingface-hub==0.36.2
+# The local deepseek_ocr_compat.py adapter targets this exact Transformers API.
+transformers==5.27.1
+tokenizers==0.23.3
+huggingface-hub==2.8.0
 accelerate==1.16.0
 bitsandbytes==0.51.0
 safetensors==0.8.0
