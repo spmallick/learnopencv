@@ -1,19 +1,9 @@
 import streamlit as st
-import pathlib
 from streamlit_drawable_canvas import st_canvas
 import cv2
 import numpy as np
 import io
-import base64
 from PIL import Image
-
-# We create a downloads directory within the streamlit static asset directory
-# and we write output files to it
-STREAMLIT_STATIC_PATH = pathlib.Path(st.__path__[0]) / 'static'
-DOWNLOADS_PATH = (STREAMLIT_STATIC_PATH / "downloads")
-if not DOWNLOADS_PATH.is_dir():
-    DOWNLOADS_PATH.mkdir()
-
 
 def order_points(pts):
     '''Rearrange coordinates to order:
@@ -110,20 +100,11 @@ def scan(img):
     return final
 
 
-# Generating a link to download a particular image file.
-def get_image_download_link(img, filename, text):
-    buffered = io.BytesIO()
-    img.save(buffered, format='JPEG')
-    img_str = base64.b64encode(buffered.getvalue()).decode()
-    href = f'<a href="data:file/txt;base64,{img_str}" download="{filename}">{text}</a>'
-    return href
-
-
 # Set title.
 st.sidebar.title('Document Scanner')
 
 # Specify canvas parameters in application
-uploaded_file = st.sidebar.file_uploader("Upload Image of Document:", type=["png", "jpg"])
+uploaded_file = st.sidebar.file_uploader("Upload Image of Document:", type=["png", "jpg", "jpeg"])
 image = None
 final = None
 col1, col2 = st.columns(2)
@@ -132,51 +113,71 @@ if uploaded_file is not None:
 
     # Convert the file to an opencv image.
     file_bytes = np.asarray(bytearray(uploaded_file.read()), dtype=np.uint8)
-    image = cv2.imdecode(file_bytes, 1)
+    image = cv2.imdecode(file_bytes, cv2.IMREAD_COLOR) if file_bytes.size else None
+    if image is None or min(image.shape[:2]) <= 40:
+        st.error('Choose a readable image wider and taller than 40 pixels.')
+        st.stop()
 
     manual = st.sidebar.checkbox('Adjust Manually', False)
     h, w = image.shape[:2]
-    h_, w_ = int(h * 400 / w), 400
+    h_, w_ = max(1, round(h * 400 / w)), 400
 
     if manual:
 
         st.subheader('Select the 4 corners')
-        st.markdown('### Double-Click to reset last point, Right-Click to select')
+        st.caption('Mark the corners in order, then click the first corner again to close the shape.')
 
         # Create a canvas component
         canvas_result = st_canvas(
             fill_color="rgba(255, 165, 0, 0.3)",  # Fixed fill color with some opacity
             stroke_width=3,
-            background_image=Image.open(uploaded_file).resize((h_, w_)),
+            # Pillow expects (width, height), as does the displayed canvas.
+            background_image=Image.fromarray(cv2.cvtColor(image, cv2.COLOR_BGR2RGB)).resize((w_, h_)),
             update_streamlit=True,
             height=h_,
             width=w_,
             drawing_mode='polygon',
-            key="canvas",
+            key=f"canvas-{uploaded_file.file_id}",
         )
         st.sidebar.caption('Happy with the manual selection?')
         if st.sidebar.button('Get Scanned'):
-            # Do something interesting with the image data and paths
-            points = order_points([i[1:3] for i in canvas_result.json_data['objects'][0]['path'][:4]])
-            points = np.multiply(points, w / 400)
+            # Streamlit can rerun before a complete polygon has been submitted.
+            objects = (canvas_result.json_data or {}).get('objects', [])
+            vertices = objects[-1].get('points', []) if objects else []
+            if len(vertices) != 4:
+                st.info('Select exactly four corners and close the shape before requesting the scan.')
+                st.stop()
+            # The canvas returns Fabric polygon vertices in its display coordinates.
+            coords = [[p['x'], p['y']] for p in vertices]
+            points = np.asarray(order_points(coords), dtype=np.float32)
+            if not cv2.isContourConvex(points):
+                st.info('Choose four distinct corners around the document.')
+                st.stop()
+            points *= (w / w_, h / h_)
 
             dest = find_dest(points)
+            if min(dest[2]) < 1:
+                st.info('Select a larger region of the document.')
+                st.stop()
 
             # Getting the homography.
             M = cv2.getPerspectiveTransform(np.float32(points), np.float32(dest))
             # Perspective transform using homography.
             final = cv2.warpPerspective(image, M, (dest[2][0], dest[2][1]), flags=cv2.INTER_LINEAR)
-            st.image(final, channels='BGR', use_column_width=True)
+            st.image(final, channels='BGR', width='stretch')
     else:
         with col1:
             st.title('Input')
-            st.image(image, channels='BGR', use_column_width=True)
+            st.image(image, channels='BGR', width='stretch')
         with col2:
             st.title('Scanned')
             final = scan(image)
-            st.image(final, channels='BGR', use_column_width=True)
+            if min(final.shape[:2]) < 40:
+                st.warning('The automatic crop is very small. Try Adjust Manually to choose the page.')
+            st.image(final, channels='BGR', width='stretch')
     if final is not None:
-        # Display link.
-        result = Image.fromarray(final[:, :, ::-1])
-        st.sidebar.markdown(get_image_download_link(result, 'output.png', 'Download ' + 'Output'),
-                            unsafe_allow_html=True)
+        # Keep the generated file in memory and match its bytes to the PNG name.
+        result = Image.fromarray(cv2.cvtColor(final, cv2.COLOR_BGR2RGB))
+        with io.BytesIO() as output:
+            result.save(output, format='PNG')
+            st.sidebar.download_button('Download Output', output.getvalue(), 'output.png', 'image/png')

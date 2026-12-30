@@ -20,7 +20,11 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-This project was validated with Python 3.12.x.
+Use Python 3.12. From this folder, start the document scanner with
+`python -m streamlit run app.py`. Upload a JPEG or PNG. If the automatic crop
+misses the document, select **Adjust Manually**, mark the four corners,
+click the first corner again to finish and choose **Get Scanned**. **Download Output** saves
+the result as a PNG.
 
 ### Input
 
