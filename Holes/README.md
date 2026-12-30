@@ -18,7 +18,7 @@ invalidate the flood-fill seed.
 
 - Python 3.10 or newer
 - NumPy 2.0 or newer
-- OpenCV 4.8 or newer, including OpenCV 5.x
+- `opencv-python>=4.10.0.84` for NumPy 2 support. The native example supports OpenCV 4.8 or newer, including OpenCV 5.x.
 - CMake 3.16 and a C++17 compiler for the native example
 
 The tested environments were Python 3.14.3 with OpenCV-Python 4.13.0, exact

@@ -29,7 +29,7 @@ an EAN/UPC code; the native example correctly reports only its QR code.
 
 - Python 3.10 or newer
 - NumPy 2.0 or newer
-- OpenCV-Python 4.8 or newer
+- `opencv-python>=4.10.0.84` for NumPy 2 support
 - Native OpenCV 4.8 or newer, including OpenCV 5.x
 - CMake 3.16 and a C++17 compiler for the native example
 
