@@ -20,6 +20,7 @@ The model is redistributed unchanged from `fannymonori/TF-ESPCN` at commit
 
 - Python 3.10 or newer
 - OpenCV 4.8 or newer with `dnn_superres`
+- For Python, use `opencv-contrib-python>=4.8.1.78,<5.1`. OpenCV 4.8 and 4.9 wheels need `numpy<2`.
 - CMake 3.16 or newer and a C++17 compiler for the C++ example
 
 Install the Python dependency and the verified model:
@@ -61,6 +62,11 @@ cmake --build build --config Release
   --scale=4 \
   --output=output-cpp.png
 ```
+
+The Linux OpenCV Contrib 5.1.0.95 wheel tries to read the bundled example's
+TensorFlow `.pb` model with its ONNX importer. The Python requirements keep
+this example below 5.1. The same ESPCN model passed the inference test with
+the 4.14.0.94 and 5.0.0.93 wheels.
 
 ## Tests
 
