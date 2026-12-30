@@ -21,7 +21,7 @@ SOURCE = (
     "45c5a9a6e1aa67748bd87392dce7335eb48de048e10530cd94ea3761f680/"
     "minicpmo_utils-1.0.6.tar.gz"
 )
-VERSION = "1.0.6+learnopencv.1"
+VERSION = "1.0.6+learnopencv.2"
 DIGEST = "3b35de45a46db449079d96fc96723df4151ab8db319888016edfd9475f9406c3"
 
 
@@ -38,6 +38,7 @@ def prepare_helper(archive, directory):
     # Give the local build its own version. Keep the wheel metadata consistent
     # with the dependencies pip will actually install in this environment.
     changes = {
+        "transformers>=4.51.0,<4.53.0": "transformers==5.27.1",
         'version = "1.0.6"': f'version = "{VERSION}"',
         "pillow==10.4.0": "pillow==13.0.0",
         "librosa==0.9.0": "librosa==0.11.0",
