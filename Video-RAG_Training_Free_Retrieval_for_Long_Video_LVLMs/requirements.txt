@@ -2,7 +2,8 @@
 # This directory carries helper files that plug into the upstream LLaVA-Next
 # and Video-RAG repositories. Keep only the direct pip-installable dependencies
 # used by these local scripts instead of a frozen environment dump.
-decord>=0.6.0
+# EVA-Decord provides the decord module for this Python 3.12 environment.
+eva-decord==0.6.1
 easyocr>=1.7.1
 ffmpeg-python>=0.2.0
 huggingface-hub>=0.22.2
