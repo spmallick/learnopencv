@@ -1,18 +1,18 @@
-# [How One Photo Doubled Our OpenCV Camera Calibration Error](https://learnopencv.com/camera-calibration-reprojection-error/)
+# [Camera Calibration using OpenCV 5](https://learnopencv.com/camera-calibration-reprojection-error/)
 
 Minakshi Das and Satya Mallick, LearnOpenCV • [Watch the video](https://www.youtube.com/watch?v=6xWM1ZvbR-4)
 
-We found a complete checkerboard in 40 of the 46 photos. One of them accounted for 75.28% of the squared reprojection error. The original JPEGs contain a useful clue. This example shows how we found it and how two lens models performed on 154 more views.
+In this Python tutorial you’ll find checkerboard corners, estimate the camera matrix and lens distortion with `cv.calibrateCamera`, and straighten a photo. You’ll then build maps for video and check the calibration on 154 other views. The notebook ends with a function for calibrating your own camera.
 
 [![A ceiling light curves in the GoPro photo and appears straight in the corrected view.](https://learnopencv.com/wp-content/uploads/2026/12/camera-calibration-reprojection-error-gopro-camera-calibration-opencv.jpg)](https://learnopencv.com/camera-calibration-reprojection-error/)
 
 Photo by Yuqi Han, Qi Cai and Yuanxin Wu, [Zenodo](https://doi.org/10.5281/zenodo.16728769), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Minakshi Das and LearnOpenCV cropped and paired the original and corrected views, adding labels and guides.
 
-<a href="https://github.com/spmallick/learnopencv/releases/download/camera-calibration-reprojection-error-2026.12.30/Camera-Calibration-OpenCV.zip">
+<a href="https://github.com/spmallick/learnopencv/releases/download/camera-calibration-opencv5-2026.12.30/Camera-Calibration-OpenCV.zip">
   <img src="https://learnopencv.com/wp-content/uploads/2022/07/download-button-e1657285155454.png" alt="Download code and 46 calibration photos" width="200" />
 </a>
 
-[Download the code, notebook and 46 full-resolution photos](https://github.com/spmallick/learnopencv/releases/download/camera-calibration-reprojection-error-2026.12.30/Camera-Calibration-OpenCV.zip) (about 307 MB) · [SHA-256 checksum](https://github.com/spmallick/learnopencv/releases/download/camera-calibration-reprojection-error-2026.12.30/Camera-Calibration-OpenCV.zip.sha256)
+[Download the code, notebook and 46 full-resolution photos](https://github.com/spmallick/learnopencv/releases/download/camera-calibration-opencv5-2026.12.30/Camera-Calibration-OpenCV.zip) (about 308 MB) · [SHA-256 checksum](https://github.com/spmallick/learnopencv/releases/download/camera-calibration-opencv5-2026.12.30/Camera-Calibration-OpenCV.zip.sha256)
 
 ## Run the example
 
@@ -31,6 +31,15 @@ After installation, the standalone example works offline on a CPU. It verifies e
 To choose a different output folder, run `python run.py --output-dir my-results`. Each run replaces its own output files there.
 
 To work through the example interactively, install JupyterLab in the same environment with `python -m pip install jupyterlab`, then start `python -m jupyterlab camera_calibration_opencv.ipynb` here. Choose the kernel for this environment. Run the cells in order. The last section has a helper for trying your own board and photos.
+
+## Follow the tutorial
+
+1. Check the overlay on photo 16. There are 28 × 21 squares and 27 × 20 internal intersections.
+2. Keep one capture mode at a time. OpenCV detects 40 complete boards in the 46 originals. Of those, 39 are Wide. Use these to calibrate the GoPro, then compare photo 144 with its corrected view.
+3. Try the same map on another photo from the same mode. Check the two distortion models on views outside the calibration set.
+4. The troubleshooting section explains the effect of including one Linear photo in a Wide calibration. The final section accepts your own images, board dimensions and measured square size.
+
+The script prints the mixed 40-view fit first to reproduce the order of the video. Its `kept_default` model corresponds to the 39-photo Wide calibration in the tutorial. The notebook selects views by their camera setting before fitting. The CLI expects the supplied dataset. For your own files, use `calibrate_files` in the last section of the notebook.
 
 ## What to check
 

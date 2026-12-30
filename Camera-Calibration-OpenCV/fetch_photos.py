@@ -11,7 +11,7 @@ from zipfile import ZipFile
 DATA = Path(__file__).resolve().parent / "data"
 RELEASE = (
     "https://github.com/spmallick/learnopencv/releases/download/"
-    "camera-calibration-reprojection-error-2026.12.30/Camera-Calibration-OpenCV.zip"
+    "camera-calibration-opencv5-2026.12.30/Camera-Calibration-OpenCV.zip"
 )
 PREFIX = "Camera-Calibration-OpenCV/data/GoPro/"
 
@@ -61,7 +61,7 @@ def fetch(archive=None, directory=DATA / "GoPro"):
     if needed:
         directory.mkdir(parents=True, exist_ok=True)
         if archive is None:
-            print("Downloading the LearnOpenCV release (about 307 MB)...", flush=True)
+            print("Downloading the LearnOpenCV release (about 308 MB)...", flush=True)
             with tempfile.TemporaryFile() as buffer:
                 with urlopen(RELEASE, timeout=90) as response:
                     shutil.copyfileobj(response, buffer, length=1024 * 1024)
