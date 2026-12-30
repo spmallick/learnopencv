@@ -66,8 +66,11 @@ The notebook loads the model entirely from a local Hugging Face snapshot using o
 # Repository Contents
 
 ```text
-minicpm_o_full_duplex_video_qa.ipynb     # Main notebook containing all experiments
-requirements.txt                         # Python dependencies
+minicpm_o_full_duplex_video_qa.ipynb     # Full-duplex narration and question answering
+install_minicpmo.py                      # Build the 4.5 speech helper and install its dependencies
+minicpmo_compat.py                       # Load the pinned model with Transformers 5.27.1
+requirements.txt                         # Python package versions
+assets/                                  # Example videos, reference clips and questions
 ```
 
 ---
@@ -79,16 +82,20 @@ The `assets/` directory includes the sample media. The notebook defaults to `vid
 ```text
 assets/
 ├── football.mp4          # Sports commentary video
-├── theft.mp4             # Retail 
-├── cook.mp4           # Cooking video
-├── vid.mp4               # Voice cloning video
+├── theft.mp4             # Retail video
+├── cook.mp4              # Cooking video
+├── vid.mp4               # Silent waterfront clip
 ├── audio1.wav            # Voice cloning reference 1
 ├── audio2.wav            # Voice cloning reference 2
 ├── q1.m4a                # Question 1
 └── q2.m4a                # Question 2
 ```
 
-The two example cells write `audio1.mp4` and `output_cooking_qa.mp4` in the notebook directory.
+The default `vid.mp4` shows runners on a waterfront path. The supplied questions ask about cheese and a food processor. Neither appears in this clip, so the prompt allows the answer “not clear.”
+
+To ask about the food in `cook.mp4`, record two matching questions and set `VIDEO_PATH`, `Q1_WAV` and `Q2_WAV` to those files. For example, ask “What fruit went into the bowl?” at 5 seconds and “What went on top of the avocado toast?” at 16 seconds. Set `Q1_TEXT` and `Q2_TEXT` to the same words. These strings control the captions. The model hears the audio recordings.
+
+The two example cells write `audio1.mp4` and `output_cooking_qa.mp4` in the notebook directory. Five extra processing steps let the model finish speaking after the last input frame. The output audio can extend past the video.
 
 ---
 
@@ -106,7 +113,7 @@ The experiments presented in the accompanying article were run in **bfloat16** o
 
 # System Specs
 
-The experiments in this repository were run on the following machine:
+The original article used the machine and environment below. For this version of the notebook, use Python 3.12 and the setup steps that follow.
 
 | Component | Spec |
 |-----------|------|
@@ -135,24 +142,34 @@ python -m pip install torch==2.13.0 --index-url https://download.pytorch.org/whl
 python -m pip install torchaudio==2.11.1+cpu torchcodec==1.0.0+cpu --index-url https://download.pytorch.org/whl/cpu
 python install_minicpmo.py
 python -m pip check
-python -m ipykernel install --user --name minicpmo --display-name "minicpmo"
+python -m ipykernel install --user --name minicpmo --display-name "minicpmo" --env PATH "$PATH"
 ```
 
 The installer downloads the [minicpmo-utils 1.0.6 source distribution](https://pypi.org/project/minicpmo-utils/1.0.6/), verifies its SHA-256 digest and builds a local version in a temporary directory. The original speech decoder matches the 4.5 model assets. The helper's original dependency pins require Pillow 10.4.0 and librosa 0.9.0. The local build uses Pillow 13.0.0, librosa 0.11.0 with the original resampling algorithm, and EVA-Decord for the `decord` API. It uses FFmpeg for the audio fallback so it can run without MoviePy. The script installs the helper and `requirements.txt` together.
 
 The notebook uses FFmpeg for all four sample clips. Keep `use_ffmpeg=True` for `theft.mp4`. That file uses AV1, which the Decord reader on the test machine could not decode.
 
-Keep the environment isolated and use only trusted media and model files. Some dependencies still have security advisories, including Transformers 4.51.0 and Pillow 13.0.0.
+Keep [minicpmo_compat.py](minicpmo_compat.py) next to the notebook. This adapter targets the pinned 4.5 model and Transformers 5.27.1. It verifies the model source, tokenizer configuration and speech definition, adapts a temporary copy to the current attention and cache APIs, and restores the spatial grid after loading the weights. The local helper build records the matching Transformers version. These instructions cover the notebook's full-duplex mode with the default sliding window setting (`off`).
+
+Keep the environment isolated and use only trusted media and model files. Pillow 13.0.0 still has an [open ImageMath advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9).
 
 ## 2. Run the notebook
 
-Start JupyterLab from this directory and select the `minicpmo` kernel.
+Use an existing JupyterLab installation to open the notebook from this directory. If you need a new server, install it in a separate environment after registering the `minicpmo` kernel. This keeps the server packages separate from the model dependencies.
+
+```bash
+conda create -n minicpmo-lab -c conda-forge python=3.12 pip -y
+conda activate minicpmo-lab
+python -m pip install "jupyterlab>=4.7.0,<5"
+```
+
+Start the server from the notebook directory and select the `minicpmo` kernel. Keep FFmpeg and its shared libraries available to the kernel.
 
 ```bash
 jupyter lab minicpm_o_full_duplex_video_qa.ipynb
 ```
 
-Review the model code before loading it. The download cell fetches the pinned snapshot, and the loading cell executes code from that snapshot with `trust_remote_code=True`. The first download needs network access. Inference uses the local copy.
+Review the model code before loading it. The first download needs network access. The download cell uses the kernel’s Hugging Face CLI in a separate process. It returns the path to the pinned snapshot. Restart the kernel before repeating setup if you clear your cache. Inference uses the local snapshot and executes its Python code. If a file fails verification, check the revision and download a fresh copy before continuing.
 
 ---
 

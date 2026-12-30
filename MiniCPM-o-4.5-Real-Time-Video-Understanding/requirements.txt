@@ -19,10 +19,10 @@
 torch==2.13.0
 torchaudio==2.11.1
 torchcodec==1.0.0
-transformers==4.51.0
-accelerate==1.15.0
-huggingface_hub==0.36.2
-tokenizers==0.21.4
+transformers==5.27.1
+accelerate==1.16.0
+huggingface_hub==2.8.0
+tokenizers==0.23.3
 safetensors==0.8.0
 einops==0.8.1
 
