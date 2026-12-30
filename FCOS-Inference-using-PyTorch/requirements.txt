@@ -2,7 +2,7 @@
 matplotlib>=3.8,<3.11
 numpy>=1.26.4,<2
 opencv-python-headless>=4.10.0.84,<5
-requests>=2.32.3
+requests>=2.34.2
 torch==2.13.0
 setuptools==84.2.1
 torchvision==0.28.0

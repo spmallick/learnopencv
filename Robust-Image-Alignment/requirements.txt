@@ -13,4 +13,4 @@ nbformat==5.10.4
 nbclient==0.10.4
 ipykernel==7.2.0
 Markdown==3.10.2
-jupyterlab>=4.4,<5
+jupyterlab>=4.7.0,<5

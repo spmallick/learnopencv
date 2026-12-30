@@ -2,6 +2,6 @@
 mediapipe==1.5.0
 numpy>=1.26.4,<2
 opencv-contrib-python>=4.10.0.84,<5
-Pillow>=10.4.0
+Pillow>=13.0.0
 protobuf>=5.29.6,<8
 pyvirtualcam>=0.11

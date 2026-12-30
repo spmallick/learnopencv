@@ -2,7 +2,7 @@
 matplotlib>=3.8,<3.11
 numpy>=1.26.4,<2
 opencv-python>=4.10.0.84,<5
-pillow>=10.4.0
+pillow>=13.0.0
 scikit-learn>=1.5,<1.7
 torch==2.13.0
 setuptools==84.2.1

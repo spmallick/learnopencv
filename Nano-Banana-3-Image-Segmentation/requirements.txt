@@ -8,4 +8,4 @@ requests==2.34.2
 ipykernel==7.2.0
 nbclient==0.10.4
 nbformat==5.10.4
-jupyterlab>=4.4,<5
+jupyterlab>=4.7.0,<5
