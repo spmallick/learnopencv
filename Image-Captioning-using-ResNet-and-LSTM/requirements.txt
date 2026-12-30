@@ -1,23 +1,9 @@
-# requirements.txt
-
-# Core deep learning libraries
-torch>=1.9.0
-torchvision>=0.10.0
-torchaudio>=0.9.0
-
-# For displaying training progress in the command line
-tqdm>=4.62.0
-
-# Gradio for the web-based inference UI
-gradio>=3.0.0
-
-# Image handling
-Pillow>=8.0.0
-pickle
-
-# (Optional) if you want to store vocabulary or other metadata in Pickle/JSON, but typically included with Python
-# pickle5>=0.0.11
-
-# If you need other libraries (e.g., for advanced tokenization), add them here.
-# spacy>=3.0.0
-# nltk>=3.6.0
+# Tested on Python 3.12. Install matching PyTorch and TorchVision builds.
+torch>=2.13.0,<3
+torchvision>=0.28.0,<1
+numpy>=1.26.4,<3
+tqdm>=4.70.2,<5
+Pillow>=13,<14
+gradio>=6.34.0,<7
+# Some PyTorch wheel indexes still select an older setuptools.
+setuptools>=84.2.1
