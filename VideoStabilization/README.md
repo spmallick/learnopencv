@@ -35,7 +35,7 @@ The checked-in dependency ranges admit both supported OpenCV majors:
 
 ```text
 numpy>=1.23,<3
-opencv-python>=4.8,<6
+opencv-python>=4.8.1.78,<6
 ```
 
 The broad range lets `pip` select an available compatible OpenCV 4 or 5 wheel.

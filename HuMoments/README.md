@@ -12,6 +12,7 @@ seven Hu moment invariants and comparing binary shapes with
 
 - Python 3.10–3.14
 - OpenCV 4.8–5.x
+- For Python, use `opencv-python>=4.8.1.78,<6`. OpenCV 4.8 and 4.9 wheels need `numpy<2`.
 - NumPy 1.26–2.x
 - CMake 3.16 or newer and a C++17 compiler for the C++ examples
 

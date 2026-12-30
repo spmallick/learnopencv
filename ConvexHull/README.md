@@ -15,6 +15,7 @@ write an output image in headless environments, and open windows only when
 
 - Python 3.10 or newer
 - OpenCV 4.8 or newer
+- For Python, use `opencv-python>=4.8.1.78,<6`. OpenCV 4.8 and 4.9 wheels need `numpy<2`.
 - CMake 3.16 or newer and a C++17 compiler for the C++ example
 
 ```bash

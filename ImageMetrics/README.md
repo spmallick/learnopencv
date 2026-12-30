@@ -23,6 +23,7 @@ with OpenCV Contrib 5.0.0; their source and checksums are recorded in
 - Python 3.10–3.14
 - NumPy 1.26–2.x
 - OpenCV Contrib 4.8–5.x with the `quality` module
+- For Python, use `opencv-contrib-python>=4.8.1.78,<6`. OpenCV 4.8 and 4.9 wheels need `numpy<2`.
 - CMake 3.16 or newer and a C++17 compiler for the C++ example
 
 The examples were verified with Python 3.14, OpenCV 4.12, 4.13, and 5.0.0,
