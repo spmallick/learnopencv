@@ -8,7 +8,7 @@ Modern Python and C++17 companion examples for exact dimensions, scale factors, 
 
 ## Python
 
-Requires Python 3.10+ and OpenCV 4.8 through 5.x.
+Requires Python 3.10+ and `opencv-python>=4.8.1.78,<6`. For OpenCV 4.8 or 4.9, install `numpy<2`.
 
 ```bash
 python3 -m pip install -r requirements.txt
