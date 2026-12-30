@@ -10,32 +10,26 @@ Most of the code is based on the [HRNet-Facial-Landmark-Detection](https://githu
 
 ### Environment
 
-This code is developed using Python 3.6 and PyTorch 1.0.0 on Ubuntu 16.04 with NVIDIA GPU. Other platforms or GPUs are not fully tested.
+Use a fresh Python 3.12 environment. The demo uses OpenCV 4 to read the
+Caffe face detector. The original article used Python 3.6 and PyTorch 1.0.0.
+We tested the bundled weights with PyTorch 2.13.0, 2.14.1 and 2.15.0 on
+Linux with CPU inference. PyTorch 2.16 cannot load this legacy checkpoint
+with restricted weight loading enabled. Keep that safeguard enabled.
 
 ### Installation
 
-1. Create virtual environment:
-
-You'll need to install [virtualenv](https://pypi.org/project/virtualenv/) package if you don't have it:
+From the `FaceMaskOverlay` directory on Linux, run these commands.
 
 ```bash
-pip install virtualenv
-virtualenv -p python3.6 venv
+python3.12 -m venv venv
 source venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
-2. Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-3. You will also need the pre-trained weights, which you can take from here
-   [HR18-300W.pth](https://1drv.ms/u/s!AiWjZ1LamlxzeYLmza1XU-4WhnQ):
-
-```bash
-wget -O HR18-300W.pth https://pscm7q.by.files.1drv.com/y4m1ndEsUHxWtszPoyHY2BQ2Zdvh0-dgYW_5dtTcxX_YFP8p5YYADNSndm3tAj2f-U4aMPMuS6-VyMvWaCYaO2otLab4XWblhouZkbuIgzr3ZGem6A2b1Lm6Kb3WrYQL_m3D2hj8Y3ulD06kXpvsvsoN-YlmXd9NK12snBfQxrgQf7OVXYsP1xWJEZfN_1CKdLPl1xYNaNvCeQik5LiCnmB9g
-```
+The repository includes `HR18-300W.pth`, the face detector files in
+`detection/`, and the annotated masks in `masks/`. Use a trusted copy of
+the weights. The demo opens the default camera and displays the results.
+Press Escape to exit.
 
 ### Run Demo
 
