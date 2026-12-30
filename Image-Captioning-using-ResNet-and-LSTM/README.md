@@ -8,13 +8,23 @@ It is part of the LearnOpenCV blog post - [Image Captioning using ResNet and LST
 
 ![](readme_images/feature.gif)
 
-### Run Inference
+### Train the model and run inference
 
-Install the `requirements.txt`file in your python environment.
+Use a fresh Python 3.12 environment. From this folder, run the following command.
 
-Run the `train.py` file to train the model.
+```bash
+python -m pip install -r requirements.txt
+```
 
-Run the ``app.py`` file to run the inference.
+Open `train.ipynb` in Jupyter with that environment as its kernel. Put the Flickr8k images in `flickr8k/Images/` and the captions in `flickr8k/captions.txt`, a CSV with the header `image,caption`. The first training run downloads the pretrained ResNet-50 weights. Run the cells in order to create `vocab.pkl`, `best_checkpoint.pth` and `final_model.pth`. To resume training, keep the same dataset and vocabulary, set `RESUME = True` and rerun the notebook.
+
+For inference, keep `vocab.pkl` and `final_model.pth` from the same run next to `app.py`. Only load files you created or trust. A pickle file can execute code.
+
+```bash
+python app.py
+```
+
+Open the local Gradio URL and upload an image. Use `python app.py --share` only if you want a public link.
 
 ---
 

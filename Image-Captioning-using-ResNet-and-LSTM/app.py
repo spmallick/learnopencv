@@ -1,8 +1,11 @@
+import argparse
+from collections import Counter
+import re
+
 import torch
 import torch.nn as nn
 import torchvision.transforms as transforms
 import torchvision.models as models
-from torchvision.models import ResNet50_Weights
 import gradio as gr
 import pickle
 
@@ -42,21 +45,22 @@ class Vocabulary:
             if token in self.stoi:
                 numericalized.append(self.stoi[token])
             else:
-                numericalized.append(self.stoi["<unk>"])
+                numericalized.append(self.stoi["unk"])
         return numericalized
 
 
-# You'll need to ensure these match your train.py
+# You'll need to ensure these match your train.ipynb
 EMBED_DIM = 256
 HIDDEN_DIM = 512
 MAX_SEQ_LENGTH = 25
 # DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 DEVICE = "cpu"
 
-# Where you saved your model in train.py
+# Where you saved your model in train.ipynb
 # MODEL_SAVE_PATH = "best_checkpoint.pth"
 MODEL_SAVE_PATH = "final_model.pth"
 
+# Only load vocabularies you produced or trust. Pickle files can run code.
 with open("vocab.pkl", "rb") as f:
     vocab = pickle.load(f)
 
@@ -68,12 +72,13 @@ print(vocab_size)
 
 
 # -----------------------------------------------------------------
-# 2. Model (Must match structure in train.py)
+# 2. Model (Must match structure in train.ipynb)
 # -----------------------------------------------------------------
 class ResNetEncoder(nn.Module):
     def __init__(self, embed_dim):
         super().__init__()
-        resnet = models.resnet50(weights=ResNet50_Weights.DEFAULT)
+        # The trained checkpoint provides every layer, including the encoder.
+        resnet = models.resnet50(weights=None)
         for param in resnet.parameters():
             param.requires_grad = True
         modules = list(resnet.children())[:-1]
@@ -170,7 +175,7 @@ def load_trained_model():
     model = ImageCaptioningModel(encoder, decoder).to(DEVICE)
 
     # Load weights from disk
-    state_dict = torch.load(MODEL_SAVE_PATH, map_location=DEVICE)
+    state_dict = torch.load(MODEL_SAVE_PATH, map_location=DEVICE, weights_only=True)
     model.load_state_dict(state_dict["model_state_dict"])
     model.eval()
     # print(model)
@@ -200,7 +205,7 @@ def generate_caption_for_image(img):
 
     with torch.no_grad():
         output_indices = model.generate(img_tensor, max_len=MAX_SEQ_LENGTH)
-    # output_indices is a list of lists. For 1 image, output_indices[0].
+    # The decoder returns a flat list of token IDs for this one image.
     idx_list = output_indices
 
     result_words = []
@@ -221,7 +226,7 @@ def generate_caption_for_image(img):
 # -----------------------------------------------------------------
 # 5. BUILD GRADIO INTERFACE
 # -----------------------------------------------------------------
-def main():
+def main(share=False):
     iface = gr.Interface(
         fn=generate_caption_for_image,
         inputs=gr.Image(type="pil"),
@@ -229,9 +234,11 @@ def main():
         title="Image Captioning (ResNet + LSTM)",
         description="Upload an image to get a generated caption from the trained model.",
     )
-    iface.launch(share=True)
+    iface.launch(share=share)
 
 
 if __name__ == "__main__":
     print("Loaded model. Starting Gradio interface...")
-    main()
+    parser = argparse.ArgumentParser(description="Caption an image with the trained model.")
+    parser.add_argument("--share", action="store_true", help="Create a public Gradio link.")
+    main(share=parser.parse_args().share)
