@@ -14,4 +14,4 @@ torch==2.13.0
 setuptools==84.2.1
 torchvision==0.28.0
 tqdm==4.67.1
-transformers>=4.48.0
+transformers>=5.27.1
