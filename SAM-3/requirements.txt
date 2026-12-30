@@ -1,2 +1,2 @@
 numpy>=1.26,<2
-opencv-python>=4.8,<6
+opencv-python>=4.8.1.78,<6
