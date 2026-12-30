@@ -1,2 +1,2 @@
 # Optional historical HOG baseline; not required by the default YuNet tests.
-dlib>=19.24,<21
+dlib>=19.24.9,<21
