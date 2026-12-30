@@ -8,26 +8,38 @@ This repository contains code for [Center Stage for Zoom Calls using MediaPipe](
 
 ## Installation and Implementation
 
-### Environment Setup
+### Environment setup
+
+Run these commands from the `CenterStage` directory with Python 3.12.
+
 ```bash
-python3 -m venv venv
+python3.12 -m venv venv
 source venv/bin/activate
-pip3 install -r requirements.txt
+python -m pip install -r requirements.txt
+python -m pip check
 ```
 
-### Virtual Camera Setup
+The example uses MediaPipe Tasks 1.5.0, OpenCV Contrib 4.11.0.86 and VidStab 1.7.4. Use the single OpenCV package in the requirements file. The first run downloads the [full-range sparse face model](https://storage.googleapis.com/mediapipe-assets/face_detection_full_range_sparse.tflite) and verifies its SHA-256 checksum. For offline use, save it as `face_detection_full_range_sparse.tflite` in `~/.cache/learnopencv/mediapipe/` or set `MEDIAPIPE_MODEL_DIR` to its directory.
 
-Install [v4l2loopback](https://github.com/umlaeute/v4l2loopback.git)
+The [original detector graph](https://github.com/google-ai-edge/mediapipe/blob/v0.8.10.1/mediapipe/modules/face_detection/face_detection_full_range.pbtxt) used a 0.6 score threshold. The example keeps that threshold and zooms in when the detected ear positions are less than 120 pixels apart horizontally.
+
+To test the zoom rule, checksum rejection and camera cleanup without a webcam or a network connection, run the following command from the same directory.
 
 ```bash
-sudo modprobe v4l2loopback
+python -m unittest discover -s tests -v
 ```
 
-### Run the main file
+### Virtual camera setup
+
+Use a [pyvirtualcam backend](https://github.com/letmaik/pyvirtualcam#installation) for your system. On Linux, install [v4l2loopback](https://github.com/umlaeute/v4l2loopback) and configure its output to match `/dev/video2` in `main.py`. Use a free virtual device distinct from the physical camera. Adapt the output path if your device number differs.
+
+### Run the example
 
 ```bash
-python3 main.py
+python main.py
 ```
+
+The script opens camera 0 and requests 1280 × 720 video at 120 fps. Actual input speed depends on your camera and system. Select the virtual camera as the input in your call. Press Ctrl+C to stop the script.
 
 
 ---
