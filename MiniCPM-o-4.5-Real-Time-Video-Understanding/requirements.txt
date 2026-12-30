@@ -5,15 +5,15 @@
 # Tested with Python 3.12 on a CUDA-capable GPU (bfloat16 inference).
 #
 #   Install CUDA PyTorch and the CPU audio wheels first (see readme.md).
-#   python -m pip install -r requirements.txt
+#   python install_minicpmo.py
 #
 # The notebook uses the system ffmpeg and ffprobe commands to detect,
 # strip and mux audio tracks. Install both through the FFmpeg package.
 #         conda install -c conda-forge ffmpeg      # or: apt install ffmpeg
 # ------------------------------------------------------------------
 
-# --- MiniCPM-o helper utils (provides `minicpmo.utils`) ------------
-minicpmo-utils[all]==1.0.6
+# install_minicpmo.py installs these requirements and a verified local
+# build of minicpmo-utils[all] 1.0.6 with the matching media dependencies.
 
 # --- Core model / inference stack ---------------------------------
 torch==2.13.0
@@ -26,18 +26,16 @@ tokenizers==0.21.4
 safetensors==0.8.0
 einops==0.8.1
 
-
 # --- Audio I/O & processing ---------------------------------------
-# librosa 0.9.0 imports pkg_resources. Setuptools 82 removed it.
-setuptools==81.0.0
-librosa==0.9.0
+setuptools==84.2.1
+librosa==0.11.0
+resampy==0.4.3
 soundfile==0.12.1
 
 # --- Video / image I/O --------------------------------------------
 opencv-python==4.13.0.92
-decord==0.6.0
-moviepy==2.1.2
-imageio-ffmpeg==0.6.0
+eva-decord==0.6.1
+Pillow==13.0.0
 
 # --- Numerics -----------------------------------------------------
 numpy==2.2.6

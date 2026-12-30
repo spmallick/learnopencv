@@ -133,11 +133,16 @@ conda create -n minicpmo -c conda-forge python=3.12 pip ffmpeg ipykernel -y
 conda activate minicpmo
 python -m pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu130
 python -m pip install torchaudio==2.11.1+cpu torchcodec==1.0.0+cpu --index-url https://download.pytorch.org/whl/cpu
-python -m pip install -r requirements.txt
+python install_minicpmo.py
+python -m pip check
 python -m ipykernel install --user --name minicpmo --display-name "minicpmo"
 ```
 
-Keep the environment isolated and use only trusted media and model files. Some dependencies still have security advisories. The speech helper pins librosa 0.9.0, which needs `pkg_resources`. This model revision uses Transformers 4.51.0.
+The installer downloads the [minicpmo-utils 1.0.6 source distribution](https://pypi.org/project/minicpmo-utils/1.0.6/), verifies its SHA-256 digest and builds a local version in a temporary directory. The original speech decoder matches the 4.5 model assets. The helper's original dependency pins require Pillow 10.4.0 and librosa 0.9.0. The local build uses Pillow 13.0.0, librosa 0.11.0 with the original resampling algorithm, and EVA-Decord for the `decord` API. It uses FFmpeg for the audio fallback so it can run without MoviePy. The script installs the helper and `requirements.txt` together.
+
+The notebook uses FFmpeg for all four sample clips. Keep `use_ffmpeg=True` for `theft.mp4`. That file uses AV1, which the Decord reader on the test machine could not decode.
+
+Keep the environment isolated and use only trusted media and model files. Some dependencies still have security advisories, including Transformers 4.51.0 and Pillow 13.0.0.
 
 ## 2. Run the notebook
 
