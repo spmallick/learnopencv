@@ -71,13 +71,27 @@ class Ensemble(nn.ModuleList):
         return y, None  # inference, train output
 
 
+def load_checkpoint(path, map_location=None):
+    from models.yolo import Detect, Model
+    from models.common import Bottleneck, C3, Concat, SPPF
+
+    # The original YOLOv5m archive stores the model along with its tensors.
+    # Limit deserialization to the layers used by that model and keep
+    # weights-only mode active. Only load checkpoints from trusted sources.
+    layers = [Model, Detect, Conv, Bottleneck, C3, Concat, SPPF, nn.Sequential,
+              nn.Conv2d, nn.BatchNorm2d, nn.SiLU, nn.MaxPool2d, nn.Upsample, nn.ModuleList]
+
+    with torch.serialization.safe_globals(layers):
+        return torch.load(path, map_location=map_location, weights_only=True)
+
+
 def attempt_load(weights, map_location=None, inplace=True, fuse=True):
     from models.yolo import Detect, Model
 
     # Loads an ensemble of models weights=[a,b,c] or a single model weights=[a] or weights=a
     model = Ensemble()
     for w in weights if isinstance(weights, list) else [weights]:
-        ckpt = torch.load(attempt_download(w), map_location=map_location)  # load
+        ckpt = load_checkpoint(attempt_download(w), map_location=map_location)
         ckpt = (ckpt.get('ema') or ckpt['model']).float()  # FP32 model
         model.append(ckpt.fuse().eval() if fuse else ckpt.eval())  # fused or un-fused model in eval mode
 

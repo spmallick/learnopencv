@@ -7,6 +7,48 @@ This directory contains code for the article [Understanding Multiple Object Trac
 
 <img src="https://learnopencv.com/wp-content/uploads/2022/06/04-football-demo.gif" alt="Multiple Object Tracking using DeepSort" width="800">
 
+## Run the bundled tracker
+
+Use the current GitHub checkout from this folder. These steps were tested on
+Linux x86-64 with Python 3.12 and CPU inference. The notebook and older
+download above have separate setup instructions. If you use Apple silicon,
+the PyTorch wheels in this range require macOS 14 or later. I checked wheel
+availability on that platform and ran the examples on Linux.
+
+The tracker reads the bundled `yolov5m.pt` and `model_data/mars-small128.pb`
+from its working directory. Use only trusted model files. The loader accepts
+the layers used in the bundled YOLOv5m checkpoint with PyTorch's restricted
+loading enabled.
+
+The repository already contains sample results in `yolov5/runs`. The tracker
+overwrites the output video and appends to the tracking log. Start with a
+fresh working directory for each run to keep those results intact.
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r yolov5/requirements.txt
+run_dir="$(mktemp -d)"
+(
+  cd yolov5
+  cp -R deep_sort models utils model_data data detect.py detect_track.py export.py \
+    requirements.txt yolov5m.pt sprint.mp4 football-video.mp4 "$run_dir/"
+)
+cd "$run_dir"
+python detect_track.py --device cpu --weights yolov5m.pt --img 640 --source sprint.mp4 --save-txt --classes 0
+python detect_track.py --device cpu --weights yolov5m.pt --img 640 --source football-video.mp4 --save-txt --classes 0 32
+```
+
+The first command tracks people. The second includes sports balls. Find the
+videos and tracking logs under `$run_dir/runs`, with a matching `.mp4` and
+`.txt` for each input. Copy the results you want to keep out of the temporary
+directory.
+
+Use the versions in `yolov5/requirements.txt`. The OpenCV pin keeps video
+decoding consistent with the tested examples. TensorFlow 2.22.1 failed to
+import with NumPy 2.6, and the bundled training logger and TorchScript
+exporter still need `torch.jit.trace`.
+
 ---
 
 <p align="center">
