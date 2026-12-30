@@ -4,8 +4,8 @@ opencv-python-headless==5.0.0.93
 pycocotools==2.0.11
 Pillow==13.0.0
 matplotlib==3.10.9
-jupyterlab>=4.4,<5
+jupyterlab>=4.7.0,<5
 ipykernel==7.2.0
 nbclient==0.10.4
 nbformat==5.10.4
-requests>=2.32.5,<3
+requests>=2.34.2,<3

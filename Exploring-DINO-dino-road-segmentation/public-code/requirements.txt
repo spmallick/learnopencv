@@ -1,6 +1,7 @@
 numpy<2
 pandas>=1.2.1,<3
 tqdm
-Pillow
+Pillow>=13.0.0; python_version >= "3.11"
+Pillow; python_version < "3.11"
 matplotlib
 imageio
