@@ -4,39 +4,33 @@
 
 [<img src="https://learnopencv.com/wp-content/uploads/2022/07/download-button-e1657285155454.png" alt="download" width="200">](https://www.dropbox.com/sh/e9rkrr5zr6wkcye/AACRClaQ6a7a-oAYWf02V0Xka?dl=1)
 
-## Getting Started
+## Export and check the MobileNetV2 model
 
-Our code is tested using Python 3.7.5, but it should also work with any other python3.x. If you'd like to check your version run:
-
-```bash
-python3 -V
-```
-
-### Virtual Environment
-
-Let's create a new virtual environment. You'll need to install [virtualenv](https://pypi.org/project/virtualenv/) package if you don't have it:
+Run the following commands in this directory using Python 3.12 on Linux.
+The first run downloads the original ImageNet V1 weights through torchvision.
 
 ```bash
-pip install virtualenv
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python Mobilenetv2ToOnnx.py
+python Mobilenetv2ToOnnx.py --input_image images/red-ceramic-mug.jpg
 ```
 
-Now we can create a new virtualenv variable and call it `env`:
+The default input is `images/coffee.jpg`. The script compares the PyTorch and
+ONNX Runtime scores to three decimal places, prints the predicted class
+and writes a single `models/pytorch_mobilenet.onnx` file. It uses the
+legacy PyTorch ONNX exporter and opset 10 to keep the model readable by
+OpenCV 4.3. The supplied example produces the class `cup`.
+The Java program reads this file from the project directory.
 
-```bash
-python3 -m venv ~/env
-```
+## Original OpenCV 4.3 build notes
 
-The last thing we have to do is to activate it:
-
-```bash
-source  ~/env/bin/activate
-```
-
-To install the required python dependencies run:
-
-```bash
-pip3 install -r requirements.txt
-```
+The following native build notes are retained for readers of the original
+tutorial. They describe an older Linux setup with Python 3.7. Keep it
+separate from the Python 3.12 exporter above. The exporter does not need
+a source build of OpenCV. Do not copy older Python extension modules into
+the export environment.
 
 ### OpenCV
 
@@ -154,23 +148,6 @@ sudo cp lib/libopencv_java430.so /usr/lib
 
 For Windows and macOS OpenCV Java build, please, follow the steps described in [Introduction to Java Development](https://docs.opencv.org/master/d9/d52/tutorial_java_dev_intro.html) or [Installing OpenCV for Java](https://opencv-java-tutorials.readthedocs.io/en/latest/01-installing-opencv-for-java.html).
 
-
-## Executing Model Conversion and Test Script
-The proposed for the experiments ``Mobilenetv2ToOnnx.py`` script supports the ``--input_image`` key to customize the model conversion pipeline. It defines the full input image path, including its name - ``"coffee.jpg"`` by default.
-
-To run MobileNetV2 conversion case, please, choose one of the described below scenarios:
-
-* for the custom input image and running evaluation of the converted model:
-
-```bash
-python3 Mobilenetv2ToOnnx.py --input_image "images/red-ceramic-mug.jpg"
-```
-
-* for the default input image:
-
-```bash
-python3 Mobilenetv2ToOnnx.py
-```
 
 ## Executing DNN OpenCV Java
 To compile ``DnnOpenCV.java`` run the following command setting the ``classpath`` key, which value is the full path to the ``opencv-430.jar``:

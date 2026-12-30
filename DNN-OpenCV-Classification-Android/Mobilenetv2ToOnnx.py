@@ -41,7 +41,9 @@ def get_onnx_model(
     model_name = os.path.join(model_path, model_name + ".onnx")
 
     torch.onnx.export(
-        original_model, torch.Tensor(input_image), model_name, verbose=True,
+        # Keep a single file and use the Clip attributes supported by OpenCV 4.3.
+        original_model, torch.Tensor(input_image), model_name,
+        opset_version=10, dynamo=False,
     )
     print("ONNX model was successfully generated: {} \n".format(model_name))
 
@@ -105,7 +107,7 @@ if __name__ == "__main__":
     image = get_preprocessed_image(image_name=args.input_image)
 
     # obtain original model
-    pytorch_model = models.mobilenet_v2(pretrained=True)
+    pytorch_model = models.mobilenet_v2(weights=models.MobileNet_V2_Weights.IMAGENET1K_V1)
 
     # provide inference of the original PyTorch model
     pytorch_model.eval()
