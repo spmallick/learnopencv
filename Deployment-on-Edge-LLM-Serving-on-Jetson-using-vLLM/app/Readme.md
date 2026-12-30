@@ -16,6 +16,24 @@ Type of Kernels:
  - TensorRT
  - Flashinfer
   
+## Chat client dependencies
+
+Use a separate Python 3.12 environment for the FastAPI client. From the
+directory containing this file, run the following commands on Linux.
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r ../requirements.txt
+```
+
+The client can run on a separate host from the Jetson model server. Configure
+`OPENAI_API_BASE` for your server using `.env.example` as a guide.
+Use Python 3.11 or newer for security updates. Python 3.10 remains installable
+for older Jetson environments, but it cannot install Pillow 13 and can select
+packages with known vulnerabilities. Use the newer client environment for
+uploaded files.
+
 ## Installation and Setup 
 
 Install vllm, fastapi, uvicorn, and ngrok
