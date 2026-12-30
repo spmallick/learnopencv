@@ -2,9 +2,10 @@
 # requirements.txt  ->  conda/venv env named "minicpmo"
 # MiniCPM-o 4.5 full-duplex real-time video commentary / Q&A
 #
-# Tested with Python 3.10 on a CUDA-capable GPU (bfloat16 inference).
+# Tested with Python 3.12 on a CUDA-capable GPU (bfloat16 inference).
 #
-#   pip install -r requirements.txt
+#   Install CUDA PyTorch and the CPU audio wheels first (see readme.md).
+#   python -m pip install -r requirements.txt
 #
 # The notebook uses the system ffmpeg and ffprobe commands to detect,
 # strip and mux audio tracks. Install both through the FFmpeg package.
@@ -15,8 +16,9 @@
 minicpmo-utils[all]==1.0.6
 
 # --- Core model / inference stack ---------------------------------
-torch==2.8.0
-torchaudio==2.8.0
+torch==2.13.0
+torchaudio==2.11.1
+torchcodec==1.0.0
 transformers==4.51.0
 accelerate==1.15.0
 huggingface_hub==0.36.2
