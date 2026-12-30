@@ -2,3 +2,6 @@ ultralytics==8.4.27
 onnx==1.22.0
 onnxruntime==1.32.0
 onnxslim==0.1.90
+
+# Replace the older setuptools supplied by the PyTorch wheel index.
+setuptools==84.2.1
