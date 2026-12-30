@@ -1,6 +1,12 @@
 ultralytics==8.4.228
-requests>=2.32,<3
-Pillow>=10.1,<13
+# YOLOE uses this tokenizer to encode the class names.
+clip @ git+https://github.com/ultralytics/CLIP.git@f9e0179f6b99fc3e7fa4914e008b5ddb62c8c5f9
+ipython>=8.37,<10
+filelock>=4.7.0,<5; python_version >= "3.11"
+requests>=2.34.2,<3
+Pillow>=13.0.0,<14; python_version >= "3.11"
+# Legacy Python 3.10 cannot install Pillow 13. Use Python 3.11+ for new environments.
+Pillow>=12.3.0,<14; python_version < "3.11"
 opencv-python>=4.10,<6
 matplotlib>=3.9,<4
 pandas>=2.2,<4

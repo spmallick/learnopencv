@@ -14,7 +14,11 @@ The [versioned standalone ZIP](https://github.com/spmallick/learnopencv/releases
 
 ## Install
 
-Use Python **3.10 or newer**. These scripts call the hosted Ultralytics Platform API; they do not download model weights or need a local GPU. OpenCV is not a dependency of this companion.
+Use **Python 3.11 or newer** in a fresh environment. Pillow 13 requires Python 3.11 and fixes a [critical issue in older image decoders](https://github.com/advisories/GHSA-5x8w-8jj5-q52h). The Python 3.10 compatibility path still uses Pillow 12.3, which has known vulnerabilities. Use trusted inputs only. Pillow 13.0.0 also has an [open ImageMath advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9).
+
+The standalone ZIP above contains the original requirements. Use the [current requirements](https://github.com/spmallick/learnopencv/blob/master/Ultralytics-VLM1-Christmas-Detection/code/requirements.txt) from the repository for the updated installation.
+
+These scripts call the hosted Ultralytics Platform API; they do not download model weights or need a local GPU. OpenCV is not a dependency of this companion.
 
 ```shell
 python -m pip install -r code/requirements.txt
