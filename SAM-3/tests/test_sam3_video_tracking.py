@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import shutil
 import subprocess
 import sys
@@ -278,6 +279,13 @@ class PipelineTests(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "FFmpeg required")
     def test_source_audio_is_preserved(self) -> None:
+        # The rendered clip lasts one second. Check padding and trimming
+        # without losing a video frame when the two streams end separately.
+        for audio_seconds in (0.25, 1.0, 2.0):
+            with self.subTest(audio_seconds=audio_seconds):
+                self._check_source_audio(audio_seconds)
+
+    def _check_source_audio(self, audio_seconds: float) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
             temp = Path(temporary_directory)
             input_path = temp / "input-with-audio.mp4"
@@ -296,7 +304,7 @@ class PipelineTests(unittest.TestCase):
                     "-f",
                     "lavfi",
                     "-i",
-                    "sine=frequency=1000:duration=0.25",
+                    f"sine=frequency=1000:duration={audio_seconds}",
                     "-c:v",
                     "mpeg4",
                     "-c:a",
@@ -321,16 +329,20 @@ class PipelineTests(unittest.TestCase):
                     "-v",
                     "error",
                     "-show_entries",
-                    "stream=codec_type",
+                    "stream=codec_type,duration",
                     "-of",
-                    "csv=p=0",
+                    "json",
                     str(output_path),
                 ],
                 check=True,
                 capture_output=True,
                 text=True,
             )
-            self.assertEqual(set(probe.stdout.split()), {"video", "audio"})
+            streams = json.loads(probe.stdout)["streams"]
+            self.assertCountEqual([stream["codec_type"] for stream in streams], ["video", "audio"])
+            # Allow a partial AAC packet at either end of the clip.
+            for stream in streams:
+                self.assertAlmostEqual(float(stream["duration"]), 1.0, delta=0.05)
 
             capture = cv2.VideoCapture(str(output_path))
             decoded_frames = 0

@@ -1,12 +1,16 @@
 # [SAM-3: What’s New, How It Works, and Why It Matters](https://learnopencv.com/sam-3-whats-new/)
 
-**Updated September 20, 2026:** Includes native SAM 3.1 stateful video tracking
+**Updated December 30, 2026.** Includes native SAM 3.1 stateful video tracking
 and a separate Meta Model API notebook. The hosted example decodes segmentation
 masks without installing PyTorch or downloading the checkpoint.
 
 [<img src="./featured_image_SAM_3.jpg" alt="SAM 3 Promptable Concept Segmentation" width="100%">](https://learnopencv.com/sam-3-whats-new/)
 
 [<img src="https://learnopencv.com/wp-content/uploads/2022/07/download-button-e1657285155454.png" alt="Download Code" width="200">](https://github.com/spmallick/learnopencv/releases/download/sam-3-1-api-notebooks-2026.09.20/SAM-3.zip)
+
+The download above is the September snapshot. For the updated CUDA setup and
+audio handling, use the [current project folder](https://github.com/spmallick/learnopencv/tree/master/SAM-3)
+in this repository. The archive predates `prepare_sam3.py`.
 
 ## What This Example Does
 
@@ -23,18 +27,19 @@ separate session when you need an independently defined concept.
 
 ## Native Tracking Requirements
 
-Meta's current SAM 3.1 installation requires:
+The native example was tested on Linux x86-64 with the following setup.
 
-- Python 3.12 or newer
-- PyTorch 2.7 or newer; Meta's current tested command installs PyTorch 2.10
-- An NVIDIA CUDA GPU with CUDA 12.6 or newer
-- Access to the gated `facebook/sam3.1` checkpoint on Hugging Face
-- The pinned source revision below from Meta's official [SAM 3 repository](https://github.com/facebookresearch/sam3)
-- FFmpeg and FFprobe when the source audio should be preserved
+- Python 3.12, PyTorch 2.13.0 and torchvision 0.28.0
+- An NVIDIA GPU and a driver compatible with the CUDA 12.6 PyTorch wheels
+- Access to the gated [facebook/sam3.1 checkpoint](https://huggingface.co/facebook/sam3.1)
+- The pinned [Meta SAM 3 source](https://github.com/facebookresearch/sam3/tree/660a5e9e1b8b4c02c0ad97229b88a09a6e4ff5b7)
+- FFmpeg and FFprobe to preserve source audio
 
-The optional FlashAttention 3 path can improve compatible GPU inference. The
-example uses the portable attention path by default; pass `--fa3` only after
-installing the optional kernels on a supported system.
+By default the decoder can use PyTorch's math implementation of attention
+when Flash Attention is unavailable. This fallback can use substantially more
+GPU memory. Even a short clip can exceed 11 GB. Use a GPU with enough memory
+for your video. The separate `--fa3` option needs compatible hardware and
+the optional FlashAttention 3 kernels.
 
 The pinned Meta revision also has a documented multiplex-session argument
 mismatch ([Meta issue #544](https://github.com/facebookresearch/sam3/issues/544)).
@@ -49,6 +54,7 @@ SAM-3/
 ├── .gitignore
 ├── README.md
 ├── featured_image_SAM_3.jpg
+├── prepare_sam3.py
 ├── requirements.txt
 ├── requirements-api.txt
 ├── sam3_meta_api.ipynb
@@ -62,35 +68,44 @@ SAM-3/
 
 ## Native Installation
 
-Download this companion through the button above, extract `SAM-3.zip`, open a
-terminal in the directory that contains the extracted folder, and enter it
-once:
+Start at the root of your LearnOpenCV checkout. The remaining commands use
+`SAM-3` as the working directory. Use a fresh environment and a fresh clone
+under the ignored `vendor/` directory.
 
 ```bash
 cd SAM-3
+python3.12 -m venv .venv-sam31
+source .venv-sam31/bin/activate
+python -m pip install --upgrade pip==26.3.1
+
+git init -q vendor/sam3
+git -C vendor/sam3 fetch --depth 1 https://github.com/facebookresearch/sam3.git 660a5e9e1b8b4c02c0ad97229b88a09a6e4ff5b7
+git -C vendor/sam3 checkout --detach FETCH_HEAD
+python prepare_sam3.py
+
+python -m pip install torch==2.13.0 torchvision==0.28.0 \
+  --index-url https://download.pytorch.org/whl/cu126
+python -m pip install -e "./vendor/sam3[notebooks]" -r requirements.txt setuptools==84.2.1
+python -m pip check
 ```
 
-Every command and relative path below assumes `SAM-3` is the working directory.
-Create the environment, install the current CUDA build of PyTorch, and keep the
-pinned official Meta checkout under `vendor/` so the working directory does not
-change:
+Choose the [PyTorch wheel](https://pytorch.org/get-started/previous-versions/#v2130)
+that supports your GPU and driver. If you need CUDA 13.0, change `cu126`
+to `cu130` in the PyTorch installation command. Both builds passed the installation
+checks and native unit tests. Checkpoint inference used the CUDA 12.6 wheels.
 
-```bash
-conda create -n sam31 python=3.12
-conda activate sam31
-
-python -m pip install torch==2.10.0 torchvision \
-  --index-url https://download.pytorch.org/whl/cu128
-
-mkdir -p vendor
-git clone https://github.com/facebookresearch/sam3.git vendor/sam3
-git -C vendor/sam3 checkout 660a5e9e1b8b4c02c0ad97229b88a09a6e4ff5b7
-python -m pip install -e "./vendor/sam3[notebooks]"
-python -m pip install -r requirements.txt
-hf auth login
-```
+Read the [SAM license](https://github.com/facebookresearch/sam3/blob/660a5e9e1b8b4c02c0ad97229b88a09a6e4ff5b7/LICENSE)
+before using the model. `prepare_sam3.py` verifies the revision and file
+digests before updating three files in the local clone. It selects EVA-Decord
+0.6.1 for the `decord` import, reads the bundled vocabulary with
+`importlib.resources` and enables the attention fallback. Rerunning the script
+leaves a prepared checkout unchanged. If verification fails, preserve any
+local edits and repeat the setup with a clean checkout.
 
 ## Run Stateful SAM 3.1 Tracking
+
+For automatic downloads, obtain model access and run `hf auth login` before
+the first run. Replace `input.mp4` with your own video.
 
 ```bash
 python sam3_video_tracking.py \
@@ -99,8 +114,7 @@ python sam3_video_tracking.py \
   --prompt "person"
 ```
 
-The first run downloads the SAM 3.1 checkpoint after Hugging Face access and
-authentication have been configured. To use a local checkpoint instead:
+You can also point the script to a local checkpoint.
 
 ```bash
 python sam3_video_tracking.py \
@@ -139,24 +153,28 @@ object count, video resolution, and software versions with any speed result.
   It uses notebook-native `await`, keeps credentials out of saved cells, and
   decodes masks with their source frame indices and object IDs.
 
-Both notebooks start in the extracted `SAM-3` folder. Install JupyterLab in the
-chosen environment and open the corresponding notebook:
+Start JupyterLab in the current `SAM-3` folder using the environment for the
+chosen notebook. The native installation above includes JupyterLab. For the
+hosted notebook, set up the API environment below first.
 
 ```bash
-python -m pip install jupyterlab
 python -m jupyter lab
 ```
 
 ## Hosted Meta Model API
 
-For the hosted route, use Python 3.10 or newer in a separate environment from
-the CUDA setup.
-After extracting the package and entering `SAM-3`:
+The hosted script supports Python 3.10 or newer. JupyterLab 4.7 requires
+Python 3.11 or newer. The commands below use Python 3.12 in a separate
+environment for the hosted notebook and script.
+Open a new terminal in the current `SAM-3` folder.
 
 ```bash
-python3 -m venv .venv-api
+python3.12 -m venv .venv-api
 source .venv-api/bin/activate
+python -m pip install --upgrade pip==26.3.1
 python -m pip install -r requirements-api.txt
+# For the hosted notebook
+python -m pip install "jupyterlab>=4.7.0,<5"
 ```
 
 Create a Meta Model API key and configure `MODEL_API_KEY` privately in your
@@ -205,10 +223,14 @@ published parser fixture. With `requirements-api.txt` installed, run:
 python -m unittest discover -s tests -p "test_meta_sam31_video_api.py" -v
 ```
 
-No successful hosted inference or full official-checkpoint inference was
-completed for this update. The checks cover client behavior, parsing, and the
-native companion's session and rendering logic; they do not establish model
-quality or throughput.
+We also checked the official SAM 3.1 checkpoint on short clips with the
+prompts `cat` and `person`. The comparison used the same math attention
+fallback on both PyTorch versions. We reduced the grounding batch size to
+one for the frame comparisons and used CUDA managed memory for the longer
+tests on an 11 GB card. These were test settings. The companion keeps
+Meta’s default batch size. The hosted API was tested offline. These
+checks cover compatibility and output handling. They do not measure
+accuracy or throughput.
 
 ## Important Limitations
 
