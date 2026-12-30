@@ -12,11 +12,13 @@ The original flow is retained: three scene folders, the same class descriptions,
 
 The [earlier LearnOpenCV video](https://www.youtube.com/watch?v=4tUoJJ7JEok) describes one traffic frame as 21 detected riders. Its saved VLM1 4B output contains **21 predicted rider boxes**; Minakshi's manual review classified **13 as rider regions, six as pedestrians and two as unclear**. The article uses that distinction. Prediction totals are not accuracy scores, and the separate three-image examples below are not part of the original study.
 
-The Download Code button uses the existing verified standalone snapshot at commit `e0f82f00a77d844df5e3189fc8c28eb34a97a4d0`, with SHA-256 `4ae5497e6109a16e5df9f1b4283ce6d8ed4e066c58da88b531fe16fc47fb2c37`. The current repository documentation supplies the article links; the executable notebook and supplied examples are unchanged. No original Envato media is included in that download.
+The Download Code button uses the existing verified standalone snapshot at commit `e0f82f00a77d844df5e3189fc8c28eb34a97a4d0`, with SHA-256 `4ae5497e6109a16e5df9f1b4283ce6d8ed4e066c58da88b531fe16fc47fb2c37`. The ZIP preserves the earlier setup. Use the current [notebook](ultralytics_vlm_vs_yoloe.ipynb) and [requirements](requirements.txt) in this repository for the updated installation. The supplied examples are unchanged. No original Envato media is included in that download.
 
 ## Install and open
 
-Use Python 3.10 or newer. A GPU Colab runtime is recommended for the full comparison; local CPU execution is also possible. VLM runs through Ultralytics Platform, so a local GPU is not used for its API inference.
+Use **Python 3.11 or newer** in a fresh environment. Pillow 13 requires Python 3.11 and fixes a [critical issue in older image decoders](https://github.com/advisories/GHSA-5x8w-8jj5-q52h). The Python 3.10 compatibility path still uses Pillow 12.3 and filelock 4.1, which have known vulnerabilities. Use trusted inputs only. Pillow 13.0.0 also has an [open ImageMath advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9).
+
+Install Git before running the setup. The notebook uses IPython for display and installs the [Ultralytics CLIP tokenizer](https://github.com/ultralytics/CLIP/tree/f9e0179f6b99fc3e7fa4914e008b5ddb62c8c5f9) at a fixed revision for YOLOE. A GPU Colab runtime is recommended for the full comparison. You can also run YOLOE locally on CPU. VLM runs through Ultralytics Platform, so a local GPU is not used for its API inference.
 
 ```shell
 python -m pip install -r requirements.txt
