@@ -6,8 +6,7 @@
 
 import cv2
 import torch
-import scipy
-import scipy.misc
+import math
 import numpy as np
 
 
@@ -168,9 +167,9 @@ def crop(img, center, scale, output_size, rot=0):
     if sf < 2:
         sf = 1
     else:
-        new_size = int(np.math.floor(max(ht, wd) / sf))
-        new_ht = int(np.math.floor(ht / sf))
-        new_wd = int(np.math.floor(wd / sf))
+        new_size = int(math.floor(max(ht, wd) / sf))
+        new_ht = int(math.floor(ht / sf))
+        new_wd = int(math.floor(wd / sf))
         if new_size < 2:
             return torch.zeros(output_size[0], output_size[1], img.shape[2]) \
                         if len(img.shape) > 2 else torch.zeros(output_size[0], output_size[1])
@@ -206,9 +205,14 @@ def crop(img, center, scale, output_size, rot=0):
     new_img[new_y[0]:new_y[1], new_x[0]:new_x[1]] = img[old_y[0]:old_y[1], old_x[0]:old_x[1]]
 
     if not rot == 0:
-        # Remove padding
-        new_img = scipy.misc.imrotate(new_img, rot)
-        new_img = new_img[pad:-pad, pad:-pad]
+        # Rotate around the centre of the padded crop with bilinear sampling.
+        # OpenCV keeps the float image in the same channel order and range.
+        height, width = new_img.shape[:2]
+        center = ((width - 1) / 2, (height - 1) / 2)
+        matrix = cv2.getRotationMatrix2D(center, rot, 1.0)
+        new_img = cv2.warpAffine(new_img, matrix, (width, height), flags=cv2.INTER_LINEAR)
+        if pad > 0:
+            new_img = new_img[pad:-pad, pad:-pad]
     new_img = cv2.resize(
         new_img, (output_size[0], output_size[1]), interpolation=cv2.INTER_LINEAR
     )

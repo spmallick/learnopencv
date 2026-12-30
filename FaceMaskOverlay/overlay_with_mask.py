@@ -73,7 +73,7 @@ def main():
     input_size = config.MODEL.IMAGE_SIZE
 
     # load model
-    state_dict = torch.load(args.landmark_model, map_location=device)
+    state_dict = torch.load(args.landmark_model, map_location=device, weights_only=True)
 
     # remove `module.` prefix from the pre-trained weights
     new_state_dict = OrderedDict()
@@ -178,7 +178,9 @@ def main():
                     for k, landmark in enumerate(landmarks, 1):
                         landmarks_img = cv2.circle(
                             landmarks_img,
-                            center=(landmark[0], landmark[1]),
+                            # Only the drawing API needs integer pixels. Keep the
+                            # original coordinates for the perspective transform.
+                            center=(int(landmark[0]), int(landmark[1])),
                             radius=3,
                             color=(0, 0, 255),
                             thickness=-1,
