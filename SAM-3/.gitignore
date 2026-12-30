@@ -5,3 +5,5 @@ output*.mp4
 *.video-only.mp4
 *.muxed.mp4
 vendor/
+.venv-sam31/
+.venv-api/

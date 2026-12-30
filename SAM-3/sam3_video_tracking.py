@@ -358,7 +358,7 @@ def render_tracking_video(
 
     try:
         if preserve_audio and _source_has_audio(video_path):
-            _mux_source_audio(partial_path, video_path, output_path)
+            _mux_source_audio(partial_path, video_path, output_path, frame_index / fps)
             partial_path.unlink(missing_ok=True)
         else:
             partial_path.replace(output_path)
@@ -396,7 +396,9 @@ def _source_has_audio(video_path: Path) -> bool:
     return bool(completed.stdout.strip())
 
 
-def _mux_source_audio(video_only_path: Path, source_path: Path, output_path: Path) -> None:
+def _mux_source_audio(
+    video_only_path: Path, source_path: Path, output_path: Path, video_seconds: float
+) -> None:
     """Copy rendered video and transcode the source audio into the final container."""
     ffmpeg = shutil.which("ffmpeg")
     if ffmpeg is None:
@@ -426,7 +428,10 @@ def _mux_source_audio(video_only_path: Path, source_path: Path, output_path: Pat
         "-b:a",
         "192k",
         "-af",
-        "apad",
+        # Infinite padding can hang FFmpeg 7.0.2 when the copied video ends
+        # first. One video length of silence covers even a very short track.
+        # Keep -shortest so the video determines where the output stops.
+        f"apad=pad_dur={video_seconds:.9f}",
         "-shortest",
         str(muxed_path),
     ]
