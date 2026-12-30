@@ -2,7 +2,7 @@
 
 For the integration described in the article, use `builder.py` with LLaVA-NeXT and `vidrag_pipeline.py` with Video-RAG. These two files depend on the upstream source trees and model weights. Update `video_path` in the pipeline before running it.
 
-The local `requirements.txt` lists the helper dependencies for Python 3.12 on Linux, including PyTorch 2.13.0, Torchvision 0.28.0 and Decord. Install FFmpeg with both `ffmpeg` and `ffprobe` on your PATH. The audio helpers use them to prepare mono 16 kHz chunks. For offline CUDA inference with Transformers 5.27.1, set `USE_HUB_KERNELS=0` before starting Python to avoid fetching optional kernels.
+The local `requirements.txt` lists the helper dependencies for Python 3.12 on Linux, including PyTorch 2.13.0, Torchvision 0.28.0 and EVA-Decord 0.6.1. Use a fresh environment. Both Decord packages install the same `decord` module, so installing them together can overwrite files. Install FFmpeg with both `ffmpeg` and `ffprobe` on your PATH. The audio helpers use them to prepare mono 16 kHz chunks. For offline CUDA inference with Transformers 5.27.1, set `USE_HUB_KERNELS=0` before starting Python to avoid fetching optional kernels.
 
 Keep the upstream training environment separate. LLaVA-NeXT's training extras pin an older PyTorch and Transformers stack. The local requirements cover the helpers and do not install the entire upstream inference pipeline.
 
