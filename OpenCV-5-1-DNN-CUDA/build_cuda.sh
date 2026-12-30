@@ -27,10 +27,14 @@ clone_release opencv_contrib b67a855188a3d683813731010f6d39ac614733a4
 
 python3 -m venv "$build_root/venv"
 python="$build_root/venv/bin/python"
-"$python" -m pip install 'numpy==2.2.6' 'onnxruntime-gpu==1.22.0' 'onnx==1.18.0'
-# cuBLAS comes from the installed toolkit. Pin the cuDNN runtime and headers
-# in the venv so ORT and OpenCV use the same Pascal-compatible build.
-"$python" -m pip install --no-deps 'nvidia-cudnn-cu12==9.10.2.21'
+# Ubuntu 24.04 can seed this venv with pip 24.0. Update the installer first.
+"$python" -m pip install --upgrade 'pip==26.3.1'
+"$python" -m pip install 'numpy==2.2.6' 'onnxruntime-gpu==1.22.0' 'onnx==1.22.0'
+# Install cuDNN with its declared cuBLAS dependency. Pin the cuBLAS wheel
+# to the version in the tested CUDA 12.9 toolkit. The activation script
+# still selects the toolkit's libraries for both inference engines.
+"$python" -m pip install 'nvidia-cudnn-cu12==9.10.2.21' 'nvidia-cublas-cu12==12.9.1.4'
+"$python" -m pip check
 site="$("$python" -c 'import sysconfig; print(sysconfig.get_path("purelib"))')"
 cudnn="$site/nvidia/cudnn"
 # OpenCV's linker expects the unversioned development-library name.

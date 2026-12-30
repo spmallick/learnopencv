@@ -27,20 +27,26 @@ Run these commands from this folder. Use a separate export environment so the mo
 ```bash
 python3 -m venv .venv-export
 source .venv-export/bin/activate
+python -m pip install --upgrade pip==26.3.1
 # Linux x86-64 only: install CPU PyTorch wheels before the remaining dependencies.
 # python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.13.0 torchvision==0.28.0
 python -m pip install -r requirements-export.txt
+python -m pip check
 python prepare_assets.py --output-dir assets
 deactivate
 ```
 
-The updated CPU exporter uses PyTorch 2.13.0, Torchvision 0.28.0, ONNX 1.22.0 and Pillow 13.0.0. It can produce different file hashes from the archived measurements. Keep each export report with its model. The published benchmark and its self-contained Colab notebook describe the original environment.
+The CPU exporter and the self-contained Colab notebook use PyTorch 2.13.0, Torchvision 0.28.0, ONNX 1.22.0 and Pillow 13.0.0. The November ZIP and published measurements retain the original environment.
+
+In our comparison of the fixed and dynamic ONNX files for both models, only the PyTorch producer version changed. That field changes the file hash. Keep each export report with its model. The optional reference import still requires the original ResNet model and report. The notebook accepts either verified ViT export and records its hash.
 
 The script downloads the original torchvision ViT-B/16 and ResNet-18 IMAGENET1K_V1 checkpoints, verifies their SHA-256 hashes, and writes fixed-batch and symbolic-batch ONNX files, 1,000 labels, two photographs and an export report per model. It checks logits against eager PyTorch before accepting each export. Allow several GB for the dependencies, models, temporary exports and weight cache. Copy the entire `assets/` directory to the benchmark machine if you exported elsewhere. [ViT-B/16 weights](https://docs.pytorch.org/vision/0.25/models/generated/torchvision.models.vit_b_16.html) · [ResNet-18 weights](https://docs.pytorch.org/vision/0.25/models/generated/torchvision.models.resnet18.html)
 
 ## Build a CUDA-enabled Python runtime
 
-The tested setup is x86-64 Ubuntu 24.04, Python 3.12, a CUDA 12.9 development toolkit with `nvcc`, GCC 13 and an NVIDIA driver. The official OpenCV Python wheels are CPU-only. For the GTX 1080 Ti, we compiled native code for compute capability 6.1 and used the same OpenCV build for the CPU baseline. The script pins the OpenCV and opencv_contrib sources, cuDNN 9.10.2.21 and ONNX Runtime GPU 1.22.0. It installs into a project-local directory and generates an activation script for the library search path. [OpenCV wheel documentation](https://pypi.org/project/opencv-python/5.1.0.95/) · [cuDNN 9.10.2 support matrix](https://docs.nvidia.com/deeplearning/cudnn/backend/v9.10.2/reference/support-matrix.html)
+The tested setup is x86-64 Ubuntu 24.04, Python 3.12, a CUDA 12.9 development toolkit with `nvcc`, GCC 13 and an NVIDIA driver. The official OpenCV Python wheels are CPU-only. For the GTX 1080 Ti, we compiled native code for compute capability 6.1 and used the same OpenCV build for the CPU baseline. The script pins the OpenCV and opencv_contrib sources, cuDNN 9.10.2.21, ONNX Runtime GPU 1.22.0 and ONNX 1.22.0. The TopK diagnostic uses ONNX to build and check its graph.
+
+The script installs into a project-local directory. The cuBLAS 12.9.1.4 wheel satisfies cuDNN’s declared dependency and adds about 550 MiB to a fresh download. The generated activation script keeps the CUDA toolkit’s cuBLAS library on the search path for both inference engines. [OpenCV wheel documentation](https://pypi.org/project/opencv-python/5.1.0.95/) · [cuDNN 9.10.2 support matrix](https://docs.nvidia.com/deeplearning/cudnn/backend/v9.10.2/reference/support-matrix.html)
 
 ```bash
 # Ubuntu build dependencies, in addition to the driver and CUDA 12.x toolkit
