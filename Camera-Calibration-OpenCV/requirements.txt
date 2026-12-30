@@ -1,0 +1,3 @@
+numpy>=2.2,<3
+opencv-python==5.0.0.93
+matplotlib>=3.10,<4
