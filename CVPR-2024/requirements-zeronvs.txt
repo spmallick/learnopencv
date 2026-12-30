@@ -1,30 +1,37 @@
-torch==2.0.1
+# Python 3.12 on Linux. Run setup_zeronvs.sh to install the matching CUDA wheels
+# and build native extensions after PyTorch is available.
+torch==2.13.0
+torchvision==0.28.0
 
 ninja
+setuptools==84.2.1
+wheel
+packaging
 torch_efficient_distloss
 webdataset
-google-cloud-storage==2.10.0
+google-cloud-storage
 datasets
 lpips
 open3d
-visu3d
+visu3d==1.5.3
+etils[enp,epath,epy]==1.7.0
 pyspng
 
-lightning==2.0.0
+lightning==2.6.6
+pytorch-lightning==2.6.6
 omegaconf==2.3.0
 jaxtyping
 typeguard
 
-diffusers
-transformers
+diffusers==0.44.0
+transformers==5.27.1
 accelerate
-opencv-python
+opencv-python-headless==4.11.0.86
+numpy==1.26.4
 tensorboard
 matplotlib
-imageio>=2.28.0
-imageio[ffmpeg]
-git+https://github.com/NVlabs/nvdiffrast.git
-libigl
+imageio[ffmpeg]>=2.28.0
+libigl==2.5.1
 xatlas
 trimesh[easy]
 networkx
@@ -32,13 +39,10 @@ pysdf
 PyMCubes
 wandb
 gradio
-git+https://github.com/ashawkey/envlight.git
 torchmetrics
 
 # deepfloyd
-xformers
-# bitsandbytes
-bitsandbytes-cuda116
+bitsandbytes==0.51.0
 sentencepiece
 safetensors
 huggingface_hub
@@ -47,15 +51,9 @@ huggingface_hub
 einops
 kornia
 taming-transformers-rom1504
-git+https://github.com/openai/CLIP.git
 
 #controlnet
-controlnet_aux
+controlnet_aux==0.0.10
 
-# new additions
-torch_efficient_distloss
-webdataset
-google-cloud-storage==2.10.0
-datasets
-lpips
+nerfacc==0.5.3
 gdown
