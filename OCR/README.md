@@ -18,7 +18,7 @@ safe resource handling and converts BGR input to RGB before OCR.
 
 - Python 3.10 or newer
 - NumPy 2.0 or newer
-- OpenCV 4.8 or newer, including OpenCV 5.x
+- `opencv-python>=4.10.0.84` for NumPy 2 support. The native example supports OpenCV 4.8 or newer, including OpenCV 5.x.
 - Tesseract 5.x with the required language data
 - CMake 3.16, `pkg-config`, and a C++17 compiler for the native example
 
