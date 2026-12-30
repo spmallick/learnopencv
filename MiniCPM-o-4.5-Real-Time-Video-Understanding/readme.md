@@ -95,7 +95,7 @@ The two example cells write `audio1.mp4` and `output_cooking_qa.mp4` in the note
 # Requirements
 
 - NVIDIA GPU with CUDA support 
-- Python 3.10
+- Python 3.12
 - FFmpeg with both `ffmpeg` and `ffprobe` on PATH
 - Conda (or virtual environment)
 - Jupyter Notebook / JupyterLab
@@ -124,13 +124,20 @@ The experiments in this repository were run on the following machine:
 
 ## 1. Create the environment
 
-From the notebook directory, create an isolated environment. The [MiniCPM-o 4.5 model instructions](https://huggingface.co/openbmb/MiniCPM-o-4_5/tree/fb09628e98b1f55d8d5b863e0eccfcdd11bff499) specify Transformers 4.51.0 and PyTorch and TorchAudio through 2.8.0. The speech helper requires librosa 0.9.0, which imports `pkg_resources`. Keep this environment separate from newer projects. These dependencies still have open security advisories. Use trusted inputs only.
+From the notebook directory, use a fresh Python 3.12 environment with FFmpeg and its shared libraries. The [original model instructions](https://huggingface.co/openbmb/MiniCPM-o-4_5/tree/fb09628e98b1f55d8d5b863e0eccfcdd11bff499) use an older PyTorch stack. This example runs the model on CUDA and decodes audio on the CPU. TorchAudio uses TorchCodec to read audio. Install both CPU wheels after the GPU build of PyTorch.
+
+The commands below select CUDA 13.0 for a recent GPU with a compatible driver. Choose a [PyTorch 2.13.0 wheel](https://pytorch.org/get-started/previous-versions/#v2130) for your hardware. For the Linux GTX 1080 Ti compatibility checks we used `cu126` instead of `cu130`. Use a GPU with enough memory for the full model. The original article used 32 GB.
 
 ```bash
-conda create -n minicpmo -c conda-forge python=3.10 pip ffmpeg ipykernel -y
-conda run -n minicpmo python -m pip install -r requirements.txt
-conda run -n minicpmo python -m ipykernel install --user --name minicpmo --display-name "minicpmo"
+conda create -n minicpmo -c conda-forge python=3.12 pip ffmpeg ipykernel -y
+conda activate minicpmo
+python -m pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu130
+python -m pip install torchaudio==2.11.1+cpu torchcodec==1.0.0+cpu --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements.txt
+python -m ipykernel install --user --name minicpmo --display-name "minicpmo"
 ```
+
+Keep the environment isolated and use only trusted media and model files. Some dependencies still have security advisories. The speech helper pins librosa 0.9.0, which needs `pkg_resources`. This model revision uses Transformers 4.51.0.
 
 ## 2. Run the notebook
 
