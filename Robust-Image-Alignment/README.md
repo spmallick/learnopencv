@@ -45,7 +45,7 @@ python -c 'import cv2; print(cv2.__version__, cv2.__file__); assert cv2.__versio
 
 The `--no-deps` LightGlue install keeps its dependency resolver from installing a second package that supplies `cv2`. The OpenCV build handles geometry and image processing. The notebook uses Matplotlib for visualization.
 
-Our own image loading, encoding, dimension checks, and thumbnail drawing use OpenCV. Matplotlib (notebook/figure plots) and Torchvision (imported by upstream LightGlue) still require Pillow internally. `requirements.txt` pins Pillow 13.0.0 for those indirect dependencies, keeping the version visible to GitHub security monitoring; removing our Pillow imports alone would not secure an older installed copy. For an existing environment, rerun `python -m pip install -r requirements.txt` before continuing. The original experiment records retain their historical package versions.
+Our own image loading, encoding, dimension checks, and thumbnail drawing use OpenCV. Matplotlib (notebook/figure plots) and Torchvision (imported by upstream LightGlue) still require Pillow internally. `requirements.txt` pins Pillow 13.1.0 for those indirect dependencies, keeping the version visible to GitHub security monitoring; removing our Pillow imports alone would not secure an older installed copy. For an existing environment, rerun `python -m pip install -r requirements.txt` before continuing. The original experiment records retain their historical package versions.
 
 `OPENCV_BUILD_ROOT`, `OPENCV_INSTALL_ROOT`, `PYTHON_BIN`, and `BUILD_JOBS` customize the source build. The script verifies the exact release commit and runtime version. It requires network access for source/dependency downloads; asset and weight downloads also need network access on the first run.
 

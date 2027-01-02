@@ -13,7 +13,7 @@ safetensors==0.8.0
 einops==0.8.2
 addict==2.4.0
 easydict==1.13
-Pillow==13.0.0
+Pillow==13.1.0
 numpy==2.1.2
 matplotlib==3.10.9
 requests==2.34.2

@@ -3,7 +3,7 @@
 torch==2.13.0
 setuptools==84.2.1
 torchvision==0.28.0
-Pillow==13.0.0
+Pillow==13.1.0
 accelerate==1.16.0
 safetensors==0.8.0
 transformers==5.27.1

@@ -8,7 +8,7 @@ kornia_rs==0.2.0
 matplotlib==3.10.8
 # Matplotlib and Torchvision require Pillow internally; keep this explicit pin
 # visible in the main manifest for GitHub dependency and security monitoring.
-Pillow==13.0.0
+Pillow==13.1.0
 nbformat==5.10.4
 nbclient==0.10.4
 ipykernel==7.2.0

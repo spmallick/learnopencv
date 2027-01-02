@@ -1,6 +1,6 @@
 numpy==1.23.5
 opencv-contrib-python==4.11.0.86
-Pillow==13.0.0
+Pillow==13.1.0
 scipy==1.10.0
 six==1.16.0
 ImageHash==4.3.1

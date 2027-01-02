@@ -6,4 +6,4 @@ onnx==1.22.0
 onnxslim==0.1.90
 onnxruntime==1.24.3
 numpy==2.3.5
-pillow==13.0.0
+pillow==13.1.0

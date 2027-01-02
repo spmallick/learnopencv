@@ -7,6 +7,7 @@ import unittest
 import numpy as np
 from pycocotools.coco import COCO
 
+from figures import details
 from masks import (PAIRS, annotation, area, audit, box, check_targets, encode,
                    export_example, load_scene, ring_control, select, validate)
 from reviewer import key, load_decisions, write_reviewer
@@ -58,6 +59,14 @@ class TestReview(unittest.TestCase):
         for points in [[(0,0),(0,1)],[(1,0),(2,0)],[(1,0),(3,0)],[(-1,0),(1,0)]]:
             with self.assertRaises(ValueError):
                 select(m,points)
+
+    def test_ring_control_figure(self):
+        figure = dict(details(self.photo, self.ids))["05-ring-control"]
+        self.assertEqual(figure.size, (1598, 528))
+        # The magnified crop in the middle panel shows both extra and missed pixels.
+        panel = np.asarray(figure)[:, figure.width // 3:2 * figure.width // 3]
+        for color in ((255, 124, 83), (92, 254, 215)):
+            self.assertTrue(np.any(np.all(panel == color, axis=2)), color)
 
     def test_coco_loader(self):
         _,pred,ref=ring_control()

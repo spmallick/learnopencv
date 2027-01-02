@@ -145,13 +145,13 @@ python -m pip check
 python -m ipykernel install --user --name minicpmo --display-name "minicpmo" --env PATH "$PATH"
 ```
 
-The installer downloads the [minicpmo-utils 1.0.6 source distribution](https://pypi.org/project/minicpmo-utils/1.0.6/), verifies its SHA-256 digest and builds a local version in a temporary directory. The original speech decoder matches the 4.5 model assets. The helper's original dependency pins require Pillow 10.4.0 and librosa 0.9.0. The local build uses Pillow 13.0.0, librosa 0.11.0 with the original resampling algorithm, and EVA-Decord for the `decord` API. It uses FFmpeg for the audio fallback so it can run without MoviePy. The script installs the helper and `requirements.txt` together.
+The installer downloads the [minicpmo-utils 1.0.6 source distribution](https://pypi.org/project/minicpmo-utils/1.0.6/), verifies its SHA-256 digest and builds a local version in a temporary directory. The original speech decoder matches the 4.5 model assets. The helper's original dependency pins require Pillow 10.4.0 and librosa 0.9.0. The local build uses Pillow 13.1.0, librosa 0.11.0 with the original resampling algorithm, and EVA-Decord for the `decord` API. It uses FFmpeg for the audio fallback so it can run without MoviePy. The script installs the helper and `requirements.txt` together.
 
 The notebook uses FFmpeg for all four sample clips. Keep `use_ffmpeg=True` for `theft.mp4`. That file uses AV1, which the Decord reader on the test machine could not decode.
 
 Keep [minicpmo_compat.py](minicpmo_compat.py) next to the notebook. This adapter targets the pinned 4.5 model and Transformers 5.27.1. It verifies the model source, tokenizer configuration and speech definition, adapts a temporary copy to the current attention and cache APIs, and restores the spatial grid after loading the weights. The local helper build records the matching Transformers version. These instructions cover the notebook's full-duplex mode with the default sliding window setting (`off`).
 
-Keep the environment isolated and use only trusted media and model files. Pillow 13.0.0 still has an [open ImageMath advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9).
+Keep the environment isolated and use only trusted media and model files. Pillow 13.1.0 fixes the issue described in the [ImageMath advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9).
 
 ## 2. Run the notebook
 
