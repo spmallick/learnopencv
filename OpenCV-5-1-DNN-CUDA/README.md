@@ -36,7 +36,7 @@ python prepare_assets.py --output-dir assets
 deactivate
 ```
 
-The CPU exporter and the self-contained Colab notebook use PyTorch 2.13.0, Torchvision 0.28.0, ONNX 1.22.0 and Pillow 13.0.0. The November ZIP and published measurements retain the original environment.
+The CPU exporter and the self-contained Colab notebook use PyTorch 2.13.0, Torchvision 0.28.0, ONNX 1.22.0 and Pillow 13.1.0. The November ZIP and published measurements retain the original environment.
 
 In our comparison of the fixed and dynamic ONNX files for both models, only the PyTorch producer version changed. That field changes the file hash. Keep each export report with its model. The optional reference import still requires the original ResNet model and report. The notebook accepts either verified ViT export and records its hash.
 

@@ -9,7 +9,7 @@ ffmpeg-python>=0.2.0
 huggingface-hub>=0.22.2
 numpy==1.26.4
 peft>=0.14.0
-Pillow==13.0.0
+Pillow==13.1.0
 torch==2.13.0
 setuptools==84.2.1
 torchvision==0.28.0

@@ -95,7 +95,8 @@ def details(photo, ids):
     # Find a crop containing both types of mistakes, without changing the data.
     added=cv2.boxFilter((pred & ~ref).astype('uint8'),cv2.CV_32S,(32,24),normalize=False)
     missed=cv2.boxFilter((ref & ~pred).astype('uint8'),cv2.CV_32S,(32,24),normalize=False)
-    v,u=np.unravel_index(np.argmax(added*missed),added.shape)
+    # Pillow 13.1 needs native Python integers for the crop coordinates.
+    v, u = map(int, np.unravel_index(np.argmax(added * missed), added.shape))
     r=(u-16,v-12,u+16,v+12)
     assert added[v,u]==3 and missed[v,u]==9
     whole=view(original).crop((116,39,1036,729))

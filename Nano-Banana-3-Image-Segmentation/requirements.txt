@@ -2,7 +2,7 @@
 numpy==2.3.5
 opencv-python-headless==5.0.0.93
 pycocotools==2.0.11
-Pillow==13.0.0
+Pillow==13.1.0
 matplotlib==3.10.9
 requests==2.34.2
 ipykernel==7.2.0
